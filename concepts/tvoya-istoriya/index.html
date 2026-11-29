@@ -138,7 +138,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="price-row"><span>Удаление воском одной зоны на лице</span><b>250 ₽</b></div>
 </div></details>
 </div>
-<p class="price-note" id="cmsPricesNote">Прайс опубликован на сайте студии и может обновляться. Стоимость категории «Топ-мастер», дополнительных работ и сложного дизайна уточняй у администратора перед визитом.</p>
+<div class="price-tools"><p class="price-note" id="cmsPricesNote">Прайс опубликован на сайте студии и может обновляться. Стоимость категории «Топ-мастер», дополнительных работ и сложного дизайна уточняй у администратора перед визитом.</p><button class="price-toggle" id="priceToggleAll" type="button" aria-expanded="false">Развернуть весь прайс <span>＋</span></button></div>
 </section>
 
 
@@ -212,7 +212,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <label class="form-field"><span>Твой отзыв</span><textarea name="review" rows="4" minlength="10" maxlength="1200" placeholder="Что понравилось? Что запомнилось?" required></textarea></label>
       <label class="review-consent"><input type="checkbox" name="sendConsent" required><span>Я согласен(на) отправить этот текст в студию для рассмотрения. Публикация возможна только после проверки.</span></label>
       <button class="btn fill review-submit" type="submit">Подготовить отзыв к отправке ↗</button>
-      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Откроется почтовое приложение с готовым письмом. Нажми «Отправить» в своей почте, чтобы отзыв дошёл до студии.</p>
+      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Данные не отправляются автоматически и не сохраняются на сайте. Откроется почтовое приложение — проверь письмо и нажми «Отправить».</p><p class="form-fallback">Не открылось почтовое приложение? Напиши на <a href="mailto:tvoyaistoriya38@gmail.com" id="reviewFallbackEmail">tvoyaistoriya38@gmail.com</a>.</p>
     </form>
   </div>
 
@@ -571,6 +571,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     update();
   }
 
+  function initPriceControls(){
+    var button=document.getElementById('priceToggleAll');
+    var grid=document.getElementById('cmsPricesGrid');
+    if(!button||!grid)return;
+    button.addEventListener('click',function(){
+      var groups=Array.prototype.slice.call(grid.querySelectorAll('details'));
+      var shouldOpen=groups.some(function(group){return !group.open});
+      groups.forEach(function(group){group.open=shouldOpen});
+      button.setAttribute('aria-expanded',shouldOpen?'true':'false');
+      button.replaceChildren(document.createTextNode(shouldOpen?'Свернуть все категории ':'Развернуть весь прайс '));
+      button.append(el('span','',shouldOpen?'−':'＋'));
+    });
+  }
   function initReviewForm(){
     var form=document.getElementById('reviewForm');
     if(!form)return;
@@ -603,6 +616,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     });
   }
   initReviewForm();
+  initPriceControls();
   observeReveals(document);
   initScrollUi();
   fetch('./data/site.json',{cache:'no-store'})
@@ -770,6 +784,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
  .reviews-footer .btn{width:100%;text-align:center}
 }
 
+
+
+.price-tools{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-top:18px}
+.price-tools .price-note{margin:0;max-width:760px}
+.price-toggle{display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;padding:11px 15px;border:1px solid #6f665a;background:transparent;color:#393a34;font:700 12px var(--sans);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.price-toggle:hover{background:#292925;color:#fffdfa;border-color:#292925}
+.price-toggle span{font-size:17px}
+.form-fallback{margin:0;color:#ddd5ca;font:12px/1.6 var(--sans)}
+.form-fallback a{color:#f1d5ae;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:800px){.price-tools{align-items:flex-start;flex-direction:column}.price-toggle{width:100%;justify-content:center}}
 
 /* Review submission, FAQ and booking conveniences */
 .review-invite{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;margin-top:56px;padding:clamp(24px,4vw,48px);background:#292925;color:#fffdfa}
