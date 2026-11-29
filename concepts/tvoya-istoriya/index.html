@@ -53,10 +53,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="demo" id="cmsDemoBanner">Демонстрационная концепция ODIN STUDIO · не официальный сайт салона</div>
 <header class="header"><div class="wrap nav">
 <a class="brand" href="#main-content"><span id="cmsBrandName">Твоя История</span><small id="cmsBrandTagline">студия красоты · Иркутск</small></a>
-<nav class="links" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#prices">Прайс</a><a href="#gallery">Портфолио</a><a href="#reviews">Отзывы</a><a href="#branches">Филиалы</a></nav>
+<nav class="links" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#prices">Прайс</a><a href="#gallery">Портфолио</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#branches">Филиалы</a></nav>
 <a class="nav-cta" href="#branches">Записаться <span>↗</span></a>
 </div>
-<nav class="mobile-nav" aria-label="Быстрая навигация"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#gallery">Работы</a><a href="#reviews">Отзывы</a><a href="#branches">Филиалы</a></nav>
+<nav class="mobile-nav" aria-label="Быстрая навигация"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#gallery">Работы</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a href="#branches">Филиалы</a></nav>
 </header>
 <main id="main-content">
 <section class="wrap hero">
@@ -190,6 +190,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     <span>Пересказ отзывов, размещённых самой студией на официальном сайте.</span>
     <a class="btn" href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">Смотреть отзывы на сайте студии ↗</a>
   </div>
+
+  <div class="review-invite" id="reviewInvite">
+    <div class="review-invite-copy">
+      <span class="eyebrow">Твоё мнение важно</span>
+      <h3>Поделись впечатлением</h3>
+      <p>Расскажи, как прошёл визит. Отзыв отправится в студию на электронную почту и появится на сайте только после проверки и согласования.</p>
+    </div>
+    <form class="review-form" id="reviewForm">
+      <div class="review-form-row">
+        <label class="form-field"><span>Как к тебе обращаться</span><input name="name" type="text" maxlength="60" placeholder="Имя или псевдоним"></label>
+        <label class="form-field"><span>Какая услуга</span><select name="service" required><option value="">Выбери услугу</option><option>Маникюр</option><option>Педикюр</option><option>Брови</option><option>Ресницы</option><option>Другое</option></select></label>
+      </div>
+      <fieldset class="rating-field"><legend>Оцени визит</legend><div class="rating-buttons" role="group" aria-label="Оценка от одного до пяти">
+        <button type="button" class="rating-star is-selected" data-rating="1" aria-label="1 звезда" aria-pressed="false">★</button>
+        <button type="button" class="rating-star is-selected" data-rating="2" aria-label="2 звезды" aria-pressed="false">★</button>
+        <button type="button" class="rating-star is-selected" data-rating="3" aria-label="3 звезды" aria-pressed="false">★</button>
+        <button type="button" class="rating-star is-selected" data-rating="4" aria-label="4 звезды" aria-pressed="false">★</button>
+        <button type="button" class="rating-star is-selected" data-rating="5" aria-label="5 звёзд" aria-pressed="true">★</button>
+      </div></fieldset>
+      <label class="form-field"><span>Твой отзыв</span><textarea name="review" rows="4" minlength="10" maxlength="1200" placeholder="Что понравилось? Что запомнилось?" required></textarea></label>
+      <label class="review-consent"><input type="checkbox" name="sendConsent" required><span>Я согласен(на) отправить этот текст в студию для рассмотрения. Публикация возможна только после проверки.</span></label>
+      <button class="btn fill review-submit" type="submit">Подготовить отзыв к отправке ↗</button>
+      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Откроется почтовое приложение с готовым письмом. Нажми «Отправить» в своей почте, чтобы отзыв дошёл до студии.</p>
+    </form>
+  </div>
+
 </section>
 
 <section class="about" id="about"><div class="wrap section about-grid">
@@ -204,6 +230,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </div>
 <div class="hours-note" id="cmsBranchesHours">По открытой карточке студии: ежедневно, 10:00–20:00. Для выбранного филиала лучше подтвердить часы и доступность при онлайн-записи.</div>
 </div></section>
+
+<section class="wrap section faq-section" id="faq">
+  <div class="section-head">
+    <div><div class="eyebrow">Полезная информация</div><h2>Частые вопросы</h2></div>
+    <p class="section-note">Коротко о записи, услугах, ценах и филиалах. Если не нашли ответ — напишите студии.</p>
+  </div>
+  <div class="faq-list" id="cmsFaqList">
+    <details class="faq-item"><summary>Как записаться на процедуру?</summary><p>Выбери удобный филиал в разделе «Филиалы» и нажми «Онлайн-запись». Откроется расписание выбранной студии.</p></details>
+    <details class="faq-item"><summary>Где посмотреть стоимость услуг?</summary><p>В разделе «Прайс» собраны основные позиции по маникюру, педикюру, бровям и ресницам. Перед визитом уточни актуальность стоимости у администратора.</p></details>
+    <details class="faq-item"><summary>У студии один адрес или два?</summary><p>В Иркутске представлены два филиала: на улице Лермонтова, 343/3 и на улице Депутатской, 51. Карты и контакты доступны в карточках филиалов.</p></details>
+    <details class="faq-item"><summary>Как оставить отзыв?</summary><p>Заполни форму в разделе «Отзывы». Она подготовит письмо в студию; отзыв будет рассмотрен перед возможной публикацией.</p></details>
+    <details class="faq-item"><summary>Как работает бонусная программа?</summary><p>По правилам, опубликованным на официальном сайте, начисляется 2% от стоимости визита, а бонусами можно оплатить до 30% итоговой суммы услуг. Уточни условия у администратора.</p></details>
+  </div>
+  <div class="faq-contact">
+    <div><strong>Остались вопросы?</strong><span>Напиши студии — письмо откроется в твоём почтовом приложении.</span></div>
+    <a class="btn" href="mailto:tvoyaistoriya38@gmail.com?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B0%D0%BC">Задать вопрос ↗</a>
+  </div>
+</section>
+
 <section class="wrap section" id="contacts">
 <div class="section-head"><div><div class="eyebrow">На связи</div><h2>Контакты и полезное</h2></div><p class="section-note">Все контакты и ссылки ведут на страницы, указанные на официальном сайте студии.</p></div>
 <div class="contact-grid">
@@ -222,6 +267,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </section>
 </main>
 <button class="to-top" id="toTop" type="button" aria-label="Вернуться наверх">↑</button>
+<a class="mobile-booking-bar" href="#branches"><span>Выбрать филиал</span><strong>Записаться ↗</strong></a>
 <footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><span id="cmsFooterBrand">Твоя История</span><small id="cmsFooterDemo">Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Информация собрана из открытых материалов студии и справочников; актуальность прайса и расписания уточняй перед визитом.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">Создание сайта · ODIN STUDIO ↗</a></div></footer>
 <script>
 (function(){
@@ -509,6 +555,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     topButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
     update();
   }
+
+  function initReviewForm(){
+    var form=document.getElementById('reviewForm');
+    if(!form)return;
+    var stars=Array.prototype.slice.call(form.querySelectorAll('.rating-star'));
+    var rating=5;
+    var status=document.getElementById('reviewFormStatus');
+    function setRating(value){
+      rating=value;
+      stars.forEach(function(star){
+        var active=Number(star.getAttribute('data-rating'))<=rating;
+        star.classList.toggle('is-selected',active);
+        star.setAttribute('aria-pressed',Number(star.getAttribute('data-rating'))===rating?'true':'false');
+      });
+    }
+    stars.forEach(function(star){star.addEventListener('click',function(){setRating(Number(star.getAttribute('data-rating'))})});
+    setRating(5);
+    form.addEventListener('submit',function(event){
+      event.preventDefault();
+      if(!form.reportValidity())return;
+      var fields=new FormData(form);
+      var name=String(fields.get('name')||'Без имени').trim();
+      var service=String(fields.get('service')||'Не указана').trim();
+      var text=String(fields.get('review')||'').trim();
+      var recipient='tvoyaistoriya38@gmail.com';
+      var subject='Отзыв о студии «Твоя История»';
+      var body=['Имя: '+name,'Услуга: '+service,'Оценка: '+rating+' из 5','', 'Отзыв:',text,'','Отправлено через сайт. Публикацию прошу согласовать отдельно.'].join('\n');
+      var mailto='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+      if(status)status.textContent='Подготовлено письмо для '+recipient+'. Почтовое приложение должно открыться отдельно. Проверь текст и нажми «Отправить» — до этого отзыв не поступит в студию.';
+      var link=document.createElement('a');link.href=mailto;link.style.display='none';document.body.appendChild(link);link.click();link.remove();
+    });
+  }
+  initReviewForm();
   observeReveals(document);
   initScrollUi();
   fetch('./data/site.json',{cache:'no-store'})
@@ -674,6 +753,60 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
  .review-card{min-height:0;padding:22px}
  .reviews-footer{display:flex;flex-direction:column;align-items:flex-start}
  .reviews-footer .btn{width:100%;text-align:center}
+}
+
+
+/* Review submission, FAQ and booking conveniences */
+.review-invite{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;margin-top:56px;padding:clamp(24px,4vw,48px);background:#292925;color:#fffdfa}
+.review-invite-copy h3{margin:18px 0 14px;font:clamp(30px,3.8vw,42px)/1.1 var(--serif);font-weight:400;color:#fffdfa}
+.review-invite-copy p{max-width:330px;color:#e8e1d7;font:16px/1.75 var(--sans)}
+.review-invite .eyebrow{color:#dfc8a9}
+.review-form{display:grid;gap:16px}
+.review-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{display:grid;gap:8px;color:#f5eee4;font:700 13px/1.4 var(--sans)}
+.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid #827a6e;border-radius:0;background:#fdfbf7;color:#292a25;padding:13px 14px;font:15px/1.5 var(--sans);outline-offset:3px}
+.form-field input::placeholder,.form-field textarea::placeholder{color:#77746c}
+.form-field select{min-height:48px}
+.form-field textarea{resize:vertical;min-height:116px}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:2px solid #d5bd9d;border-color:#d5bd9d}
+.rating-field{margin:0;padding:0;border:0}
+.rating-field legend{margin-bottom:8px;color:#f5eee4;font:700 13px/1.4 var(--sans)}
+.rating-buttons{display:flex;gap:7px}
+.rating-star{width:38px;height:38px;border:1px solid #84796b;background:transparent;color:#8f877c;font-size:23px;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.rating-star.is-selected{color:#f0c98e;border-color:#b69b76}
+.rating-star:hover{transform:translateY(-2px);background:#45423c}
+.review-consent{display:flex;align-items:flex-start;gap:10px;color:#e1dbd2;font:13px/1.6 var(--sans)}
+.review-consent input{width:17px;height:17px;flex:0 0 17px;margin-top:2px;accent-color:#b69b76}
+.review-submit{justify-self:start;min-height:48px;background:#eee5d8;color:#292925;border-color:#eee5d8}
+.review-submit:hover{background:#d9c6ac;color:#292925}
+.form-status{margin:0;color:#ddd5ca;font:12px/1.65 var(--sans)}
+.faq-list{max-width:920px;border-top:1px solid #c9c2b7}
+.faq-item{border-bottom:1px solid #c9c2b7}
+.faq-item summary{position:relative;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:23px 42px 23px 0;list-style:none;cursor:pointer;color:#292a25;font:clamp(19px,2vw,24px)/1.35 var(--serif)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"＋";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:#705c43;font:22px var(--sans);transition:transform .25s}
+.faq-item[open] summary:after{content:"−";transform:translateY(-50%) rotate(180deg)}
+.faq-item p{max-width:760px;margin:0;padding:0 30px 24px 0;color:#45463f;font:16px/1.8 var(--sans)}
+.faq-contact{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:30px;padding:24px 28px;background:#e8e2d8}
+.faq-contact strong,.faq-contact span{display:block}
+.faq-contact strong{margin-bottom:5px;color:#292a25;font:23px var(--serif)}
+.faq-contact span{color:#4b4c45;font:14px/1.6 var(--sans)}
+.mobile-booking-bar{display:none}
+@media(max-width:800px){
+ .review-invite{grid-template-columns:1fr;gap:24px;margin-top:38px}
+ .review-invite-copy p{max-width:560px}
+ .faq-contact{align-items:flex-start;flex-direction:column}
+ .mobile-booking-bar{position:fixed;z-index:18;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;background:#292925;color:#fffdfa;border:1px solid #736859;box-shadow:0 12px 36px rgba(0,0,0,.2);font:13px var(--sans)}
+ .mobile-booking-bar strong{color:#f1d5ae}
+ body{padding-bottom:76px}
+}
+@media(max-width:540px){
+ .review-form-row{grid-template-columns:1fr}
+ .review-submit{width:100%}
+ .faq-item summary{font-size:19px;padding:19px 36px 19px 0}
+ .faq-item p{font-size:15px}
+ .faq-contact{padding:21px}
+ .mobile-booking-bar{left:10px;right:10px;bottom:10px;padding:13px 15px}
 }
 
 /* Accessible image carousel */
