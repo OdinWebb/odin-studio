@@ -777,6 +777,26 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .footer{padding:30px 0;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:10px}.footer-brand{font:20px var(--serif);color:var(--ink)}.footer small{display:block;margin-top:8px;color:#8a857c;font-size:9px;letter-spacing:.08em}
 @media(max-width:800px){.wrap{width:min(100% - 36px,600px)}.links{display:none}.nav{height:66px}.nav-cta{padding:11px 13px;font-size:9px}.hero{grid-template-columns:1fr;padding:64px 0 52px;gap:40px;min-height:0}.visual{min-height:360px}.intro-strip{justify-content:flex-start;gap:15px 25px}.section{padding:78px 0}.section-head{display:block}.section-note{margin-top:20px}.services{grid-template-columns:1fr 1fr}.service{min-height:200px;padding:20px}.service h3{font-size:23px;margin-top:28px}.about-grid,.contacts{grid-template-columns:1fr;gap:35px}.gallery{grid-template-columns:1fr}.gallery-card,.gallery-card img{min-height:300px}.gallery-side{grid-template-columns:1fr 1fr}.gallery-side .gallery-card,.gallery-side .gallery-card img{min-height:180px}.map-wrap iframe{height:320px}.about-art{min-height:310px}.booking{padding:76px 0}.booking-grid{display:block}.booking .btn{margin-top:15px}.contact-note{min-height:240px}.footer-inner{align-items:flex-start;flex-direction:column}}
 @media(max-width:460px){h1{font-size:54px}.services{grid-template-columns:1fr}.service{min-height:165px}.service h3{margin:22px 0 8px}.visual{min-height:300px}.gallery-side{grid-template-columns:1fr}.gallery-side .gallery-card,.gallery-side .gallery-card img{min-height:220px}.map-caption{align-items:flex-start;flex-direction:column}.footer-inner{gap:12px}}
+
+/* Photo cleanup: remove decorative rings from the studio image */
+.about-art:before,
+.about-art:after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+}
+.about-art{
+  background:#e9e1d6;
+  overflow:hidden;
+}
+.about-art>img{
+  border:0;
+  outline:0;
+  box-shadow:none;
+  object-fit:cover;
+  object-position:center;
+}
+
 </style>
 </head>
 <body>
@@ -796,7 +816,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <h1 id="cmsHeroTitle">Время для<br><em>себя.</em></h1>
 <p class="lead" id="cmsHeroText">Маникюр и педикюр, оформление бровей и уход за ресницами — выбери то, что хочется именно сейчас. У «Твоей Истории» два филиала в Иркутске, онлайн-запись доступна круглосуточно.</p>
 <div class="hero-actions"><a class="btn fill" id="cmsHeroPrimary" href="#branches">Выбрать филиал и записаться ↗</a><a class="btn" id="cmsHeroSecondary" href="#prices">Посмотреть прайс</a></div></div>
-<div class="visual"><img id="cmsHeroImage" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="Маникюр с тёмным покрытием и золотистым акцентом из портфолио студии" fetchpriority="high"><span class="visual-index">ИРКУТСК · 01</span><span class="visual-label" id="cmsHeroImageLabel">Твоя история начинается здесь</span></div>
+<div class="visual"><img id="cmsHeroImage" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" fetchpriority="high"><span class="visual-index">ИРКУТСК · 01</span><span class="visual-label" id="cmsHeroImageLabel">Твоя история начинается здесь</span></div>
 </section>
 <div class="wrap intro-strip" id="cmsIntroStrip"><span>Приятная атмосфера</span><span>Вежливый персонал</span><span>Внимание к стерильности</span></div>
 <section class="wrap section" id="services">
