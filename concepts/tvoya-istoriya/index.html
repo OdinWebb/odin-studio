@@ -50,9 +50,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <body>
 <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 <a class="skip-link" href="#main-content">Перейти к содержанию</a>
-<div class="demo">Демонстрационная концепция ODIN STUDIO · не официальный сайт салона</div>
+<div class="demo" id="cmsDemoBanner">Демонстрационная концепция ODIN STUDIO · не официальный сайт салона</div>
 <header class="header"><div class="wrap nav">
-<a class="brand" href="#main-content">Твоя история<small>студия красоты · Иркутск</small></a>
+<a class="brand" href="#main-content"><span id="cmsBrandName">Твоя История</span><small id="cmsBrandTagline">студия красоты · Иркутск</small></a>
 <nav class="links" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#prices">Прайс</a><a href="#gallery">Портфолио</a><a href="#reviews">Отзывы</a><a href="#branches">Филиалы</a></nav>
 <a class="nav-cta" href="#branches">Записаться <span>↗</span></a>
 </div>
@@ -60,17 +60,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </header>
 <main id="main-content">
 <section class="wrap hero">
-<div><div class="eyebrow">Пространство красоты и заботы</div>
-<h1>Время для<br><em>себя.</em></h1>
-<p class="lead">Маникюр и педикюр, оформление бровей и уход за ресницами — выбери то, что хочется именно сейчас. У «Твоей Истории» два филиала в Иркутске, онлайн-запись доступна круглосуточно.</p>
-<div class="hero-actions"><a class="btn fill" href="#branches">Выбрать филиал и записаться ↗</a><a class="btn" href="#prices">Посмотреть прайс</a></div>
-</div>
-<div class="visual"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Пример маникюра из портфолио студии «Твоя История»" fetchpriority="high"><span class="visual-index">ИРКУТСК · 01</span><span class="visual-label">Твоя история начинается здесь</span></div>
+<div id="cmsHeroCopy"><div class="eyebrow" id="cmsHeroEyebrow">Пространство красоты и заботы</div>
+<h1 id="cmsHeroTitle">Время для<br><em>себя.</em></h1>
+<p class="lead" id="cmsHeroText">Маникюр и педикюр, оформление бровей и уход за ресницами — выбери то, что хочется именно сейчас. У «Твоей Истории» два филиала в Иркутске, онлайн-запись доступна круглосуточно.</p>
+<div class="hero-actions"><a class="btn fill" id="cmsHeroPrimary" href="#branches">Выбрать филиал и записаться ↗</a><a class="btn" id="cmsHeroSecondary" href="#prices">Посмотреть прайс</a></div></div>
+<div class="visual"><img id="cmsHeroImage" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Пример маникюра из портфолио студии «Твоя История»" fetchpriority="high"><span class="visual-index">ИРКУТСК · 01</span><span class="visual-label" id="cmsHeroImageLabel">Твоя история начинается здесь</span></div>
 </section>
-<div class="wrap intro-strip"><span>Приятная атмосфера</span><span>Вежливый персонал</span><span>Внимание к стерильности</span></div>
+<div class="wrap intro-strip" id="cmsIntroStrip"><span>Приятная атмосфера</span><span>Вежливый персонал</span><span>Внимание к стерильности</span></div>
 <section class="wrap section" id="services">
-<div class="section-head"><div><div class="eyebrow">Что мы делаем</div><h2>Услуги студии</h2></div><p class="section-note">Ногтевой сервис, брови и ресницы. Ниже — направления и прайс, опубликованные на официальном сайте студии.</p></div>
-<div class="services">
+<div class="section-head"><div><div class="eyebrow" id="cmsServicesEyebrow">Что мы делаем</div><h2 id="cmsServicesTitle">Услуги студии</h2></div><p class="section-note" id="cmsServicesDescription">Ногтевой сервис, брови и ресницы. Ниже — направления и прайс, опубликованные на официальном сайте студии.</p></div>
+<div class="services" id="cmsServicesGrid">
 <article class="service"><span class="service-num">01 / NAILS</span><h3>Маникюр</h3><p>Женский и мужской маникюр, гель-лак, японский маникюр, коррекция и наращивание ногтей.</p></article>
 <article class="service"><span class="service-num">02 / PEDICURE</span><h3>Педикюр</h3><p>Обработка пальчиков и стоп, педикюр с покрытием гель-лак и Smart-педикюр.</p></article>
 <article class="service"><span class="service-num">03 / BROWS</span><h3>Брови</h3><p>Оформление, окрашивание и долговременная укладка бровей.</p></article>
@@ -81,8 +80,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </section>
 
 <section class="wrap section" id="prices">
-<div class="section-head"><div><div class="eyebrow">Прозрачно о стоимости</div><h2>Прайс студии</h2></div><p class="section-note">Цены перенесены с прайс-листов на официальном сайте «Твоей Истории». Перед визитом уточни актуальность стоимости и детали процедуры.</p></div>
-<div class="price-grid">
+<div class="section-head"><div><div class="eyebrow" id="cmsPricesEyebrow">Прозрачно о стоимости</div><h2 id="cmsPricesTitle">Прайс студии</h2></div><p class="section-note" id="cmsPricesDescription">Цены перенесены с прайс-листов на официальном сайте «Твоей Истории». Перед визитом уточни актуальность стоимости и детали процедуры.</p></div>
+<div class="price-grid" id="cmsPricesGrid">
 <details class="price-group"><summary><span>Маникюр</span><small>от 1 200 ₽</small></summary><div class="price-content">
 <div class="price-row"><span>Женский маникюр без покрытия</span><b>1 200 ₽</b></div>
 <div class="price-row"><span>Мужской маникюр</span><b>1 500 ₽</b></div>
@@ -139,55 +138,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="price-row"><span>Удаление воском одной зоны на лице</span><b>250 ₽</b></div>
 </div></details>
 </div>
-<p class="price-note">Прайс опубликован на сайте студии и может обновляться. Стоимость категории «Топ-мастер», дополнительных работ и сложного дизайна уточняй у администратора перед визитом.</p>
+<p class="price-note" id="cmsPricesNote">Прайс опубликован на сайте студии и может обновляться. Стоимость категории «Топ-мастер», дополнительных работ и сложного дизайна уточняй у администратора перед визитом.</p>
 </section>
 
 
 <section class="wrap section" id="gallery">
-<div class="section-head"><div><div class="eyebrow">Работы студии</div><h2>Портфолио</h2></div><p class="section-note">Листай фотографии работ из открытой галереи официального сайта «Твоей Истории». На компьютере используй стрелки, на телефоне — свайп.</p></div>
-<div class="gallery-carousel" id="studioGallery" aria-label="Фотогалерея студии">
-<div class="gallery-viewport" tabindex="0" aria-label="Слайды. Используй стрелки влево и вправо для переключения">
-<div class="gallery-track">
-<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="Работа студии: маникюр в тёмном оттенке с золотистым акцентом" loading="lazy"><figcaption><span>01</span> Маникюр · портфолио студии</figcaption></figure>
-<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" loading="lazy"><figcaption><span>02</span> Маникюр · портфолио студии</figcaption></figure>
-<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg" alt="Работа студии: нежный маникюр с цветочным дизайном" loading="lazy"><figcaption><span>03</span> Дизайн ногтей</figcaption></figure>
-<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/480c52d4f3544f245450fcc71f93c422.jpg" alt="Работа студии: педикюр с тёмным покрытием" loading="lazy"><figcaption><span>04</span> Педикюр · портфолио студии</figcaption></figure>
-<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/fd3852011515fcbaf12a62f279d73857.jpg" alt="Работа студии: оформление бровей" loading="lazy"><figcaption><span>05</span> Брови · портфолио студии</figcaption></figure>
-<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/6a3c033a00ba985c6272aec10f259d87.jpg" alt="Работа студии: ресницы и оформление бровей" loading="lazy"><figcaption><span>06</span> Ресницы и брови</figcaption></figure>
-</div>
-<button class="gallery-arrow gallery-prev" type="button" aria-label="Предыдущая фотография">‹</button>
-<button class="gallery-arrow gallery-next" type="button" aria-label="Следующая фотография">›</button>
-</div>
-<div class="gallery-toolbar">
-<div class="gallery-dots" role="group" aria-label="Выбрать фотографию">
-<button type="button" class="gallery-dot is-active" aria-label="Фотография 1" aria-pressed="true"></button>
-<button type="button" class="gallery-dot" aria-label="Фотография 2" aria-pressed="false"></button>
-<button type="button" class="gallery-dot" aria-label="Фотография 3" aria-pressed="false"></button>
-<button type="button" class="gallery-dot" aria-label="Фотография 4" aria-pressed="false"></button>
-<button type="button" class="gallery-dot" aria-label="Фотография 5" aria-pressed="false"></button>
-<button type="button" class="gallery-dot" aria-label="Фотография 6" aria-pressed="false"></button>
-</div>
-<div class="gallery-count" aria-live="polite" aria-atomic="true"><span id="galleryCurrent">01</span> <i>/</i> 06</div>
-</div>
-<div class="gallery-thumbs" role="group" aria-label="Миниатюры фотографий">
-<button class="gallery-thumb is-active" type="button" aria-label="Показать фотографию 1" aria-pressed="true"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Показать фотографию 2" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Показать фотографию 3" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Показать фотографию 4" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/480c52d4f3544f245450fcc71f93c422.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Показать фотографию 5" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/fd3852011515fcbaf12a62f279d73857.jpg" alt="" loading="lazy"></button>
-<button class="gallery-thumb" type="button" aria-label="Показать фотографию 6" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/6a3c033a00ba985c6272aec10f259d87.jpg" alt="" loading="lazy"></button>
-</div>
-</div>
-<p class="photo-note">Фотографии размещены в открытой фотогалерее официального сайта студии.</p>
+<div class="section-head"><div><div class="eyebrow" id="cmsGalleryEyebrow">Работы студии</div><h2 id="cmsGalleryTitle">Портфолио</h2></div><p class="section-note" id="cmsGalleryDescription">Листай фотографии работ из открытой галереи официального сайта «Твоей Истории». На компьютере используй стрелки, на телефоне — свайп.</p></div>
+<div class="gallery-carousel" id="studioGallery" aria-label="Фотогалерея студии"></div>
+<p class="photo-note" id="cmsGalleryNote">Фотографии размещены в открытой фотогалерее официального сайта студии.</p>Фотографии размещены в открытой фотогалерее официального сайта студии.</p>
 </section>
 
 
 <section class="wrap section" id="reviews">
   <div class="section-head">
-    <div><div class="eyebrow">Что говорят гости</div><h2>Отзывы клиентов</h2></div>
-    <p class="section-note">Подборка отзывов, опубликованных в разделе «Отзывы» на официальном сайте «Твоей Истории». Тексты ниже — краткий пересказ впечатлений, а не дословные цитаты.</p>
+    <div><div class="eyebrow" id="cmsReviewsEyebrow">Что говорят гости</div><h2 id="cmsReviewsTitle">Отзывы клиентов</h2></div>
+    <p class="section-note" id="cmsReviewsDescription">Подборка отзывов, опубликованных в разделе «Отзывы» на официальном сайте «Твоей Истории». Тексты ниже — краткий пересказ впечатлений, а не дословные цитаты.</p>
   </div>
-  <div class="reviews-grid">
+  <div class="reviews-grid" id="cmsReviewsGrid">
     <article class="review-card">
       <div class="review-card-top"><span class="review-stars" aria-label="Пять звёзд">★★★★★</span><span class="review-topic">Сервис и атмосфера</span></div>
       <p>Отмечают внимательных мастеров и администраторов, быстрые ответы, приятную атмосферу и комфортную зону ожидания.</p>
@@ -227,125 +194,327 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <section class="about" id="about"><div class="wrap section about-grid">
 <div class="about-art" role="img" aria-label="Фотографии работ студии в тёплой эстетике"></div>
-<div class="about-copy"><div class="eyebrow">О студии</div><h2>Твоя красота.<br>Твоя история.</h2><p>«Твоя История» — студия красоты в Иркутске с двумя филиалами: на Лермонтова и Депутатской. Основные направления — маникюр, педикюр, ресницы и брови.</p><p>На официальном сайте студия отмечает приятную атмосферу, вежливый персонал и внимание к безопасности и стерильности. Можно выбрать удобный филиал и записаться онлайн в любое время.</p><div class="about-links"><a class="btn" href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">Официальный сайт ↗</a><a class="btn" href="https://vk.com/krasota_irkutsk38" target="_blank" rel="noopener">VK · Лермонтова ↗</a></div></div>
+<div class="about-copy"><div class="eyebrow" id="cmsAboutEyebrow">О студии</div><h2 id="cmsAboutTitle">Твоя красота. Твоя история.</h2><div id="cmsAboutParagraphs"><p>«Твоя История» — студия красоты в Иркутске с двумя филиалами: на Лермонтова и Депутатской. Основные направления — маникюр, педикюр, ресницы и брови.</p><p>На официальном сайте студия отмечает приятную атмосферу, вежливый персонал и внимание к безопасности и стерильности. Можно выбрать удобный филиал и записаться онлайн в любое время.</p></div><div class="about-links" id="cmsAboutLinks"><a class="btn" href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">Официальный сайт ↗</a><a class="btn" href="https://vk.com/krasota_irkutsk38" target="_blank" rel="noopener">VK · Лермонтова ↗</a></div></div>
 </div></section>
 <section class="booking" id="branches"><div class="wrap">
-<div class="section-head"><div><div class="eyebrow">Два адреса в Иркутске</div><h2>Выбери удобную студию</h2></div><p class="section-note">Обе студии представлены на официальном сайте. Онлайн-запись доступна 24/7 — выбери адрес, чтобы перейти к нужному расписанию.</p></div>
-<div class="branch-grid">
+<div class="section-head"><div><div class="eyebrow" id="cmsBranchesEyebrow">Два адреса в Иркутске</div><h2 id="cmsBranchesTitle">Выбери удобную студию</h2></div><p class="section-note" id="cmsBranchesDescription">Обе студии представлены на официальном сайте. Онлайн-запись доступна 24/7 — выбери адрес, чтобы перейти к нужному расписанию.</p></div>
+<div class="branch-grid" id="cmsBranchesGrid">
 <article class="branch-card"><div class="branch-number">01 / ЛЕРМОНТОВА</div><h3>ЖК «Атмосфера»</h3><p class="branch-address">Иркутск, ул. Лермонтова, 343/3</p><p class="branch-phone"><a href="tel:+79247071047">+7 (924) 707-10-47</a></p><div class="branch-actions"><a class="btn fill" href="https://b347010.yclients.com/company/331737/menu?o=" target="_blank" rel="noopener">Онлайн-запись ↗</a><a class="btn" href="https://t.me/Tvoya_Istoriya38" target="_blank" rel="noopener">Telegram ↗</a></div><div class="branch-social"><a href="https://vk.com/krasota_irkutsk38" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/u/f9LHodD0cOJFS8WC3-7Eja9KHeZXhLEufqy967ePlHm3zPMmbk3wZukRdNY" target="_blank" rel="noopener">MAX</a><a href="https://yandex.ru/maps/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D1%80%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%B0%2C%20343%2F3" target="_blank" rel="noopener">Карта и маршрут</a></div></article>
 <article class="branch-card"><div class="branch-number">02 / ДЕПУТАТСКАЯ</div><h3>Студия на Депутатской</h3><p class="branch-address">Иркутск, ул. Депутатская, 51</p><p class="branch-phone"><a href="tel:+79996816874">+7 (999) 681-68-74</a></p><div class="branch-actions"><a class="btn fill" href="https://n1984275.yclients.com/company/880127/personal/menu?o=" target="_blank" rel="noopener">Онлайн-запись ↗</a><a class="btn" href="https://t.me/tvoyaistoriya38" target="_blank" rel="noopener">Telegram ↗</a></div><div class="branch-social"><a href="https://vk.ru/tvoya_istoriya.deputatskaya" target="_blank" rel="noopener">ВКонтакте</a><a href="https://max.ru/u/f9LHodD0cOJPn7h4D0z_4iL6PasuAAA87F3HVmn3Q62XK-cv1z9O_vApaA4" target="_blank" rel="noopener">MAX</a><a href="https://yandex.ru/maps/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2051" target="_blank" rel="noopener">Карта и маршрут</a></div></article>
 </div>
-<div class="hours-note">По открытой карточке студии: ежедневно, 10:00–20:00. Для выбранного филиала лучше подтвердить часы и доступность при онлайн-записи.</div>
+<div class="hours-note" id="cmsBranchesHours">По открытой карточке студии: ежедневно, 10:00–20:00. Для выбранного филиала лучше подтвердить часы и доступность при онлайн-записи.</div>
 </div></section>
 <section class="wrap section" id="contacts">
 <div class="section-head"><div><div class="eyebrow">На связи</div><h2>Контакты и полезное</h2></div><p class="section-note">Все контакты и ссылки ведут на страницы, указанные на официальном сайте студии.</p></div>
 <div class="contact-grid">
-<div class="contact-note"><div><h3>Бонусная программа</h3><p>На официальном сайте опубликованы правила программы лояльности: начисление 2% от стоимости визита, 1 бонус = 1 ₽. Бонусами можно оплатить до 30% итоговой суммы услуг; срок действия — 180 дней с последнего визита.</p></div><a class="btn" href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">Правила на сайте студии ↗</a></div>
+<div class="contact-note"><div><h3 id="cmsLoyaltyTitle">Бонусная программа</h3><p id="cmsLoyaltyText">На официальном сайте опубликованы правила программы лояльности: начисление 2% от стоимости визита, 1 бонус = 1 ₽. Бонусами можно оплатить до 30% итоговой суммы услуг; срок действия — 180 дней с последнего визита.</p></div><a class="btn" id="cmsLoyaltyLink" href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">Правила на сайте студии ↗</a></div>
 <div class="contact-list">
-<div class="contact-item"><span>Электронная почта</span><a href="mailto:tvoyaistoriya38@gmail.com">tvoyaistoriya38@gmail.com</a></div>
-<div class="contact-item"><span>Официальный сайт</span><a href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">твоя-история.рф ↗</a></div>
+<div class="contact-item"><span>Электронная почта</span><a id="cmsContactEmail" href="mailto:tvoyaistoriya38@gmail.com">tvoyaistoriya38@gmail.com</a></div>
+<div class="contact-item"><span>Официальный сайт</span><a id="cmsContactWebsite" href="https://xn----ctbta1acogef3lh.xn--p1ai/" target="_blank" rel="noopener">твоя-история.рф ↗</a></div>
 <div class="contact-item"><span>Социальные сети</span><a href="https://vk.com/krasota_irkutsk38" target="_blank" rel="noopener">ВКонтакте · Лермонтова ↗</a><a href="https://vk.ru/tvoya_istoriya.deputatskaya" target="_blank" rel="noopener">ВКонтакте · Депутатская ↗</a></div>
-<div class="contact-item"><span>График по открытой карточке</span><strong>Ежедневно · 10:00–20:00</strong></div>
+<div class="contact-item"><span>График по открытой карточке</span><strong id="cmsContactHours">Ежедневно · 10:00–20:00</strong></div>
 </div>
 </div>
 <div class="map-grid">
-<div class="map-wrap"><iframe title="Карта: студия Твоя История, улица Лермонтова 343/3, Иркутск" src="https://yandex.ru/map-widget/v1/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D1%80%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%B0%2C%20343%2F3&z=16" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-caption"><span>Лермонтова, 343/3 · ЖК «Атмосфера»</span><a href="https://2gis.ru/irkutsk/firm/70000001038313216?m=104.28501%2C52.236037%2F16" target="_blank" rel="noopener">Открыть в 2ГИС ↗</a></div></div>
-<div class="map-wrap"><iframe title="Карта: студия Твоя История, улица Депутатская 51, Иркутск" src="https://yandex.ru/map-widget/v1/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2051&z=16" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-caption"><span>Депутатская, 51</span><a href="https://yandex.ru/maps/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2051" target="_blank" rel="noopener">Построить маршрут ↗</a></div></div>
+<div class="map-wrap"><iframe id="cmsMap0" title="Карта: студия Твоя История, улица Лермонтова 343/3, Иркутск" src="https://yandex.ru/map-widget/v1/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9B%D0%B5%D1%80%D0%BC%D0%BE%D0%BD%D1%82%D0%BE%D0%B2%D0%B0%2C%20343%2F3&z=16" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-caption"><span id="cmsMapLabel0">Лермонтова, 343/3 · ЖК «Атмосфера»</span><a id="cmsMapLink0" href="https://2gis.ru/irkutsk/firm/70000001038313216?m=104.28501%2C52.236037%2F16" target="_blank" rel="noopener">Открыть в 2ГИС ↗</a></div></div>
+<div class="map-wrap"><iframe id="cmsMap1" title="Карта: студия Твоя История, улица Депутатская 51, Иркутск" src="https://yandex.ru/map-widget/v1/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2051&z=16" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><div class="map-caption"><span id="cmsMapLabel1">Депутатская, 51</span><a id="cmsMapLink1" href="https://yandex.ru/maps/?text=%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%94%D0%B5%D0%BF%D1%83%D1%82%D0%B0%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2051" target="_blank" rel="noopener">Построить маршрут ↗</a></div></div>
 </div>
 </section>
 </main>
 <button class="to-top" id="toTop" type="button" aria-label="Вернуться наверх">↑</button>
-<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand">Твоя История<small>Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Информация собрана из открытых материалов студии и справочников; актуальность прайса и расписания уточняй перед визитом.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">Создание сайта · ODIN STUDIO ↗</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><span id="cmsFooterBrand">Твоя История</span><small id="cmsFooterDemo">Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Информация собрана из открытых материалов студии и справочников; актуальность прайса и расписания уточняй перед визитом.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">Создание сайта · ODIN STUDIO ↗</a></div></footer>
 <script>
 (function(){
-  var nodes=document.querySelectorAll('.section,.service,.about-art,.booking-grid,.contact-item,.contact-note,.gallery-card,.branch-card,.price-group,.map-wrap');
-  nodes.forEach(function(node){node.classList.add('reveal')});
-  if(!('IntersectionObserver' in window)){nodes.forEach(function(node){node.classList.add('is-visible')});return}
-  var observer=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+  'use strict';
+  var observer=null;
+  function observeReveals(scope){
+    var nodes=scope.querySelectorAll('.section,.service,.about-art,.booking-grid,.contact-item,.contact-note,.gallery-card,.branch-card,.price-group,.map-wrap');
+    nodes.forEach(function(node){node.classList.add('reveal')});
+    if(!('IntersectionObserver' in window)){nodes.forEach(function(node){node.classList.add('is-visible')});return}
+    if(!observer)observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+    nodes.forEach(function(node){observer.observe(node)});
+  }
+  function el(tag,className,text){
+    var node=document.createElement(tag);
+    if(className)node.className=className;
+    if(text!==undefined&&text!==null)node.textContent=String(text);
+    return node;
+  }
+  function setText(id,value){
+    var node=document.getElementById(id);
+    if(node&&value!==undefined&&value!==null)node.textContent=String(value);
+  }
+  function safeUrl(value,allowPath){
+    if(typeof value!=='string'||!value.trim())return '';
+    var v=value.trim();
+    if(allowPath&&/^\/(?!\/)[^\s]*$/.test(v))return v;
+    try{
+      var u=new URL(v,window.location.origin);
+      if(['https:','http:','tel:','mailto:'].indexOf(u.protocol)>=0)return v;
+    }catch(e){}
+    return '';
+  }
+  function link(label,url,className){
+    var href=safeUrl(url,false);
+    var a=el('a',className||'',label||'Открыть');
+    if(href){a.href=href;if(/^https?:/.test(href)){a.target='_blank';a.rel='noopener noreferrer'}}
+    else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+    return a;
+  }
+  function setSectionHead(eyebrowId,titleId,descriptionId,data){
+    setText(eyebrowId,data.eyebrow);
+    setText(titleId,data.title);
+    setText(descriptionId,data.description);
+  }
+  function renderServices(items){
+    var grid=document.getElementById('cmsServicesGrid');if(!grid)return;
+    grid.replaceChildren();
+    (items||[]).forEach(function(item){
+      var card=el('article','service reveal');
+      card.append(el('span','service-num',item.code||''));
+      card.append(el('h3','',item.title||''));
+      card.append(el('p','',item.description||''));
+      grid.append(card);
     });
-  },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
-  nodes.forEach(function(node){observer.observe(node)});
-})();
-(function(){
-  var root=document.getElementById('studioGallery');
-  if(!root)return;
-  var viewport=root.querySelector('.gallery-viewport');
-  var track=root.querySelector('.gallery-track');
-  var slides=Array.prototype.slice.call(root.querySelectorAll('.gallery-slide'));
-  var dots=Array.prototype.slice.call(root.querySelectorAll('.gallery-dot'));
-  var thumbs=Array.prototype.slice.call(root.querySelectorAll('.gallery-thumb'));
-  var current=document.getElementById('galleryCurrent');
-  var prev=root.querySelector('.gallery-prev');
-  var next=root.querySelector('.gallery-next');
-  var index=0;
-  var startX=0;
-  var startY=0;
-  var minSwipe=42;
-  function show(nextIndex){
-    index=(nextIndex+slides.length)%slides.length;
-    track.style.transform='translate3d(-'+(index*100)+'%,0,0)';
-    dots.forEach(function(dot,i){
-      var active=i===index;
-      dot.classList.toggle('is-active',active);
-      dot.setAttribute('aria-pressed',active?'true':'false');
+    observeReveals(grid);
+  }
+  function renderPrices(data){
+    var grid=document.getElementById('cmsPricesGrid');if(!grid)return;
+    grid.replaceChildren();
+    (data.categories||[]).forEach(function(cat){
+      var details=el('details','price-group reveal');
+      var summary=el('summary','');
+      summary.append(el('span','',cat.title||''));
+      summary.append(el('small','',cat.from||''));
+      details.append(summary);
+      var content=el('div','price-content');
+      (cat.items||[]).forEach(function(row){
+        var line=el('div','price-row');
+        line.append(el('span','',row.name||''));
+        line.append(el('b','',row.price||''));
+        content.append(line);
+      });
+      if(cat.footnote)content.append(el('p','price-footnote',cat.footnote));
+      details.append(content);grid.append(details);
     });
-    thumbs.forEach(function(thumb,i){
-      var active=i===index;
-      thumb.classList.toggle('is-active',active);
-      thumb.setAttribute('aria-pressed',active?'true':'false');
+    setText('cmsPricesNote',data.note||'');
+    observeReveals(grid);
+  }
+  function initGallery(items){
+    var root=document.getElementById('studioGallery');if(!root)return;
+    root.replaceChildren();
+    var valid=(items||[]).filter(function(item){return safeUrl(item.src,true)||safeUrl(item.src,false)});
+    if(!valid.length){root.append(el('p','photo-note','Фотографии появятся здесь после добавления в редакторе.'));return}
+    var viewport=el('div','gallery-viewport');
+    viewport.tabIndex=0;
+    viewport.setAttribute('aria-label','Слайды. Используй стрелки влево и вправо для переключения');
+    var track=el('div','gallery-track');
+    valid.forEach(function(item,i){
+      var figure=el('figure','gallery-slide');
+      var image=el('img','');
+      image.src=safeUrl(item.src,true)||safeUrl(item.src,false);
+      image.alt=item.alt||item.caption||'Фотография из портфолио студии';
+      image.loading=i===0?'eager':'lazy';
+      if(i===0)image.fetchPriority='high';
+      var caption=el('figcaption','');
+      caption.append(el('span','',item.number||String(i+1).padStart(2,'0')));
+      caption.append(document.createTextNode(item.caption||'Работа студии'));
+      figure.append(image,caption);track.append(figure);
     });
-    if(current)current.textContent=String(index+1).padStart(2,'0');
-    slides.forEach(function(slide,i){
-      if(i===index){slide.removeAttribute('aria-hidden')}
-      else{slide.setAttribute('aria-hidden','true')}
+    viewport.append(track);
+    var prev=el('button','gallery-arrow gallery-prev','‹');
+    prev.type='button';prev.setAttribute('aria-label','Предыдущая фотография');
+    var next=el('button','gallery-arrow gallery-next','›');
+    next.type='button';next.setAttribute('aria-label','Следующая фотография');
+    viewport.append(prev,next);root.append(viewport);
+    var toolbar=el('div','gallery-toolbar');
+    var dots=el('div','gallery-dots');dots.setAttribute('role','group');dots.setAttribute('aria-label','Выбрать фотографию');
+    var count=el('div','gallery-count');count.setAttribute('aria-live','polite');count.setAttribute('aria-atomic','true');
+    var current=el('span','', '01');current.id='galleryCurrent';
+    count.append(current,el('i','/'),document.createTextNode(' '+String(valid.length).padStart(2,'0')));
+    var dotButtons=[];
+    valid.forEach(function(item,i){
+      var dot=el('button',i===0?'gallery-dot is-active':'gallery-dot');
+      dot.type='button';dot.setAttribute('aria-label','Фотография '+(i+1));dot.setAttribute('aria-pressed',i===0?'true':'false');
+      dots.append(dot);dotButtons.push(dot);
+    });
+    toolbar.append(dots,count);root.append(toolbar);
+    var thumbs=el('div','gallery-thumbs');thumbs.setAttribute('role','group');thumbs.setAttribute('aria-label','Миниатюры фотографий');
+    var thumbButtons=[];
+    valid.forEach(function(item,i){
+      var button=el('button',i===0?'gallery-thumb is-active':'gallery-thumb');
+      button.type='button';button.setAttribute('aria-label','Показать фотографию '+(i+1));button.setAttribute('aria-pressed',i===0?'true':'false');
+      var im=el('img');im.src=safeUrl(item.src,true)||safeUrl(item.src,false);im.alt='';im.loading='lazy';
+      button.append(im);thumbs.append(button);thumbButtons.push(button);
+    });
+    root.append(thumbs);
+    var index=0,startX=0,startY=0;
+    function show(i){
+      index=(i+valid.length)%valid.length;
+      track.style.transform='translate3d(-'+(index*100)+'%,0,0)';
+      dotButtons.forEach(function(b,j){var active=j===index;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false')});
+      thumbButtons.forEach(function(b,j){var active=j===index;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',active?'true':'false')});
+      current.textContent=String(index+1).padStart(2,'0');
+      Array.prototype.forEach.call(track.children,function(slide,j){if(j===index)slide.removeAttribute('aria-hidden');else slide.setAttribute('aria-hidden','true')});
+    }
+    prev.addEventListener('click',function(){show(index-1)});
+    next.addEventListener('click',function(){show(index+1)});
+    dotButtons.forEach(function(b,j){b.addEventListener('click',function(){show(j)})});
+    thumbButtons.forEach(function(b,j){b.addEventListener('click',function(){show(j)})});
+    viewport.addEventListener('keydown',function(event){
+      if(event.key==='ArrowLeft'){event.preventDefault();show(index-1)}
+      if(event.key==='ArrowRight'){event.preventDefault();show(index+1)}
+      if(event.key==='Home'){event.preventDefault();show(0)}
+      if(event.key==='End'){event.preventDefault();show(valid.length-1)}
+    });
+    viewport.addEventListener('touchstart',function(event){if(!event.changedTouches.length)return;startX=event.changedTouches[0].clientX;startY=event.changedTouches[0].clientY},{passive:true});
+    viewport.addEventListener('touchend',function(event){
+      if(!event.changedTouches.length)return;
+      var dx=event.changedTouches[0].clientX-startX,dy=event.changedTouches[0].clientY-startY;
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2)show(index+(dx<0?1:-1));
+    },{passive:true});
+    show(0);
+  }
+  function renderReviews(data){
+    var grid=document.getElementById('cmsReviewsGrid');if(!grid)return;
+    grid.replaceChildren();
+    (data.items||[]).forEach(function(item){
+      var card=el('article','review-card reveal');
+      var top=el('div','review-card-top');
+      var rating=Math.max(0,Math.min(5,Number(item.rating)||0));
+      var stars=el('span','review-stars','★'.repeat(rating));stars.setAttribute('aria-label',rating+' из 5');
+      top.append(stars,el('span','review-topic',item.category||''));card.append(top);
+      card.append(el('p','',item.text||''));
+      var author=el('div','review-author');
+      author.append(el('span','review-avatar',item.initials||''));
+      var meta=el('span','');meta.append(el('strong','',item.name||'Гость'),el('small','',item.source||''));
+      author.append(meta);card.append(author);grid.append(card);
+    });
+    observeReveals(grid);
+  }
+  function renderBranches(data){
+    var grid=document.getElementById('cmsBranchesGrid');if(!grid)return;
+    grid.replaceChildren();
+    (data.items||[]).forEach(function(item,i){
+      var card=el('article','branch-card reveal');
+      card.append(el('div','branch-number',item.label||('0'+(i+1))));
+      card.append(el('h3','',item.name||'Филиал'));
+      card.append(el('p','branch-address',item.address||''));
+      var phone=el('p','branch-phone');
+      var digits=String(item.phone||'').replace(/[^0-9+]/g,'');
+      phone.append(link(item.phone||'Уточнить телефон',digits?'tel:'+digits:''));
+      card.append(phone);
+      var actions=el('div','branch-actions');
+      actions.append(link('Онлайн-запись ↗',item.booking,'btn fill'));
+      actions.append(link('Telegram ↗',item.telegram,'btn'));
+      card.append(actions);
+      var socials=el('div','branch-social');
+      (item.social||[]).forEach(function(s){socials.append(link(s.label,s.url))});
+      card.append(socials);grid.append(card);
+    });
+    setText('cmsBranchesHours',data.hours||'');
+    observeReveals(grid);
+  }
+  function renderAbout(data){
+    setText('cmsAboutEyebrow',data.eyebrow);
+    setText('cmsAboutTitle',data.title);
+    var paragraphs=document.getElementById('cmsAboutParagraphs');
+    if(paragraphs){paragraphs.replaceChildren();(data.paragraphs||[]).forEach(function(text){paragraphs.append(el('p','',text))})}
+    var links=document.getElementById('cmsAboutLinks');
+    if(links){links.replaceChildren();(data.links||[]).forEach(function(item){links.append(link(item.label,item.url,'btn'))})}
+  }
+  function renderMaps(branches){
+    (branches.items||[]).slice(0,2).forEach(function(item,i){
+      var address=item.address||'';
+      var map=document.getElementById('cmsMap'+i);
+      if(map){
+        map.src='https://yandex.ru/map-widget/v1/?text='+encodeURIComponent(address)+'&z=16';
+        map.title='Карта: '+(item.name||'студия')+', '+address;
+      }
+      setText('cmsMapLabel'+i,address);
+      var mapLink=(item.social||[]).find(function(s){return /карта|маршрут/i.test(s.label||'')});
+      var linkNode=document.getElementById('cmsMapLink'+i);
+      if(linkNode&&mapLink){linkNode.href=safeUrl(mapLink.url,false)||'#';linkNode.textContent='Открыть карту / маршрут ↗'}
     });
   }
-  prev.addEventListener('click',function(){show(index-1)});
-  next.addEventListener('click',function(){show(index+1)});
-  dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i)})});
-  thumbs.forEach(function(thumb,i){thumb.addEventListener('click',function(){show(i)})});
-  viewport.addEventListener('keydown',function(event){
-    if(event.key==='ArrowLeft'){event.preventDefault();show(index-1)}
-    if(event.key==='ArrowRight'){event.preventDefault();show(index+1)}
-    if(event.key==='Home'){event.preventDefault();show(0)}
-    if(event.key==='End'){event.preventDefault();show(slides.length-1)}
-  });
-  viewport.addEventListener('touchstart',function(event){
-    if(!event.changedTouches.length)return;
-    startX=event.changedTouches[0].clientX;
-    startY=event.changedTouches[0].clientY;
-  },{passive:true});
-  viewport.addEventListener('touchend',function(event){
-    if(!event.changedTouches.length)return;
-    var dx=event.changedTouches[0].clientX-startX;
-    var dy=event.changedTouches[0].clientY-startY;
-    if(Math.abs(dx)>minSwipe&&Math.abs(dx)>Math.abs(dy)*1.2)show(index+(dx<0?1:-1));
-  },{passive:true});
-  show(0);
-})();
-(function(){
-  var bar=document.getElementById('scrollProgressBar');
-  var topButton=document.getElementById('toTop');
-  if(!bar||!topButton)return;
-  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var busy=false;
-  function update(){
-    var max=document.documentElement.scrollHeight-window.innerHeight;
-    var ratio=max>0?window.scrollY/max:0;
-    bar.style.transform='scaleX('+ratio+')';
-    topButton.classList.toggle('is-visible',window.scrollY>520);
-    busy=false;
+  function renderContent(data){
+    if(!data||typeof data!=='object')return;
+    if(data.brand){
+      setText('cmsBrandName',data.brand.name);setText('cmsBrandTagline',data.brand.tagline);
+      setText('cmsDemoBanner',data.brand.demo);setText('cmsFooterBrand',data.brand.name);setText('cmsFooterDemo',data.brand.demo+' · 2026');
+      document.title=(data.brand.name||'Студия красоты')+' — студия красоты в Иркутске';
+    }
+    if(data.hero){
+      setText('cmsHeroEyebrow',data.hero.eyebrow);
+      var title=document.getElementById('cmsHeroTitle');
+      if(title){title.replaceChildren(document.createTextNode(data.hero.title||''),document.createElement('br'),el('em','',data.hero.accent||''))}
+      setText('cmsHeroText',data.hero.text);setText('cmsHeroPrimary',data.hero.primaryLabel);setText('cmsHeroSecondary',data.hero.secondaryLabel);setText('cmsHeroImageLabel',data.hero.label);
+      var image=document.getElementById('cmsHeroImage');
+      var src=safeUrl(data.hero.image,true)||safeUrl(data.hero.image,false);
+      if(image&&src){image.src=src;image.alt=data.hero.imageAlt||'Фотография студии'}
+    }
+    if(Array.isArray(data.intro)){
+      var intro=document.getElementById('cmsIntroStrip');
+      if(intro){intro.replaceChildren();data.intro.forEach(function(t){intro.append(el('span','',t))})}
+    }
+    if(data.services){
+      setSectionHead('services','cmsServicesEyebrow','cmsServicesTitle','cmsServicesDescription',data.services);
+      renderServices(data.services.items);
+    }
+    if(data.prices){
+      setSectionHead('prices','cmsPricesEyebrow','cmsPricesTitle','cmsPricesDescription',data.prices);
+      renderPrices(data.prices);
+    }
+    if(data.gallery){
+      setSectionHead('gallery','cmsGalleryEyebrow','cmsGalleryTitle','cmsGalleryDescription',data.gallery);
+      setText('cmsGalleryNote',data.gallery.note);
+      initGallery(data.gallery.items);
+    }
+    if(data.reviews){
+      setSectionHead('reviews','cmsReviewsEyebrow','cmsReviewsTitle','cmsReviewsDescription',data.reviews);
+      renderReviews(data.reviews);
+    }
+    if(data.about)renderAbout(data.about);
+    if(data.branches){
+      setSectionHead('branches','cmsBranchesEyebrow','cmsBranchesTitle','cmsBranchesDescription',data.branches);
+      renderBranches(data.branches);renderMaps(data.branches);
+    }
+    if(data.contacts){
+      setText('cmsLoyaltyTitle',data.contacts.loyaltyTitle);setText('cmsLoyaltyText',data.contacts.loyaltyText);
+      var loyaltyLink=document.getElementById('cmsLoyaltyLink');
+      if(loyaltyLink&&data.contacts.website)loyaltyLink.href=safeUrl(data.contacts.website,false)||'#';
+      setText('cmsContactEmail',data.contacts.email);
+      var email=document.getElementById('cmsContactEmail');if(email)email.href='mailto:'+String(data.contacts.email||'');
+      setText('cmsContactWebsite',data.contacts.website);
+      var website=document.getElementById('cmsContactWebsite');if(website)website.href=safeUrl(data.contacts.website,false)||'#';
+      setText('cmsContactHours',data.contacts.hours);
+    }
+    observeReveals(document);
   }
-  window.addEventListener('scroll',function(){
-    if(!busy){busy=true;window.requestAnimationFrame(update)}
-  },{passive:true});
-  window.addEventListener('resize',update,{passive:true});
-  topButton.addEventListener('click',function(){
-    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
-  });
-  update();
+  function initScrollUi(){
+    var bar=document.getElementById('scrollProgressBar'),topButton=document.getElementById('toTop');
+    if(!bar||!topButton)return;
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,busy=false;
+    function update(){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      bar.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+      topButton.classList.toggle('is-visible',window.scrollY>520);busy=false;
+    }
+    window.addEventListener('scroll',function(){if(!busy){busy=true;window.requestAnimationFrame(update)}},{passive:true});
+    window.addEventListener('resize',update,{passive:true});
+    topButton.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
+    update();
+  }
+  observeReveals(document);
+  initScrollUi();
+  fetch('./data/site.json',{cache:'no-store'})
+    .then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json()})
+    .then(renderContent)
+    .catch(function(error){console.warn('Редакторский контент пока не загружен; используется резервная разметка.',error)});
 })();
 </script>
 <style>
