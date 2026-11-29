@@ -491,6 +491,42 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
 @keyframes particleOrbit{from{transform:rotate(0) translateX(290px) rotate(0)}to{transform:rotate(360deg) translateX(290px) rotate(-360deg)}}
 @media(max-width:700px){.chrome-orbit{width:min(110vw,560px);top:45%}.chrome-core{inset:26%}.intro-logo-main{font-size:clamp(64px,18vw,112px)}.intro-caption{font-size:8px;letter-spacing:.12em}}
 @media(prefers-reduced-motion:reduce){.chrome-orbit{animation:chromeSceneIn .8s ease forwards!important}.chrome-core,.chrome-ring,.chrome-glint,.chrome-particle{animation:none!important}.intro-logo-main .char{animation:none!important;opacity:1!important;transform:none!important}.intro-logo-sub,.intro-caption{animation:none!important;opacity:1!important}}
+
+/* Symbiote-inspired liquid metal reveal: the dark mass gathers into the ODIN wordmark. */
+.chrome-orbit{display:none!important}
+.symbiote-scene{position:absolute;z-index:2;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.symbiote-form{position:absolute;width:min(92vw,1120px);height:auto;max-height:82vh;overflow:visible;opacity:0;transform:scale(.62);animation:gooArrival 1.15s .08s cubic-bezier(.16,.76,.18,1) forwards}
+.goo-mass{transform-origin:600px 280px;animation:gooPulse 1.15s ease-in-out infinite alternate}
+.goo-shadow{animation:gooShadow 1.6s ease-in-out infinite alternate}
+.goo-tendrils{transform-origin:600px 280px;animation:gooReach 2.1s .75s cubic-bezier(.2,.7,.15,1) both}
+.tendril{stroke-dasharray:520;stroke-dashoffset:520;animation:gooDraw 1.65s .55s cubic-bezier(.2,.7,.15,1) forwards}
+.tendril-two{animation-delay:.7s}.tendril-three{animation-delay:.82s}.tendril-four{animation-delay:.92s}.tendril-five{animation-delay:.65s}.tendril-six{animation-delay:1s}
+.goo-highlight{stroke-dasharray:300;stroke-dashoffset:300;animation:gooShine 1.1s 1.1s ease forwards}
+.goo-drops{animation:gooDrops 2.4s .6s ease-in-out both}
+.goo-floor{position:absolute;left:50%;top:68%;width:min(65vw,700px);height:90px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(170,180,186,.18),transparent 68%);filter:blur(16px);opacity:0;animation:gooFloor .9s .4s ease forwards}
+.intro-logo{z-index:4!important;transform:translateY(12px)!important}
+.intro-logo-main{clip-path:none!important;opacity:1!important;filter:drop-shadow(0 8px 34px rgba(255,255,255,.2))!important;animation:gooWordmark 1s 2.35s cubic-bezier(.2,.7,.16,1) both!important}
+.intro-logo-main .char{opacity:0;transform:translateY(40px) scale(.8);filter:blur(12px);background:linear-gradient(180deg,#fff 0%,#aeb6bb 26%,#fff 45%,#555e64 56%,#f2f4f5 76%,#7d858a 100%);background-clip:text;-webkit-background-clip:text;color:transparent;animation:gooLetter .72s calc(2.35s + var(--i)*.13s) cubic-bezier(.16,.76,.18,1) forwards!important}
+.intro-logo-sub{opacity:0;animation:subReveal .65s 3.15s ease forwards!important}
+.intro-caption{opacity:0;animation:captionReveal .6s 3.5s ease forwards!important}
+.intro-burst{display:none!important}
+.intro-progress{animation:loadLine 6.9s linear forwards!important}
+.intro.leaving .symbiote-form{animation:gooVanish .7s ease forwards!important}
+.intro.leaving .intro-logo{animation:logoLift .6s ease forwards!important}
+@keyframes gooArrival{0%{opacity:0;transform:scale(.45) rotate(-8deg);filter:blur(24px)}65%{opacity:1;transform:scale(1.04) rotate(2deg);filter:blur(0)}100%{opacity:.94;transform:scale(1) rotate(0)}}
+@keyframes gooPulse{from{transform:scale(.96) skewX(-1deg)}to{transform:scale(1.04) skewX(1deg)}}
+@keyframes gooShadow{from{opacity:.12;transform:scale(.8)}to{opacity:.32;transform:scale(1.12)}}
+@keyframes gooDraw{to{stroke-dashoffset:0}}
+@keyframes gooReach{0%{transform:scale(.45)}55%{transform:scale(1.08)}100%{transform:scale(.96)}}
+@keyframes gooShine{to{stroke-dashoffset:0}}
+@keyframes gooDrops{0%{opacity:0;transform:translateY(-28px)}30%{opacity:1}100%{opacity:.15;transform:translateY(38px)}}
+@keyframes gooFloor{to{opacity:1}}
+@keyframes gooWordmark{0%{filter:blur(8px);letter-spacing:.18em}100%{filter:blur(0);letter-spacing:normal}}
+@keyframes gooLetter{0%{opacity:0;transform:translateY(40px) scale(.8);filter:blur(12px)}65%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes gooVanish{to{opacity:0;transform:scale(1.35);filter:blur(22px)}}
+@media(max-width:700px){.symbiote-form{width:125vw;max-width:none;top:14%}.intro-logo-main{font-size:clamp(64px,18vw,112px)}}
+@media(prefers-reduced-motion:reduce){.symbiote-form{animation:gooArrival .8s ease forwards!important}.goo-tendrils,.goo-mass,.goo-shadow,.goo-highlight,.goo-drops,.goo-floor{animation:none!important}.intro-logo-main .char{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.intro-logo-sub,.intro-caption{animation:none!important;opacity:1!important}}
+
 </style>
 </head>
 <body class="intro-active">
@@ -500,7 +536,29 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
 <!-- Кинематографичная заставка: большая белая акула проходит сквозь логотип -->
 <div class="intro" id="intro" role="dialog" aria-label="Заставка ODIN STUDIO">
   <div class="intro-grid"></div><div class="intro-halo"></div>
-  <div class="chrome-orbit" aria-hidden="true"><div class="chrome-core"></div><div class="chrome-ring chrome-ring-a"></div><div class="chrome-ring chrome-ring-b"></div><div class="chrome-glint"></div><div class="chrome-particle chrome-particle-a"></div><div class="chrome-particle chrome-particle-b"></div></div>
+  <div class="symbiote-scene" aria-hidden="true">
+    <svg class="symbiote-form" viewBox="0 0 1200 560">
+      <defs>
+        <radialGradient id="gooBody" cx="38%" cy="28%" r="75%"><stop stop-color="#899197"/><stop offset=".12" stop-color="#343a3e"/><stop offset=".38" stop-color="#090b0d"/><stop offset=".7" stop-color="#020303"/><stop offset=".88" stop-color="#454d52"/><stop offset="1" stop-color="#090a0b"/></radialGradient>
+        <linearGradient id="gooEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f7f8"/><stop offset=".18" stop-color="#687178"/><stop offset=".5" stop-color="#090b0d"/><stop offset=".78" stop-color="#aab2b7"/><stop offset="1" stop-color="#111416"/></linearGradient>
+        <filter id="gooWarp" x="-35%" y="-35%" width="170%" height="170%"><feTurbulence type="fractalNoise" baseFrequency=".012 .026" numOctaves="2" seed="8" result="noise"><animate attributeName="baseFrequency" values=".012 .026;.018 .035;.012 .026" dur="3s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="gooGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+      </defs>
+      <g class="goo-tendrils" fill="none" stroke="url(#gooEdge)" stroke-linecap="round" filter="url(#gooWarp)">
+        <path class="tendril tendril-one" d="M590 285 C460 245 400 150 280 92 C215 61 165 80 110 35" stroke-width="31"/>
+        <path class="tendril tendril-two" d="M590 285 C730 220 790 126 915 112 C1010 100 1055 54 1100 20" stroke-width="25"/>
+        <path class="tendril tendril-three" d="M590 300 C450 350 370 425 245 440 C175 450 140 485 95 520" stroke-width="35"/>
+        <path class="tendril tendril-four" d="M610 300 C760 360 830 420 955 430 C1035 435 1080 480 1135 520" stroke-width="29"/>
+        <path class="tendril tendril-five" d="M600 270 C570 180 590 120 555 55" stroke-width="18"/>
+        <path class="tendril tendril-six" d="M620 310 C660 395 640 455 680 520" stroke-width="20"/>
+      </g>
+      <path class="goo-shadow" d="M600 110 C730 75 845 155 850 260 C900 360 790 445 660 440 C540 490 400 410 390 305 C345 205 470 110 600 110Z" fill="#dbe1e4" opacity=".22" filter="url(#gooGlow)"/>
+      <path class="goo-mass" d="M600 110 C730 75 845 155 850 260 C900 360 790 445 660 440 C540 490 400 410 390 305 C345 205 470 110 600 110Z" fill="url(#gooBody)" stroke="url(#gooEdge)" stroke-width="8" filter="url(#gooWarp)"/>
+      <path class="goo-highlight" d="M460 205 C510 130 625 110 715 145" fill="none" stroke="#f4f7f8" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+      <g class="goo-drops" fill="url(#gooEdge)"><ellipse cx="320" cy="170" rx="13" ry="25"/><ellipse cx="850" cy="175" rx="11" ry="22"/><ellipse cx="410" cy="420" rx="10" ry="19"/><ellipse cx="790" cy="405" rx="14" ry="24"/></g>
+    </svg>
+    <div class="goo-floor"></div>
+  </div>
   <div class="intro-burst" aria-hidden="true"><i style="--n:0;--x:-90px;--y:-75px;--r:0deg"></i><i style="--n:1;--x:-53px;--y:-22px;--r:47deg"></i><i style="--n:2;--x:-16px;--y:31px;--r:94deg"></i><i style="--n:3;--x:21px;--y:-66px;--r:141deg"></i><i style="--n:4;--x:58px;--y:-13px;--r:8deg"></i><i style="--n:5;--x:-85px;--y:40px;--r:55deg"></i><i style="--n:6;--x:-48px;--y:-57px;--r:102deg"></i><i style="--n:7;--x:-11px;--y:-4px;--r:149deg"></i><i style="--n:8;--x:26px;--y:49px;--r:16deg"></i><i style="--n:9;--x:63px;--y:-48px;--r:63deg"></i><i style="--n:10;--x:-80px;--y:5px;--r:110deg"></i><i style="--n:11;--x:-43px;--y:58px;--r:157deg"></i><i style="--n:12;--x:-6px;--y:-39px;--r:24deg"></i><i style="--n:13;--x:31px;--y:14px;--r:71deg"></i><i style="--n:14;--x:68px;--y:67px;--r:118deg"></i><i style="--n:15;--x:-75px;--y:-30px;--r:165deg"></i><i style="--n:16;--x:-38px;--y:23px;--r:32deg"></i><i style="--n:17;--x:-1px;--y:-74px;--r:79deg"></i><i style="--n:18;--x:36px;--y:-21px;--r:126deg"></i><i style="--n:19;--x:73px;--y:32px;--r:173deg"></i><i style="--n:20;--x:-70px;--y:-65px;--r:40deg"></i><i style="--n:21;--x:-33px;--y:-12px;--r:87deg"></i><i style="--n:22;--x:4px;--y:41px;--r:134deg"></i><i style="--n:23;--x:41px;--y:-56px;--r:1deg"></i></div>
   <div class="intro-logo" aria-label="ODIN STUDIO">
     <div class="intro-logo-main" aria-hidden="true"><span class="char" style="--i:0">O</span><span class="char" style="--i:1">D</span><span class="char" style="--i:2">I</span><span class="char" style="--i:3">N</span></div>
@@ -606,7 +664,7 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
     document.querySelector('.hero-title')?.classList.add('entered');
     setTimeout(() => { intro.style.display='none'; }, 820);
   };
-  const introTimer = setTimeout(finishIntro, 5600);
+  const introTimer = setTimeout(finishIntro, 6900);
   $('#skipIntro')?.addEventListener('click', () => { clearTimeout(introTimer); finishIntro(); });
   // Reveal sections progressively without leaving content hidden if IntersectionObserver is unavailable.
   const revealItems = $$('.reveal');
