@@ -36,10 +36,16 @@ export async function onRequestGet({ request, env }) {
     return json({ error: "База отзывов не подключена." }, 503);
   }
 
+  const url = new URL(request.url);
+  const status = url.searchParams.get("status") || "pending";
+  if (!["pending", "approved", "rejected"].includes(status)) {
+    return json({ error: "Неизвестный статус очереди." }, 400);
+  }
+
   try {
     const { results = [] } = await env.REVIEWS_DB.prepare(
-      "SELECT id, name, service, rating, message, created_at FROM reviews WHERE status = 'pending' ORDER BY created_at ASC LIMIT 100"
-    ).all();
+      "SELECT id, name, service, rating, message, created_at FROM reviews WHERE status = ? ORDER BY created_at DESC LIMIT 100"
+    ).bind(status).all();
     return json({ items: results });
   } catch {
     return json({ error: "Не удалось получить список отзывов." }, 503);
@@ -63,11 +69,19 @@ export async function onRequestPost({ request, env }) {
 
   const id = typeof payload.id === "string" ? payload.id : "";
   const action = payload.action;
-  if (!id || !["approve", "reject"].includes(action)) {
+  if (!id || !["approve", "reject", "delete"].includes(action)) {
     return json({ error: "Укажите отзыв и действие." }, 400);
   }
 
   try {
+    if (action === "delete") {
+      const result = await env.REVIEWS_DB.prepare(
+        "DELETE FROM reviews WHERE id = ?"
+      ).bind(id).run();
+      if (!result.meta?.changes) return json({ error: "Отзыв не найден." }, 404);
+      return json({ ok: true, status: "deleted" });
+    }
+
     const status = action === "approve" ? "approved" : "rejected";
     const result = await env.REVIEWS_DB.prepare(
       "UPDATE reviews SET status = ? WHERE id = ? AND status = 'pending'"
