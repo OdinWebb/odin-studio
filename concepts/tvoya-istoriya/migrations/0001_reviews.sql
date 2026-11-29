@@ -10,13 +10,3 @@ CREATE TABLE IF NOT EXISTS reviews (
 
 CREATE INDEX IF NOT EXISTS idx_reviews_status_created
   ON reviews(status, created_at DESC);
-
-CREATE TABLE IF NOT EXISTS review_rate_limits (
-  ip_hash TEXT PRIMARY KEY,
-  attempts INTEGER NOT NULL DEFAULT 0,
-  window_started_at TEXT NOT NULL,
-  updated_at TEXT NOT NULL
-);
-
-CREATE INDEX IF NOT EXISTS idx_review_rate_limits_updated
-  ON review_rate_limits(updated_at);
