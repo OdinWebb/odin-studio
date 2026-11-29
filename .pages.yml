@@ -345,3 +345,33 @@ content:
           - name: website
             label: Официальный сайт
             type: string
+      - name: faq
+        label: Частые вопросы
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок раздела
+            type: string
+          - name: description
+            label: Пояснение
+            type: text
+          - name: items
+            label: Вопросы и ответы
+            type: object
+            list:
+              max: 30
+              collapsible:
+                collapsed: true
+                summary: "{fields.question}"
+            fields:
+              - name: question
+                label: Вопрос
+                type: string
+                required: true
+              - name: answer
+                label: Ответ
+                type: text
+                required: true
