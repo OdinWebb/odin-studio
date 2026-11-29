@@ -617,7 +617,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         service:String(fields.get('service')||'').trim(),
         rating:rating,
         review:String(fields.get('review')||'').trim(),
-        website:String(fields.get('website')||'')
+        website:String(fields.get('website')||''),
+        consent:fields.get('sendConsent')==='on'
       };
       if(status)status.textContent='Отправляем отзыв на проверку…';
       try{
