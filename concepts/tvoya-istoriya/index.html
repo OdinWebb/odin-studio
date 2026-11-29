@@ -144,16 +144,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 
 <section class="wrap section" id="gallery">
-<div class="section-head"><div><div class="eyebrow">Работы студии</div><h2>Портфолио</h2></div><p class="section-note">Фотографии размещены в галерее официального сайта «Твоей Истории». Здесь можно рассмотреть примеры маникюра, педикюра и оформления бровей и ресниц.</p></div>
-<div class="gallery gallery-mosaic">
-<figure class="gallery-card"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="Работа студии: маникюр в тёмном оттенке с золотистым акцентом" loading="lazy"><figcaption>Маникюр · портфолио студии</figcaption></figure>
-<figure class="gallery-card"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" loading="lazy"><figcaption>Маникюр · портфолио студии</figcaption></figure>
-<figure class="gallery-card"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg" alt="Работа студии: нежный маникюр с цветочным дизайном" loading="lazy"><figcaption>Дизайн ногтей</figcaption></figure>
-<figure class="gallery-card"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/480c52d4f3544f245450fcc71f93c422.jpg" alt="Работа студии: педикюр с тёмным покрытием" loading="lazy"><figcaption>Педикюр · портфолио студии</figcaption></figure>
-<figure class="gallery-card"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/fd3852011515fcbaf12a62f279d73857.jpg" alt="Работа студии: оформление бровей" loading="lazy"><figcaption>Брови · портфолио студии</figcaption></figure>
-<figure class="gallery-card"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/6a3c033a00ba985c6272aec10f259d87.jpg" alt="Работа студии: ресницы и оформление бровей" loading="lazy"><figcaption>Ресницы и брови</figcaption></figure>
+<div class="section-head"><div><div class="eyebrow">Работы студии</div><h2>Портфолио</h2></div><p class="section-note">Листай фотографии работ из открытой галереи официального сайта «Твоей Истории». На компьютере используй стрелки, на телефоне — свайп.</p></div>
+<div class="gallery-carousel" id="studioGallery" aria-label="Фотогалерея студии">
+<div class="gallery-viewport" tabindex="0" aria-label="Слайды. Используй стрелки влево и вправо для переключения">
+<div class="gallery-track">
+<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="Работа студии: маникюр в тёмном оттенке с золотистым акцентом" loading="lazy"><figcaption><span>01</span> Маникюр · портфолио студии</figcaption></figure>
+<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" loading="lazy"><figcaption><span>02</span> Маникюр · портфолио студии</figcaption></figure>
+<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg" alt="Работа студии: нежный маникюр с цветочным дизайном" loading="lazy"><figcaption><span>03</span> Дизайн ногтей</figcaption></figure>
+<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/480c52d4f3544f245450fcc71f93c422.jpg" alt="Работа студии: педикюр с тёмным покрытием" loading="lazy"><figcaption><span>04</span> Педикюр · портфолио студии</figcaption></figure>
+<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/fd3852011515fcbaf12a62f279d73857.jpg" alt="Работа студии: оформление бровей" loading="lazy"><figcaption><span>05</span> Брови · портфолио студии</figcaption></figure>
+<figure class="gallery-slide"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/6a3c033a00ba985c6272aec10f259d87.jpg" alt="Работа студии: ресницы и оформление бровей" loading="lazy"><figcaption><span>06</span> Ресницы и брови</figcaption></figure>
 </div>
-<p class="photo-note">Изображения взяты из открытой фотогалереи официального сайта студии.</p>
+<button class="gallery-arrow gallery-prev" type="button" aria-label="Предыдущая фотография">‹</button>
+<button class="gallery-arrow gallery-next" type="button" aria-label="Следующая фотография">›</button>
+</div>
+<div class="gallery-toolbar">
+<div class="gallery-dots" role="group" aria-label="Выбрать фотографию">
+<button type="button" class="gallery-dot is-active" aria-label="Фотография 1" aria-pressed="true"></button>
+<button type="button" class="gallery-dot" aria-label="Фотография 2" aria-pressed="false"></button>
+<button type="button" class="gallery-dot" aria-label="Фотография 3" aria-pressed="false"></button>
+<button type="button" class="gallery-dot" aria-label="Фотография 4" aria-pressed="false"></button>
+<button type="button" class="gallery-dot" aria-label="Фотография 5" aria-pressed="false"></button>
+<button type="button" class="gallery-dot" aria-label="Фотография 6" aria-pressed="false"></button>
+</div>
+<div class="gallery-count" aria-live="polite" aria-atomic="true"><span id="galleryCurrent">01</span> <i>/</i> 06</div>
+</div>
+<div class="gallery-thumbs" role="group" aria-label="Миниатюры фотографий">
+<button class="gallery-thumb is-active" type="button" aria-label="Показать фотографию 1" aria-pressed="true"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Показать фотографию 2" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Показать фотографию 3" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Показать фотографию 4" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/480c52d4f3544f245450fcc71f93c422.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Показать фотографию 5" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/fd3852011515fcbaf12a62f279d73857.jpg" alt="" loading="lazy"></button>
+<button class="gallery-thumb" type="button" aria-label="Показать фотографию 6" aria-pressed="false"><img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/6a3c033a00ba985c6272aec10f259d87.jpg" alt="" loading="lazy"></button>
+</div>
+</div>
+<p class="photo-note">Фотографии размещены в открытой фотогалерее официального сайта студии.</p>
 </section>
 
 <section class="about" id="about"><div class="wrap section about-grid">
@@ -198,6 +223,63 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     });
   },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
   nodes.forEach(function(node){observer.observe(node)});
+})();
+(function(){
+  var root=document.getElementById('studioGallery');
+  if(!root)return;
+  var viewport=root.querySelector('.gallery-viewport');
+  var track=root.querySelector('.gallery-track');
+  var slides=Array.prototype.slice.call(root.querySelectorAll('.gallery-slide'));
+  var dots=Array.prototype.slice.call(root.querySelectorAll('.gallery-dot'));
+  var thumbs=Array.prototype.slice.call(root.querySelectorAll('.gallery-thumb'));
+  var current=document.getElementById('galleryCurrent');
+  var prev=root.querySelector('.gallery-prev');
+  var next=root.querySelector('.gallery-next');
+  var index=0;
+  var startX=0;
+  var startY=0;
+  var minSwipe=42;
+  function show(nextIndex){
+    index=(nextIndex+slides.length)%slides.length;
+    track.style.transform='translate3d(-'+(index*100)+'%,0,0)';
+    dots.forEach(function(dot,i){
+      var active=i===index;
+      dot.classList.toggle('is-active',active);
+      dot.setAttribute('aria-pressed',active?'true':'false');
+    });
+    thumbs.forEach(function(thumb,i){
+      var active=i===index;
+      thumb.classList.toggle('is-active',active);
+      thumb.setAttribute('aria-pressed',active?'true':'false');
+    });
+    if(current)current.textContent=String(index+1).padStart(2,'0');
+    slides.forEach(function(slide,i){
+      if(i===index){slide.removeAttribute('aria-hidden')}
+      else{slide.setAttribute('aria-hidden','true')}
+    });
+  }
+  prev.addEventListener('click',function(){show(index-1)});
+  next.addEventListener('click',function(){show(index+1)});
+  dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i)})});
+  thumbs.forEach(function(thumb,i){thumb.addEventListener('click',function(){show(i)})});
+  viewport.addEventListener('keydown',function(event){
+    if(event.key==='ArrowLeft'){event.preventDefault();show(index-1)}
+    if(event.key==='ArrowRight'){event.preventDefault();show(index+1)}
+    if(event.key==='Home'){event.preventDefault();show(0)}
+    if(event.key==='End'){event.preventDefault();show(slides.length-1)}
+  });
+  viewport.addEventListener('touchstart',function(event){
+    if(!event.changedTouches.length)return;
+    startX=event.changedTouches[0].clientX;
+    startY=event.changedTouches[0].clientY;
+  },{passive:true});
+  viewport.addEventListener('touchend',function(event){
+    if(!event.changedTouches.length)return;
+    var dx=event.changedTouches[0].clientX-startX;
+    var dy=event.changedTouches[0].clientY-startY;
+    if(Math.abs(dx)>minSwipe&&Math.abs(dx)>Math.abs(dy)*1.2)show(index+(dx<0?1:-1));
+  },{passive:true});
+  show(0);
 })();
 (function(){
   var bar=document.getElementById('scrollProgressBar');
@@ -357,6 +439,50 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
 }
 
 
+
+/* Accessible image carousel */
+.gallery-carousel{max-width:100%;margin:0 auto}
+.gallery-viewport{position:relative;overflow:hidden;background:#e8e2d8;outline-offset:5px;touch-action:pan-y;box-shadow:0 18px 48px rgba(45,39,30,.08)}
+.gallery-track{display:flex;width:100%;transition:transform .75s cubic-bezier(.22,.7,.2,1);will-change:transform}
+.gallery-slide{position:relative;flex:0 0 100%;width:100%;height:clamp(340px,52vw,620px);margin:0;overflow:hidden;background:#ddd5ca}
+.gallery-slide:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(25,23,20,.62));pointer-events:none}
+.gallery-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transform:scale(1.015)}
+.gallery-slide[aria-hidden="true"] img{transform:scale(1.055)}
+.gallery-slide figcaption{position:absolute;z-index:2;left:clamp(20px,4vw,48px);bottom:clamp(20px,4vw,42px);display:flex;align-items:center;gap:14px;color:#fffdfa;font:clamp(17px,2.4vw,25px)/1.3 var(--serif);text-shadow:0 2px 15px rgba(0,0,0,.3)}
+.gallery-slide figcaption span{font:700 11px var(--sans);letter-spacing:.16em;color:#e7d8c4;border-right:1px solid rgba(255,255,255,.55);padding-right:14px}
+.gallery-arrow{position:absolute;z-index:4;top:50%;display:grid;place-items:center;width:52px;height:52px;margin-top:-26px;border:1px solid rgba(255,255,255,.65);border-radius:50%;background:rgba(35,32,28,.48);backdrop-filter:blur(8px);color:#fff;font:32px/1 var(--serif);cursor:pointer;transition:background .25s,transform .25s,border-color .25s}
+.gallery-arrow:hover{background:#292925;border-color:#fff;transform:scale(1.06)}
+.gallery-prev{left:20px}.gallery-next{right:20px}
+.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.gallery-dots{display:flex;align-items:center;gap:9px}
+.gallery-dot{width:7px;height:7px;padding:0;border:0;border-radius:20px;background:#b8ad9e;cursor:pointer;transition:width .3s,background .3s}
+.gallery-dot.is-active{width:28px;background:#705c43}
+.gallery-count{font:14px var(--sans);font-weight:700;letter-spacing:.1em;color:#393a35;font-variant-numeric:tabular-nums}
+.gallery-count i{margin:0 5px;color:#a18a70;font-style:normal}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.gallery-thumb{position:relative;height:100px;padding:0;border:2px solid transparent;background:#ddd5ca;overflow:hidden;cursor:pointer;opacity:.62;transition:opacity .3s,border-color .3s,transform .3s}
+.gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .55s}
+.gallery-thumb:hover{opacity:1;transform:translateY(-2px)}
+.gallery-thumb:hover img{transform:scale(1.06)}
+.gallery-thumb.is-active{opacity:1;border-color:#705c43}
+.gallery-thumb:focus-visible,.gallery-dot:focus-visible,.gallery-arrow:focus-visible{outline:3px solid #705c43;outline-offset:3px}
+.gallery-viewport:focus-visible{outline:3px solid #705c43}
+@media(max-width:800px){
+ .gallery-slide{height:clamp(320px,74vw,500px)}
+ .gallery-arrow{width:46px;height:46px;margin-top:-23px}
+ .gallery-prev{left:12px}.gallery-next{right:12px}
+ .gallery-thumbs{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+ .gallery-thumb{height:72px}
+}
+@media(max-width:460px){
+ .gallery-slide{height:390px}
+ .gallery-slide figcaption{left:16px;bottom:18px;font-size:19px}
+ .gallery-arrow{width:40px;height:40px;margin-top:-20px;font-size:26px;background:rgba(35,32,28,.62)}
+ .gallery-thumbs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .gallery-thumb{height:76px}
+ .gallery-toolbar{padding:14px 0 12px}
+}
+
 /* Editorial motion layer */
 @keyframes hero-photo-drift{
   0%{transform:scale(1.035) translate3d(0,0,0)}
@@ -471,6 +597,74 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
 .about-copy .eyebrow{display:inline-block;position:relative}
 .about-copy .eyebrow:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:#a18a70;transform:scaleX(0);transform-origin:left;transition:transform .7s .2s ease}
 .about-grid.is-visible .about-copy .eyebrow:after{transform:scaleX(1)}
+
+
+/* Final text contrast and readable type scale */
+body{font-size:17px;line-height:1.72;color:#292a25}
+.demo{font-size:11px;line-height:1.6;color:#f8f5ef;letter-spacing:.09em}
+.brand small{color:#45453f}
+.links{color:#33342e;font-size:14px;font-weight:600}
+.nav-cta,.btn{font-size:14px;font-weight:700;letter-spacing:.025em}
+.eyebrow{font-size:12px;font-weight:700;color:#705c43;letter-spacing:.13em}
+h1{color:#24251f}
+h1 em{color:#705c43}
+.lead{font-size:19px;line-height:1.78;color:#393a34}
+.intro-strip{color:#41423b;font-size:12px;font-weight:700;letter-spacing:.08em}
+.section-head h2,.about-copy h2,.booking h2{color:#292a25}
+.section-note{font-size:16px;line-height:1.8;color:#41423b}
+.service h3{color:#292a25}
+.service p{font-size:15.5px;line-height:1.8;color:#41423b}
+.service-num{font-size:11px;font-weight:700;color:#705c43}
+.about-copy p{font-size:17px;line-height:1.85;color:#393a34}
+.booking{color:#fffdfa}
+.booking h2{color:#fffdfa}
+.booking p{font-size:17px;line-height:1.8;color:#eee8de}
+.booking .section-note{color:#eee8de}
+.booking .eyebrow{color:#e0c9ac}
+.hours-note{color:#f0e9df;font-size:14px;line-height:1.75}
+.branch-card{color:#292a25}
+.branch-card h3{color:#292a25}
+.branch-address{color:#393a34;font-size:16px}
+.branch-number{font-size:12px}
+.branch-phone a{color:#292a25;font-weight:700}
+.branch-social{font-size:14px;color:#33342e}
+.contact-item span{font-size:12px;font-weight:700;color:#705c43}
+.contact-item strong,.contact-item a{color:#292a25}
+.contact-note h3{color:#292a25}
+.contact-note p{font-size:16px;line-height:1.85;color:#393a34}
+.map-caption{font-size:14px;line-height:1.6;color:#33342e}
+.map-caption a,.contact-item a,.footer a{color:#51402e;text-decoration:underline;text-decoration-color:rgba(81,64,46,.45);text-underline-offset:3px}
+.map-caption a:hover,.contact-item a:hover,.footer a:hover{color:#292a25;text-decoration-color:#292a25}
+.footer-inner{font-size:13px;line-height:1.7;color:#41423b}
+.footer-brand{color:#292a25}
+.footer small{font-size:11px;color:#4f5049}
+.photo-note,.price-note,.hours-note{font-size:14px;line-height:1.75}
+.price-row{font-size:15px;line-height:1.65;color:#34352f}
+.price-row b{font-size:15px;color:#24251f}
+.price-footnote{font-size:14px;line-height:1.75;color:#41423b}
+.price-subhead{font-size:13px}
+.price-group summary{color:#292a25}
+.price-group summary small{font-size:14px;color:#705c43}
+@media(max-width:800px){
+ .lead{font-size:18px}
+ .section-note{font-size:15.5px}
+ .service p{font-size:15px}
+ .booking p{font-size:16px}
+ .mobile-nav a{font-size:13px;color:#292a25}
+}
+@media(max-width:460px){
+ body{font-size:16px}
+ .lead{font-size:17px}
+ .section-note{font-size:15px}
+ .service p{font-size:15px}
+ .price-row,.price-row b{font-size:14px}
+ .contact-note p{font-size:15px}
+ .footer-inner{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gallery-track,.gallery-slide img,.gallery-arrow,.gallery-thumb,.gallery-thumb img,.gallery-dot{transition:none!important}
+ .gallery-slide img{transform:none!important}
+}
 
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
