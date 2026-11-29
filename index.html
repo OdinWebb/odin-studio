@@ -397,6 +397,22 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
 .section-note{max-width:510px}
 @media(max-width:700px){.wrap{width:min(calc(100% - 36px),var(--max))}.project-card:hover{transform:none}}
 
+
+/* INTRO VISIBILITY FIX — keep the splash visible on all motion preferences. */
+.intro .shark-stage{display:block!important;visibility:visible!important;opacity:1;animation:sharkPass 5.75s cubic-bezier(.18,.72,.16,1) both!important}
+.intro .intro-logo{visibility:visible!important}
+.intro .intro-logo-main .char{animation-duration:.72s!important}
+.intro .intro-progress{animation-duration:6.2s!important}
+@media(prefers-reduced-motion:reduce){
+  .intro .shark-stage{animation:none!important;opacity:.92!important;transform:translate(-50%,-48%) scale(.9)!important}
+  .intro .shark-swim{animation:none!important}
+  .intro .intro-logo{animation:none!important;opacity:1!important}
+  .intro .intro-logo-main{animation:none!important;opacity:1!important;filter:none!important}
+  .intro .intro-logo-main .char{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+  .intro .intro-logo-sub,.intro .intro-caption{animation:none!important;opacity:1!important}
+  .intro .intro-progress{animation:none!important;width:100%!important}
+}
+
 </style>
 </head>
 <body class="intro-active">
@@ -558,7 +574,7 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
     document.querySelector('.hero-title')?.classList.add('entered');
     setTimeout(() => { intro.style.display='none'; }, 820);
   };
-  const introTimer = setTimeout(finishIntro, 4050);
+  const introTimer = setTimeout(finishIntro, 6200);
   $('#skipIntro')?.addEventListener('click', () => { clearTimeout(introTimer); finishIntro(); });
   // Reveal sections progressively without leaving content hidden if IntersectionObserver is unavailable.
   const revealItems = $$('.reveal');
