@@ -83,7 +83,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <section class="wrap section" id="prices">
 <div class="section-head"><div><div class="eyebrow">Прозрачно о стоимости</div><h2>Прайс студии</h2></div><p class="section-note">Цены перенесены с прайс-листов на официальном сайте «Твоей Истории». Перед визитом уточни актуальность стоимости и детали процедуры.</p></div>
 <div class="price-grid">
-<details class="price-group" open><summary><span>Маникюр</span><small>от 1 200 ₽</small></summary><div class="price-content">
+<details class="price-group"><summary><span>Маникюр</span><small>от 1 200 ₽</small></summary><div class="price-content">
 <div class="price-row"><span>Женский маникюр без покрытия</span><b>1 200 ₽</b></div>
 <div class="price-row"><span>Мужской маникюр</span><b>1 500 ₽</b></div>
 <div class="price-row"><span>Маникюр с гель-лаком (длина до 3)</span><b>2 200 ₽</b></div>
@@ -127,7 +127,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <div class="price-row"><span>Покрытие прозрачным / цветным лаком</span><b>200 / 300 ₽</b></div>
 <p class="price-footnote">Категория «Топ-мастер»: +300 ₽ к основному прайсу. В описании Smart-педикюра на официальном прайсе указано использование молекулярного масла.</p>
 </div></details>
-<details class="price-group"><summary><span>Ресницы и брови</span><small>от 250 ₽</small></summary><div class="price-content">
+<details class="price-group"><summary><span>Брови и ресницы</span><small>от 800 ₽</small></summary><div class="price-content">
 <div class="price-row"><span>Оформление бровей</span><b>800 ₽</b></div>
 <div class="price-row"><span>Оформление и окрашивание бровей</span><b>1 200 ₽</b></div>
 <div class="price-row"><span>Долговременная укладка бровей без окрашивания</span><b>1 600 ₽</b></div>
@@ -325,6 +325,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
 .booking .section-note{color:#e0d9ce}.booking .eyebrow{color:#d8c4aa}.booking .section-head{align-items:flex-end}
 @media(max-width:900px){.price-grid{grid-template-columns:1fr}.price-group summary{font-size:24px}}
 @media(max-width:800px){
+ html{scroll-padding-top:126px}
  .wrap{width:min(100% - 36px,680px)}
  .links{display:none}
  .lead{font-size:17px}
@@ -338,6 +339,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
  .hours-note{margin-bottom:0}
 }
 @media(max-width:460px){
+ html{scroll-padding-top:122px}
  .demo{font-size:10px}
  .nav-cta{font-size:12px}
  .brand{font-size:22px}
