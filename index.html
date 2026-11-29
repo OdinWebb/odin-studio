@@ -413,59 +413,105 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
   .intro .intro-progress{animation:none!important;width:100%!important}
 }
 
+
+/* CINEMATIC INTRO REBUILD — clear timing, strong silhouette, no whale-like blob. */
+.intro{isolation:isolate;overflow:hidden;background:#030405!important}
+.intro .intro-grid{opacity:.16!important}
+.intro .intro-halo{opacity:.75!important;background:radial-gradient(ellipse at 50% 48%,rgba(180,190,198,.16),transparent 58%)!important}
+.intro .shark-stage{z-index:5!important;display:block!important;visibility:visible!important;position:absolute!important;left:50%!important;top:50%!important;width:min(124vw,1640px)!important;height:min(78vh,820px)!important;opacity:0;transform:translate(-160%,-50%) scale(.78);filter:drop-shadow(0 28px 42px rgba(0,0,0,.9))!important;animation:odinSharkCross 6.35s cubic-bezier(.42,0,.2,1) both!important;pointer-events:none}
+.intro .shark-art{width:100%!important;height:100%!important;overflow:visible}
+.intro .shark-swim{transform-origin:50% 50%;animation:odinSharkGlide 1.15s ease-in-out infinite alternate}
+.intro .intro-logo{z-index:3!important;transform:none!important;animation:odinLogoHold 5.2s ease both!important}
+.intro .intro-logo-main{clip-path:none!important;animation:none!important;filter:drop-shadow(0 8px 34px rgba(255,255,255,.2))!important;opacity:1!important}
+.intro .intro-logo-main .char{opacity:0;transform:translateY(34px) rotateX(28deg);animation:charRevealPremium .72s calc(.55s + var(--i)*.12s) cubic-bezier(.2,.7,.16,1) forwards!important}
+.intro .intro-logo-sub{opacity:0;animation:subReveal .65s 1.15s ease forwards!important}
+.intro .intro-caption{opacity:0;animation:captionReveal .6s 1.35s ease forwards!important}
+.intro .intro-burst{z-index:7!important}
+.intro .intro-burst i{width:3px;height:3px}
+.intro .intro-progress{animation:loadLine 7s linear forwards!important}
+.intro.impact .intro-logo-main .char,.intro.impact .intro-logo-sub{animation:odinLogoShatter .72s calc(var(--i,0)*18ms) cubic-bezier(.15,.7,.18,1) forwards!important}
+.intro.impact .intro-burst i{animation:logoShatter .9s calc(var(--n)*10ms) cubic-bezier(.16,.7,.2,1) forwards!important}
+.intro.leaving .shark-stage{animation:odinSharkExit .9s cubic-bezier(.5,0,.2,1) forwards!important}
+.intro.leaving .intro-caption{opacity:0!important;transition:opacity .25s ease}
+@keyframes odinSharkCross{
+  0%{opacity:0;transform:translate(-160%,-50%) scale(.78)}
+  10%{opacity:1;transform:translate(-118%,-50%) scale(.9)}
+  37%{opacity:1;transform:translate(-47%,-50%) scale(1.02)}
+  55%{opacity:1;transform:translate(-7%,-50%) scale(1.05)}
+  76%{opacity:.96;transform:translate(48%,-50%) scale(1.02)}
+  100%{opacity:0;transform:translate(145%,-50%) scale(.88)}
+}
+@keyframes odinSharkGlide{from{transform:translateY(-7px) rotate(-.25deg)}to{transform:translateY(8px) rotate(.3deg)}}
+@keyframes odinLogoHold{0%,78%{transform:translateY(8px) scale(1);opacity:1}100%{transform:translateY(0) scale(.98);opacity:1}}
+@keyframes odinLogoShatter{0%{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}25%{opacity:.9}100%{opacity:0;filter:blur(8px);transform:translate(var(--x,0),var(--y,-24px)) rotate(var(--r,12deg)) scale(.25)}}
+@keyframes odinSharkExit{to{opacity:0;filter:blur(10px);transform:translate(155%,-50%) scale(1.12)}}
+@media(max-width:700px){
+ .intro .shark-stage{width:170vw!important;height:60vh!important;top:49%!important}
+ .intro .intro-logo-main{font-size:clamp(64px,18vw,112px)}
+ .intro .intro-caption{font-size:8px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){
+ .intro .shark-stage{animation:none!important;opacity:.94!important;transform:translate(-50%,-50%) scale(.92)!important}
+ .intro .shark-swim{animation:none!important}
+ .intro .intro-logo{animation:none!important;opacity:1!important}
+ .intro .intro-logo-main .char{animation:none!important;opacity:1!important;transform:none!important}
+ .intro .intro-logo-sub,.intro .intro-caption{animation:none!important;opacity:1!important}
+ .intro .intro-progress{animation:none!important;width:100%!important}
+ .intro.impact .intro-logo-main .char,.intro.impact .intro-logo-sub{opacity:0!important}
+}
+
 </style>
 </head>
 <body class="intro-active">
 <a class="skip-link" href="#home">Перейти к содержимому</a>
 <div class="noise" aria-hidden="true"></div>
 <div class="progress-line" aria-hidden="true"><span id="pageProgress"></span></div>
-<!-- Встроенная заставка: чёрная жидкая масса раскрывает название студии -->
+<!-- Кинематографичная заставка: большая белая акула проходит сквозь логотип -->
 <div class="intro" id="intro" role="dialog" aria-label="Заставка ODIN STUDIO">
   <div class="intro-grid"></div><div class="intro-halo"></div>
-  <div class="liquid-stage" aria-hidden="true">
-    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <linearGradient id="liquidBlack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050505"/><stop offset=".22" stop-color="#303337"/><stop offset=".39" stop-color="#090909"/><stop offset=".55" stop-color="#8d9297"/><stop offset=".63" stop-color="#080808"/><stop offset=".82" stop-color="#292d30"/><stop offset="1" stop-color="#030303"/></linearGradient>
-        <linearGradient id="liquidEdge" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#111"/><stop offset=".3" stop-color="#f2f3f4"/><stop offset=".48" stop-color="#565b60"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#151515"/></linearGradient>
-        <linearGradient id="liquidSilver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111"/><stop offset=".34" stop-color="#f3f4f5"/><stop offset=".58" stop-color="#6c7277"/><stop offset=".76" stop-color="#fff"/><stop offset="1" stop-color="#17191b"/></linearGradient>
-        <filter id="liquidGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 25 -10" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter>
-        <filter id="liquidDistort"><feTurbulence type="fractalNoise" baseFrequency=".009 .028" numOctaves="2" seed="12" result="noise"><animate attributeName="baseFrequency" values=".009 .028;.022 .012;.009 .028" dur="5s" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G"><animate attributeName="scale" values="20;43;20" dur="4.2s" repeatCount="indefinite"/></feDisplacementMap></filter>
-      </defs>
-      <g filter="url(#liquidGoo)">
-        <path class="liquid-body" d="M72 300 C110 170 225 160 325 218 C425 78 555 158 615 230 C690 125 815 145 890 218 C1010 135 1125 208 1136 310 C1152 410 1030 462 940 390 C832 505 710 445 640 370 C520 485 410 420 340 350 C218 442 103 420 72 300Z"/>
-        <path class="liquid-vein" d="M88 326 C205 95 330 485 500 264 S795 72 930 300 S1080 450 1140 235"/>
-        <path class="liquid-vein thin" d="M140 230 C278 406 402 90 565 270 S820 470 1035 180"/>
-        <ellipse class="liquid-glob glob-a" cx="215" cy="180" rx="115" ry="50"/>
-        <ellipse class="liquid-glob glob-b" cx="975" cy="390" rx="135" ry="45"/>
-        <ellipse class="liquid-glob glob-c" cx="700" cy="120" rx="75" ry="28"/>
-      </g>
-      <g class="liquid-droplets"><circle class="liquid-droplet" cx="190" cy="175" r="8"/><circle class="liquid-droplet" cx="1010" cy="120" r="5"/><circle class="liquid-droplet" cx="900" cy="440" r="10"/><circle class="liquid-droplet" cx="340" cy="420" r="4"/><circle class="liquid-droplet" cx="760" cy="110" r="3"/></g>
-    </svg>
-  </div>
   <div class="shark-stage" aria-hidden="true">
-    <svg class="shark-art" viewBox="0 0 1200 560" role="presentation">
+    <svg class="shark-art" viewBox="0 0 1400 620" role="presentation" aria-hidden="true">
       <defs>
-        <linearGradient id="sharkSteel" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#f4f5f5"/><stop offset=".18" stop-color="#687078"/><stop offset=".42" stop-color="#20252a"/><stop offset=".68" stop-color="#080a0c"/><stop offset=".86" stop-color="#727b82"/><stop offset="1" stop-color="#171a1d"/></linearGradient>
-        <linearGradient id="sharkBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5f5f2"/><stop offset="1" stop-color="#92999e"/></linearGradient>
-        <linearGradient id="sharkFin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe2e4"/><stop offset=".38" stop-color="#343a40"/><stop offset="1" stop-color="#08090a"/></linearGradient>
-        <filter id="sharkGlow"><feGaussianBlur stdDeviation="13"/></filter>
+        <linearGradient id="greatWhiteTop" x1="0" y1="0" x2=".12" y2="1"><stop stop-color="#f4f6f7"/><stop offset=".13" stop-color="#9ca5ab"/><stop offset=".34" stop-color="#30383e"/><stop offset=".62" stop-color="#101519"/><stop offset=".82" stop-color="#68737b"/><stop offset="1" stop-color="#20272c"/></linearGradient>
+        <linearGradient id="greatWhiteBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#d9dfe2"/><stop offset="1" stop-color="#879198"/></linearGradient>
+        <linearGradient id="greatWhiteFin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5e9eb"/><stop offset=".25" stop-color="#69747c"/><stop offset=".7" stop-color="#1b2227"/><stop offset="1" stop-color="#080c0f"/></linearGradient>
+        <linearGradient id="greatWhiteRim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#aeb8be" stop-opacity="0"/></linearGradient>
+        <filter id="greatWhiteShadow" x="-20%" y="-40%" width="150%" height="190%"><feGaussianBlur stdDeviation="20"/></filter>
+        <filter id="greatWhiteShine"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
-      <ellipse cx="590" cy="320" rx="430" ry="115" fill="#cbd0d4" opacity=".14" filter="url(#sharkGlow)"/>
+      <ellipse cx="705" cy="452" rx="520" ry="78" fill="#dbe3e8" opacity=".16" filter="url(#greatWhiteShadow)"/>
       <g class="shark-swim">
-        <path d="M170 279 C95 235 62 180 32 143 C100 166 151 190 205 232 C300 170 470 151 642 174 C760 189 858 224 952 246 C1008 258 1057 263 1112 246 C1086 288 1045 313 992 324 C865 355 737 375 597 369 C435 362 291 337 205 310Z" fill="url(#sharkSteel)" stroke="#d7dcdf" stroke-opacity=".48" stroke-width="3"/>
-        <path d="M405 184 C452 120 503 54 575 20 C570 104 560 151 530 177Z" fill="url(#sharkFin)" stroke="#d7dcdf" stroke-opacity=".55" stroke-width="3"/>
-        <path d="M713 195 C757 147 799 119 851 100 C831 157 807 189 772 212Z" fill="url(#sharkFin)" stroke="#c7cdd1" stroke-opacity=".4" stroke-width="2"/>
-        <path d="M395 343 C445 385 494 421 565 443 C548 388 526 363 495 350Z" fill="url(#sharkFin)" stroke="#c7cdd1" stroke-opacity=".35" stroke-width="2"/>
-        <path d="M170 279 C95 235 62 180 32 143 C100 166 151 190 205 232 C155 238 120 252 92 273 C128 270 157 273 205 310" fill="url(#sharkFin)" stroke="#d7dcdf" stroke-opacity=".55" stroke-width="3"/>
-        <path d="M230 292 C415 329 660 350 858 319 C940 306 1015 285 1090 257 C1040 345 950 376 805 392 C593 418 385 374 230 292Z" fill="url(#sharkBelly)" opacity=".92"/>
-        <path d="M205 232 C385 178 637 187 830 235 C921 258 1003 268 1090 257" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>
-        <path d="M890 271 C958 281 1027 279 1090 257 C1072 294 1032 313 978 320" fill="none" stroke="#08090a" stroke-width="11" stroke-linecap="round"/>
-        <path d="M944 280 l13 23 10 -21 12 22 10 -21 12 18 10 -20" fill="none" stroke="#f4f4f1" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M957 308 l11 -15 12 17 11 -16 12 14" fill="none" stroke="#d9dcde" stroke-width="3" stroke-linejoin="round"/>
-        <ellipse cx="1007" cy="258" rx="7" ry="5" fill="#050607"/><circle cx="1009" cy="257" r="2" fill="#f7f7f4"/>
-        <path d="M300 245 C470 207 677 213 833 251" fill="none" stroke="#f4f5f5" stroke-opacity=".32" stroke-width="2"/>
-        <g fill="#e5e8e9" opacity=".65"><circle cx="895" cy="288" r="2"/><circle cx="910" cy="292" r="2"/><circle cx="925" cy="295" r="2"/><circle cx="940" cy="297" r="2"/></g>
-        <path d="M240 312 C430 368 655 389 845 359" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="3"/>
+        <!-- Tail and rear silhouette -->
+        <path d="M265 296 C192 257 134 196 80 115 C171 153 252 192 319 238 C363 205 402 190 445 181 C393 245 385 337 447 405 C378 391 330 360 292 329 C278 318 270 306 265 296Z" fill="url(#greatWhiteFin)" stroke="#d7dfe3" stroke-opacity=".48" stroke-width="3"/>
+        <!-- Main body: unmistakably a great white in side profile -->
+        <path d="M286 291 C364 235 472 195 608 174 C760 151 910 170 1036 219 C1125 253 1200 270 1305 261 C1270 302 1225 330 1160 347 C1041 379 923 398 785 396 C627 394 472 366 350 329 C319 319 297 306 286 291Z" fill="url(#greatWhiteTop)" stroke="#dce2e5" stroke-opacity=".68" stroke-width="3"/>
+        <!-- Belly and jaw line -->
+        <path d="M350 319 C502 363 657 389 810 391 C965 393 1090 367 1193 332 C1161 375 1097 406 1008 423 C842 456 637 432 493 390 C428 372 379 348 350 319Z" fill="url(#greatWhiteBelly)" stroke="#f4f6f6" stroke-opacity=".42" stroke-width="2"/>
+        <!-- Dorsal fin -->
+        <path d="M560 190 C609 119 654 48 744 18 C733 91 718 151 685 181 C647 184 603 188 560 190Z" fill="url(#greatWhiteFin)" stroke="#e1e6e8" stroke-opacity=".7" stroke-width="3"/>
+        <!-- Pectoral fin -->
+        <path d="M692 325 C772 331 864 366 958 455 C860 438 758 412 655 370 C650 353 666 337 692 325Z" fill="url(#greatWhiteFin)" stroke="#dce2e5" stroke-opacity=".65" stroke-width="3"/>
+        <!-- Far pectoral fin -->
+        <path d="M736 192 C785 161 841 143 892 145 C850 180 812 204 769 221Z" fill="url(#greatWhiteFin)" opacity=".8"/>
+        <!-- Gill slits -->
+        <g fill="none" stroke="#101519" stroke-width="7" stroke-linecap="round" opacity=".9">
+          <path d="M1000 239 Q1019 283 1005 326"/><path d="M1023 246 Q1042 287 1028 326"/><path d="M1046 253 Q1065 290 1052 322"/><path d="M1069 259 Q1087 291 1077 316"/>
+        </g>
+        <g fill="none" stroke="#dce3e6" stroke-opacity=".28" stroke-width="2">
+          <path d="M1000 239 Q1019 283 1005 326"/><path d="M1023 246 Q1042 287 1028 326"/><path d="M1046 253 Q1065 290 1052 322"/>
+        </g>
+        <!-- Snout, eye and unmistakable open jaw -->
+        <path d="M1118 264 Q1208 268 1305 261 Q1277 279 1230 291 Q1184 301 1138 292" fill="none" stroke="#101417" stroke-width="17" stroke-linecap="round"/>
+        <path d="M1142 291 Q1217 311 1284 277 Q1262 329 1194 339 Q1161 329 1142 291Z" fill="#111619" stroke="#e6ebed" stroke-opacity=".5" stroke-width="2"/>
+        <path d="M1152 294 l14 21 9 -17 14 22 10 -18 15 18 10 -19 14 14 10 -19" fill="none" stroke="#f4f5f4" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M1170 311 l11 -12 12 16 11 -13 12 13 12 -12 10 10" fill="none" stroke="#cbd2d6" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="1193" cy="244" rx="8" ry="6" fill="#030607"/><circle cx="1195" cy="242" r="2.5" fill="#fff"/>
+        <path d="M1160 228 Q1190 214 1214 228" fill="none" stroke="#eef2f3" stroke-opacity=".6" stroke-width="3"/>
+        <!-- Specular highlights and skin detail -->
+        <path d="M342 276 C510 203 752 177 952 216 C1060 237 1158 273 1280 262" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="5" filter="url(#greatWhiteShine)"/>
+        <path d="M408 296 C585 244 789 231 950 257" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/>
+        <path d="M454 348 C620 396 816 417 1004 382" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>
+        <g fill="#e9eef0" opacity=".55"><circle cx="1095" cy="285" r="2.4"/><circle cx="1110" cy="291" r="2"/><circle cx="1124" cy="294" r="1.8"/></g>
       </g>
     </svg>
   </div>
@@ -574,8 +620,9 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
     document.querySelector('.hero-title')?.classList.add('entered');
     setTimeout(() => { intro.style.display='none'; }, 820);
   };
-  const introTimer = setTimeout(finishIntro, 6200);
-  $('#skipIntro')?.addEventListener('click', () => { clearTimeout(introTimer); finishIntro(); });
+  const introImpactTimer = setTimeout(() => intro?.classList.add('impact'), 5200);
+  const introTimer = setTimeout(finishIntro, 7000);
+  $('#skipIntro')?.addEventListener('click', () => { clearTimeout(introImpactTimer); clearTimeout(introTimer); finishIntro(); });
   // Reveal sections progressively without leaving content hidden if IntersectionObserver is unavailable.
   const revealItems = $$('.reveal');
   if ('IntersectionObserver' in window) {
