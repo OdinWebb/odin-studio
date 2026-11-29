@@ -797,6 +797,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   object-position:center;
 }
 
+
+/* Clean hero image: keep the salon photo itself free of decorative overlays */
+.visual{
+  border-radius:4px!important;
+  background:#e9e1d6;
+  box-shadow:0 20px 48px rgba(54,44,31,.10);
+  isolation:isolate;
+}
+.visual:before,
+.visual:after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+}
+.visual img{
+  object-fit:cover;
+  object-position:50% 48%;
+  filter:none;
+  transform:none;
+  animation:none!important;
+}
+.visual-index,
+.visual-label{
+  display:none!important;
+}
+
 </style>
 </head>
 <body>
