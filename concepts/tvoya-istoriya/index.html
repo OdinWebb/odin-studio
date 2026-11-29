@@ -199,7 +199,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     </div>
     <form class="review-form" id="reviewForm">
       <div class="review-form-row">
-        <label class="form-field"><span>Как к тебе обращаться</span><input name="name" type="text" maxlength="60" placeholder="Имя или псевдоним"></label>
+        <div class="honeypot" aria-hidden="true"><label>Оставьте поле пустым<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div><label class="form-field"><span>Как к тебе обращаться</span><input name="name" type="text" maxlength="60" placeholder="Имя или псевдоним"></label>
         <label class="form-field"><span>Какая услуга</span><select name="service" required><option value="">Выбери услугу</option><option>Маникюр</option><option>Педикюр</option><option>Брови</option><option>Ресницы</option><option>Другое</option></select></label>
       </div>
       <fieldset class="rating-field"><legend>Оцени визит</legend><div class="rating-buttons" role="group" aria-label="Оценка от одного до пяти">
@@ -212,7 +212,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       <label class="form-field"><span>Твой отзыв</span><textarea name="review" rows="4" minlength="10" maxlength="1200" placeholder="Что понравилось? Что запомнилось?" required></textarea></label>
       <label class="review-consent"><input type="checkbox" name="sendConsent" required><span>Я согласен(на) отправить этот текст в студию для рассмотрения. Публикация возможна только после проверки.</span></label>
       <button class="btn fill review-submit" type="submit">Подготовить отзыв к отправке ↗</button>
-      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Данные не отправляются автоматически и не сохраняются на сайте. Откроется почтовое приложение — проверь письмо и нажми «Отправить».</p><p class="form-fallback">Не открылось почтовое приложение? Напиши на <a href="mailto:tvoyaistoriya38@gmail.com" id="reviewFallbackEmail">tvoyaistoriya38@gmail.com</a>.</p>
+      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Отзыв отправится на проверку. После одобрения он появится в этом разделе. Если онлайн-отправка временно недоступна, можно отправить отзыв письмом.</p><p class="form-fallback">Не открылось почтовое приложение? Напиши на <a href="mailto:tvoyaistoriya38@gmail.com" id="reviewFallbackEmail">tvoyaistoriya38@gmail.com</a>.</p>
     </form>
   </div>
 
@@ -584,6 +584,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       button.append(el('span','',shouldOpen?'−':'＋'));
     });
   }
+  async function sendReviewByEmail(data,status){
+    var recipient=window.tvoyaIstoriyaContactEmail||'tvoyaistoriya38@gmail.com';
+    var body=['Имя: '+(data.name||'Без имени'),'Услуга: '+data.service,'Оценка: '+data.rating+' из 5','','Отзыв:',data.review,'','Отправлено через сайт. Публикацию прошу согласовать отдельно.'].join('\n');
+    var mailto='mailto:'+recipient+'?subject='+encodeURIComponent('Отзыв о студии «Твоя История»')+'&body='+encodeURIComponent(body);
+    if(status)status.textContent='Онлайн-отправка пока не подключена. Открываем письмо для '+recipient+'. Проверь текст и нажми «Отправить» в почтовом приложении.';
+    var link=document.createElement('a');link.href=mailto;link.style.display='none';document.body.appendChild(link);link.click();link.remove();
+  }
   function initReviewForm(){
     var form=document.getElementById('reviewForm');
     if(!form)return;
@@ -600,23 +607,61 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     }
     stars.forEach(function(star){star.addEventListener('click',function(){setRating(Number(star.getAttribute('data-rating')));});});
     setRating(5);
-    form.addEventListener('submit',function(event){
+    form.addEventListener('submit',async function(event){
       event.preventDefault();
       if(!form.reportValidity())return;
       var fields=new FormData(form);
-      var name=String(fields.get('name')||'Без имени').trim();
-      var service=String(fields.get('service')||'Не указана').trim();
-      var text=String(fields.get('review')||'').trim();
-      var recipient=window.tvoyaIstoriyaContactEmail||'tvoyaistoriya38@gmail.com';
-      var subject='Отзыв о студии «Твоя История»';
-      var body=['Имя: '+name,'Услуга: '+service,'Оценка: '+rating+' из 5','', 'Отзыв:',text,'','Отправлено через сайт. Публикацию прошу согласовать отдельно.'].join('\n');
-      var mailto='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-      if(status)status.textContent='Подготовлено письмо для '+recipient+'. Почтовое приложение должно открыться отдельно. Проверь текст и нажми «Отправить» — до этого отзыв не поступит в студию.';
-      var link=document.createElement('a');link.href=mailto;link.style.display='none';document.body.appendChild(link);link.click();link.remove();
+      var payload={
+        name:String(fields.get('name')||'').trim(),
+        service:String(fields.get('service')||'').trim(),
+        rating:rating,
+        review:String(fields.get('review')||'').trim(),
+        website:String(fields.get('website')||'')
+      };
+      if(status)status.textContent='Отправляем отзыв на проверку…';
+      try{
+        var response=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        var result=await response.json();
+        if(response.status===503){
+          await sendReviewByEmail(payload,status);
+          return;
+        }
+        if(!response.ok)throw new Error(result.error||'Не удалось отправить отзыв.');
+        form.reset();setRating(5);
+        if(status)status.textContent='Спасибо! Отзыв отправлен и ожидает проверки. После одобрения он появится на сайте.';
+      }catch(error){
+        if(status)status.textContent=(error.message||'Сервис временно недоступен.')+' Можно отправить отзыв письмом на tvoyaistoriya38@gmail.com.';
+      }
     });
+  }
+  async function loadApprovedReviews(){
+    var grid=document.getElementById('cmsReviewsGrid');if(!grid)return;
+    try{
+      var response=await fetch('/api/reviews',{cache:'no-store'});
+      if(!response.ok)return;
+      var payload=await response.json();
+      (payload.items||[]).forEach(function(item){
+        var card=el('article','review-card reveal');
+        var top=el('div','review-card-top');
+        var score=Math.max(0,Math.min(5,Number(item.rating)||0));
+        var stars=el('span','review-stars','★'.repeat(score));
+        stars.setAttribute('aria-label',score+' из 5');
+        top.append(stars,el('span','review-topic',item.service||'Отзыв клиента'));card.append(top);
+        card.append(el('p','',item.message||''));
+        var author=el('div','review-author');
+        var displayName=item.name||'Гость';
+        author.append(el('span','review-avatar',displayName.trim().slice(0,2).toUpperCase()));
+        var meta=el('span','');meta.append(el('strong','',displayName),el('small','','Отзыв клиента · прошёл модерацию'));
+        author.append(meta);card.append(author);grid.append(card);
+      });
+      observeReveals(grid);
+    }catch(error){
+      console.info('Дополнительные отзывы пока недоступны.');
+    }
   }
   initReviewForm();
   initPriceControls();
+  loadApprovedReviews();
   observeReveals(document);
   initScrollUi();
   fetch('./data/site.json',{cache:'no-store'})
@@ -795,6 +840,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
 .form-fallback a{color:#f1d5ae;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:800px){.price-tools{align-items:flex-start;flex-direction:column}.price-toggle{width:100%;justify-content:center}}
 
+.honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 /* Review submission, FAQ and booking conveniences */
 .review-invite{display:grid;grid-template-columns:.75fr 1.25fr;gap:40px;margin-top:56px;padding:clamp(24px,4vw,48px);background:#292925;color:#fffdfa}
 .review-invite-copy h3{margin:18px 0 14px;font:clamp(30px,3.8vw,42px)/1.1 var(--serif);font-weight:400;color:#fffdfa}
