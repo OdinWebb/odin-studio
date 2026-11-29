@@ -363,9 +363,9 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
   100%{transform:scale(1.105) translate3d(-1.1%,-.8%,0)}
 }
 @keyframes photo-sheen{
-  0%{opacity:0;transform:translateX(-75%) rotate(9deg)}
-  18%{opacity:.55}
-  100%{opacity:0;transform:translateX(75%) rotate(9deg)}
+  0%{opacity:0;transform:translateX(-110%) skewX(-14deg)}
+  18%{opacity:.52}
+  100%{opacity:0;transform:translateX(110%) skewX(-14deg)}
 }
 @keyframes ring-float{
   0%,100%{transform:translate3d(0,0,0) scale(1)}
@@ -382,7 +382,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
 .visual{isolation:isolate}
 .visual img{animation:hero-photo-drift 22s ease-in-out 1s infinite alternate;will-change:transform}
 .visual:after{
-  content:"";position:absolute;z-index:1;inset:-60% -30%;width:auto;height:auto;right:auto;top:auto;
+  content:"";position:absolute;z-index:1;inset:0;width:auto;height:auto;left:0;right:0;top:0;bottom:0;
   clip-path:none;opacity:0;pointer-events:none;
   background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.05) 44%,rgba(255,255,255,.38) 50%,rgba(255,255,255,.07) 56%,transparent 66%);
   animation:photo-sheen 1.9s 1.15s ease-out both;
