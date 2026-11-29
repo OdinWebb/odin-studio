@@ -347,6 +347,56 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
   .footer-bottom{font-size:9px}
 }
 
+
+/* ODIN STUDIO — cinematic shark reveal and client-focused interface polish */
+.intro .liquid-stage{display:none!important}
+.intro .shark-stage{position:absolute;z-index:4;left:50%;top:50%;width:min(112vw,1500px);height:min(68vh,720px);transform:translate(-155%,-48%) scale(.78);opacity:0;pointer-events:none;filter:drop-shadow(0 26px 30px rgba(0,0,0,.8));}
+.intro .shark-art{width:100%;height:100%;overflow:visible}
+.intro .shark-swim{transform-origin:50% 50%;animation:sharkBody 1.05s ease-in-out infinite alternate}
+.intro .shark-stage{animation:sharkPass 4.25s cubic-bezier(.18,.72,.16,1) both}
+.intro .intro-logo{z-index:3;transform:translateY(12px);animation:logoHold 4.1s ease both}
+.intro .intro-logo-main{clip-path:none!important;animation:logoMetal 3.9s ease both!important}
+.intro .intro-logo-main .char{opacity:0;transform:translateY(42px) rotateX(38deg);animation:charRevealPremium .62s calc(.48s + var(--i)*.09s) cubic-bezier(.2,.7,.16,1) forwards!important}
+.intro .intro-logo-sub{opacity:0;animation:subReveal .65s .9s ease forwards!important}
+.intro .intro-caption{opacity:0;animation:captionReveal .55s 1.12s ease forwards!important}
+.intro .intro-burst{position:absolute;z-index:6;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.intro .intro-burst i{position:absolute;width:3px;height:3px;border-radius:50%;background:linear-gradient(135deg,#fff,#7e858a);box-shadow:0 0 12px rgba(255,255,255,.9);opacity:0}
+.intro.leaving .intro-burst i{animation:logoShatter .8s calc(var(--n)*12ms) cubic-bezier(.16,.7,.2,1) forwards}
+.intro.leaving .intro-logo-main .char,.intro.leaving .intro-logo-sub{animation:logoVanish .45s ease forwards!important}
+.intro.leaving .shark-stage{animation:sharkExit .72s cubic-bezier(.6,0,.2,1) forwards}
+.intro .intro-progress{animation:loadLine 4.25s linear forwards!important}
+@keyframes sharkPass{
+  0%{opacity:0;transform:translate(-155%,-48%) scale(.72)}
+  12%{opacity:1}
+  44%{opacity:1;transform:translate(-50%,-48%) scale(1.02)}
+  64%{opacity:1;transform:translate(-4%,-48%) scale(1.04)}
+  82%{opacity:.9;transform:translate(48%,-48%) scale(.98)}
+  100%{opacity:0;transform:translate(145%,-48%) scale(.86)}
+}
+@keyframes sharkBody{from{transform:translateY(-5px) rotate(-.5deg)}to{transform:translateY(7px) rotate(.6deg)}}
+@keyframes logoMetal{0%,68%{filter:drop-shadow(0 9px 26px rgba(255,255,255,.16));opacity:1}78%{filter:blur(1px);opacity:.88}100%{filter:blur(9px);opacity:0}}
+@keyframes logoHold{0%,66%{transform:translateY(12px) scale(1)}100%{transform:translateY(12px) scale(.96)}}
+@keyframes logoShatter{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.15)}}
+@keyframes logoVanish{to{opacity:0;filter:blur(8px);transform:translateY(-8px) scale(.92)}}
+@keyframes sharkExit{to{opacity:0;filter:blur(12px);transform:translate(115%,-48%) scale(1.08)}}
+@media(max-width:700px){.intro .shark-stage{width:145vw;height:52vh;top:48%}.intro .intro-logo-main{font-size:clamp(64px,18vw,112px)}.intro .intro-caption{font-size:8px;letter-spacing:.12em}}
+@media(prefers-reduced-motion:reduce){.intro .shark-stage,.intro .shark-swim,.intro .intro-burst i,.intro .intro-logo,.intro .intro-logo-main,.intro .intro-logo-main .char,.intro .intro-logo-sub,.intro .intro-caption{animation-duration:1ms!important;animation-delay:0ms!important}.intro .shark-stage{opacity:0}}
+/* Navigation, cards and calls-to-action: quieter premium interaction states. */
+.button{transition:transform .35s cubic-bezier(.2,.7,.2,1),background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+.button:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,255,255,.08)}
+.project-card{transition:transform .55s cubic-bezier(.2,.7,.2,1),border-color .35s ease,background .35s ease}
+.project-card:hover{transform:translateY(-7px)}
+.project-preview{overflow:hidden}
+.browser-content{transition:transform .75s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.project-card:hover .browser-content{transform:scale(1.025);filter:contrast(1.04)}
+.nav a{transition:color .25s ease,opacity .25s ease}
+.nav a:hover{color:#fff}
+.field input,.field select,.field textarea{transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(255,255,255,.72);box-shadow:0 0 0 3px rgba(255,255,255,.06);outline:none}
+.section-head{align-items:end}
+.section-note{max-width:510px}
+@media(max-width:700px){.wrap{width:min(calc(100% - 36px),var(--max))}.project-card:hover{transform:none}}
+
 </style>
 </head>
 <body class="intro-active">
@@ -376,6 +426,34 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
       <g class="liquid-droplets"><circle class="liquid-droplet" cx="190" cy="175" r="8"/><circle class="liquid-droplet" cx="1010" cy="120" r="5"/><circle class="liquid-droplet" cx="900" cy="440" r="10"/><circle class="liquid-droplet" cx="340" cy="420" r="4"/><circle class="liquid-droplet" cx="760" cy="110" r="3"/></g>
     </svg>
   </div>
+  <div class="shark-stage" aria-hidden="true">
+    <svg class="shark-art" viewBox="0 0 1200 560" role="presentation">
+      <defs>
+        <linearGradient id="sharkSteel" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#f4f5f5"/><stop offset=".18" stop-color="#687078"/><stop offset=".42" stop-color="#20252a"/><stop offset=".68" stop-color="#080a0c"/><stop offset=".86" stop-color="#727b82"/><stop offset="1" stop-color="#171a1d"/></linearGradient>
+        <linearGradient id="sharkBelly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5f5f2"/><stop offset="1" stop-color="#92999e"/></linearGradient>
+        <linearGradient id="sharkFin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dfe2e4"/><stop offset=".38" stop-color="#343a40"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+        <filter id="sharkGlow"><feGaussianBlur stdDeviation="13"/></filter>
+      </defs>
+      <ellipse cx="590" cy="320" rx="430" ry="115" fill="#cbd0d4" opacity=".14" filter="url(#sharkGlow)"/>
+      <g class="shark-swim">
+        <path d="M170 279 C95 235 62 180 32 143 C100 166 151 190 205 232 C300 170 470 151 642 174 C760 189 858 224 952 246 C1008 258 1057 263 1112 246 C1086 288 1045 313 992 324 C865 355 737 375 597 369 C435 362 291 337 205 310Z" fill="url(#sharkSteel)" stroke="#d7dcdf" stroke-opacity=".48" stroke-width="3"/>
+        <path d="M405 184 C452 120 503 54 575 20 C570 104 560 151 530 177Z" fill="url(#sharkFin)" stroke="#d7dcdf" stroke-opacity=".55" stroke-width="3"/>
+        <path d="M713 195 C757 147 799 119 851 100 C831 157 807 189 772 212Z" fill="url(#sharkFin)" stroke="#c7cdd1" stroke-opacity=".4" stroke-width="2"/>
+        <path d="M395 343 C445 385 494 421 565 443 C548 388 526 363 495 350Z" fill="url(#sharkFin)" stroke="#c7cdd1" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M170 279 C95 235 62 180 32 143 C100 166 151 190 205 232 C155 238 120 252 92 273 C128 270 157 273 205 310" fill="url(#sharkFin)" stroke="#d7dcdf" stroke-opacity=".55" stroke-width="3"/>
+        <path d="M230 292 C415 329 660 350 858 319 C940 306 1015 285 1090 257 C1040 345 950 376 805 392 C593 418 385 374 230 292Z" fill="url(#sharkBelly)" opacity=".92"/>
+        <path d="M205 232 C385 178 637 187 830 235 C921 258 1003 268 1090 257" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>
+        <path d="M890 271 C958 281 1027 279 1090 257 C1072 294 1032 313 978 320" fill="none" stroke="#08090a" stroke-width="11" stroke-linecap="round"/>
+        <path d="M944 280 l13 23 10 -21 12 22 10 -21 12 18 10 -20" fill="none" stroke="#f4f4f1" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M957 308 l11 -15 12 17 11 -16 12 14" fill="none" stroke="#d9dcde" stroke-width="3" stroke-linejoin="round"/>
+        <ellipse cx="1007" cy="258" rx="7" ry="5" fill="#050607"/><circle cx="1009" cy="257" r="2" fill="#f7f7f4"/>
+        <path d="M300 245 C470 207 677 213 833 251" fill="none" stroke="#f4f5f5" stroke-opacity=".32" stroke-width="2"/>
+        <g fill="#e5e8e9" opacity=".65"><circle cx="895" cy="288" r="2"/><circle cx="910" cy="292" r="2"/><circle cx="925" cy="295" r="2"/><circle cx="940" cy="297" r="2"/></g>
+        <path d="M240 312 C430 368 655 389 845 359" fill="none" stroke="#fff" stroke-opacity=".23" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+  <div class="intro-burst" aria-hidden="true"><i style="--n:0;--x:-90px;--y:-75px;--r:0deg"></i><i style="--n:1;--x:-53px;--y:-22px;--r:47deg"></i><i style="--n:2;--x:-16px;--y:31px;--r:94deg"></i><i style="--n:3;--x:21px;--y:-66px;--r:141deg"></i><i style="--n:4;--x:58px;--y:-13px;--r:8deg"></i><i style="--n:5;--x:-85px;--y:40px;--r:55deg"></i><i style="--n:6;--x:-48px;--y:-57px;--r:102deg"></i><i style="--n:7;--x:-11px;--y:-4px;--r:149deg"></i><i style="--n:8;--x:26px;--y:49px;--r:16deg"></i><i style="--n:9;--x:63px;--y:-48px;--r:63deg"></i><i style="--n:10;--x:-80px;--y:5px;--r:110deg"></i><i style="--n:11;--x:-43px;--y:58px;--r:157deg"></i><i style="--n:12;--x:-6px;--y:-39px;--r:24deg"></i><i style="--n:13;--x:31px;--y:14px;--r:71deg"></i><i style="--n:14;--x:68px;--y:67px;--r:118deg"></i><i style="--n:15;--x:-75px;--y:-30px;--r:165deg"></i><i style="--n:16;--x:-38px;--y:23px;--r:32deg"></i><i style="--n:17;--x:-1px;--y:-74px;--r:79deg"></i><i style="--n:18;--x:36px;--y:-21px;--r:126deg"></i><i style="--n:19;--x:73px;--y:32px;--r:173deg"></i><i style="--n:20;--x:-70px;--y:-65px;--r:40deg"></i><i style="--n:21;--x:-33px;--y:-12px;--r:87deg"></i><i style="--n:22;--x:4px;--y:41px;--r:134deg"></i><i style="--n:23;--x:41px;--y:-56px;--r:1deg"></i></div>
   <div class="intro-logo" aria-label="ODIN STUDIO">
     <div class="intro-logo-main" aria-hidden="true"><span class="char" style="--i:0">O</span><span class="char" style="--i:1">D</span><span class="char" style="--i:2">I</span><span class="char" style="--i:3">N</span></div>
     <div class="intro-logo-sub">STUDIO</div>
