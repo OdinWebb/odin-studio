@@ -468,6 +468,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   function renderAbout(data){
     setText('cmsAboutEyebrow',data.eyebrow);
     setText('cmsAboutTitle',data.title);
+    var aboutImage=document.querySelector('.about-art img');
+    var aboutImageSrc=safeUrl(data.image,true)||safeUrl(data.image,false);
+    if(aboutImage&&aboutImageSrc){aboutImage.src=aboutImageSrc;aboutImage.alt=data.imageAlt||'Фотография студии';}
     var paragraphs=document.getElementById('cmsAboutParagraphs');
     if(paragraphs){paragraphs.replaceChildren();(data.paragraphs||[]).forEach(function(text){paragraphs.append(el('p','',text))})}
     var links=document.getElementById('cmsAboutLinks');
