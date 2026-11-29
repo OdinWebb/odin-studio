@@ -233,8 +233,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 <section class="wrap section faq-section" id="faq">
   <div class="section-head">
-    <div><div class="eyebrow">Полезная информация</div><h2>Частые вопросы</h2></div>
-    <p class="section-note">Коротко о записи, услугах, ценах и филиалах. Если не нашли ответ — напишите студии.</p>
+    <div><div class="eyebrow" id="cmsFaqEyebrow">Полезная информация</div><h2 id="cmsFaqTitle">Частые вопросы</h2></div>
+    <p class="section-note" id="cmsFaqDescription">Коротко о записи, услугах, ценах и филиалах. Если не нашли ответ — напишите студии.</p>
   </div>
   <div class="faq-list" id="cmsFaqList">
     <details class="faq-item"><summary>Как записаться на процедуру?</summary><p>Выбери удобный филиал в разделе «Филиалы» и нажми «Онлайн-запись». Откроется расписание выбранной студии.</p></details>
@@ -524,6 +524,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       setSectionHead('reviews','cmsReviewsEyebrow','cmsReviewsTitle','cmsReviewsDescription',data.reviews);
       renderReviews(data.reviews);
     }
+    if(data.faq){
+      setSectionHead('cmsFaqEyebrow','cmsFaqTitle','cmsFaqDescription',data.faq);
+      renderFaq(data.faq);
+    }
     if(data.about)renderAbout(data.about);
     if(data.branches){
       setSectionHead('branches','cmsBranchesEyebrow','cmsBranchesTitle','cmsBranchesDescription',data.branches);
@@ -538,8 +542,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       setText('cmsContactWebsite','твоя-история.рф ↗');
       var website=document.getElementById('cmsContactWebsite');if(website)website.href=safeUrl(data.contacts.website,false)||'#';
       setText('cmsContactHours',data.contacts.hours);
+      window.tvoyaIstoriyaContactEmail=String(data.contacts.email||'tvoyaistoriya38@gmail.com');
     }
     observeReveals(document);
+  }
+  function renderFaq(data){
+    var grid=document.getElementById('cmsFaqList');if(!grid)return;
+    grid.replaceChildren();
+    (data.items||[]).forEach(function(item){
+      var details=el('details','faq-item');
+      details.append(el('summary','',item.question||'Вопрос'));
+      details.append(el('p','',item.answer||''));
+      grid.append(details);
+    });
   }
   function initScrollUi(){
     var bar=document.getElementById('scrollProgressBar'),topButton=document.getElementById('toTop');
@@ -570,7 +585,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         star.setAttribute('aria-pressed',Number(star.getAttribute('data-rating'))===rating?'true':'false');
       });
     }
-    stars.forEach(function(star){star.addEventListener('click',function(){setRating(Number(star.getAttribute('data-rating'))})});
+    stars.forEach(function(star){star.addEventListener('click',function(){setRating(Number(star.getAttribute('data-rating')));});});
     setRating(5);
     form.addEventListener('submit',function(event){
       event.preventDefault();
@@ -579,7 +594,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       var name=String(fields.get('name')||'Без имени').trim();
       var service=String(fields.get('service')||'Не указана').trim();
       var text=String(fields.get('review')||'').trim();
-      var recipient='tvoyaistoriya38@gmail.com';
+      var recipient=window.tvoyaIstoriyaContactEmail||'tvoyaistoriya38@gmail.com';
       var subject='Отзыв о студии «Твоя История»';
       var body=['Имя: '+name,'Услуга: '+service,'Оценка: '+rating+' из 5','', 'Отзыв:',text,'','Отправлено через сайт. Публикацию прошу согласовать отдельно.'].join('\n');
       var mailto='mailto:'+recipient+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
