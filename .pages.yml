@@ -239,6 +239,15 @@ content:
         label: О студии
         type: object
         fields:
+          - name: image
+            label: Фотография раздела
+            type: image
+            options:
+              media: salon_images
+              extensions: [jpg, jpeg, png, webp]
+          - name: imageAlt
+            label: Описание фотографии
+            type: string
           - name: eyebrow
             label: Надпись над заголовком
             type: string
