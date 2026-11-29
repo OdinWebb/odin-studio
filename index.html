@@ -1032,7 +1032,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 <button class="assistant-launch" id="assistantLaunch" type="button" aria-label="Открыть помощника ODIN"><svg viewBox="0 0 24 24"><path d="M5 8.5h14v9H5zM9 5.5v3M15 5.5v3M8 12.5h.01M12 12.5h.01M16 12.5h.01M9 17.5v2M15 17.5v2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="assistant-panel" id="assistantPanel" aria-hidden="true"><div class="assistant-head"><div><strong>ПОМОЩНИК ODIN</strong><small>ПОДСКАЖУ, С ЧЕГО НАЧАТЬ</small></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Закрыть помощника">×</button></div><div class="assistant-messages" id="assistantMessages"><div class="message">Здравствуйте! Помогу разобраться в услугах, посмотреть концепции и подготовить обращение в студию. Что вас интересует?</div></div><div class="assistant-options" id="assistantOptions"><button type="button" data-answer="services">Услуги</button><button type="button" data-answer="portfolio">Примеры работ</button><button type="button" data-answer="process">Этапы работы</button><button type="button" data-answer="contact">Обсудить проект</button></div><div class="assistant-foot">Демонстрационный помощник · быстрые ответы по студии</div></div>
 <!-- Каждый проект открывается как отдельный мини-сайт, а не как увеличенная картинка -->
-<div class="project-modal" id="projectModal" aria-hidden="true"><div class="project-window"><div class="modal-top"><b id="modalTitle">ПРОСМОТР КОНЦЕПЦИИ</b><button class="modal-close" id="modalClose" type="button" aria-label="Закрыть проект">×</button></div><div id="demoSite"></div></div>
+<div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="project-window"><div class="modal-top"><b id="modalTitle">ПРОСМОТР КОНЦЕПЦИИ</b><button class="modal-close" id="modalClose" type="button" aria-label="Закрыть проект">×</button></div><div id="demoSite"></div></div>
 <script>
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
@@ -1085,6 +1085,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     }
   };
   const modal=$('#projectModal'), demo=$('#demoSite'), modalTitle=$('#modalTitle');
+  let lastProjectTrigger=null;
   const deviceToolbar = `<div class="project-toolbar"><div class="project-toolbar-label">ПРОСМОТР КОНЦЕПЦИИ</div><div class="project-toolbar-group"><button class="project-tool active" type="button" data-device="desktop">КОМПЬЮТЕР</button><button class="project-tool" type="button" data-device="mobile">ТЕЛЕФОН</button></div></div>`;
   function openProject(key){
     const project=demoTemplates[key]; if(!project||!modal||!demo)return;
@@ -1101,11 +1102,21 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     device.querySelectorAll('[data-demo-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.parentElement.querySelector('.demo-cart-status');if(status)status.textContent='Демо-заявка заполнена. В реальном проекте форма подключается к системе бронирования.';form.reset()}));
     $('#modalClose')?.focus();
   }
-  function closeProject(){modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-  $$('.project-card').forEach(card=>{const activate=()=>openProject(card.dataset.project);card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}})});
+  function closeProject(){modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');document.body.style.overflow='';lastProjectTrigger?.focus();}
+  $('.project-card').forEach(card=>{const activate=()=>{lastProjectTrigger=card;openProject(card.dataset.project)};card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}})});
   $('#modalClose')?.addEventListener('click',closeProject);
   modal?.addEventListener('click',e=>{if(e.target===modal)closeProject()});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('open'))closeProject()});
+  document.addEventListener('keydown',e=>{
+    if(!modal?.classList.contains('open'))return;
+    if(e.key==='Escape'){closeProject();return;}
+    if(e.key==='Tab'){
+      const focusable=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
+      if(!focusable.length)return;
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
   demo?.addEventListener('click',e=>{const button=e.target.closest('[data-device]');if(!button)return;$$('[data-device]',demo).forEach(b=>b.classList.toggle('active',b===button));const frame=$('#demoDevice',demo);if(frame){frame.classList.toggle('mobile',button.dataset.device==='mobile');frame.classList.toggle('desktop',button.dataset.device==='desktop');frame.scrollTop=0;}});
 
   // Privacy notice: no analytics/marketing trackers are loaded. Only remember that this notice was dismissed.
