@@ -49,7 +49,7 @@
 Серверная часть уже добавлена в репозиторий, но она начнёт принимать отзывы только после привязки базы:
 
 1. В Cloudflare открыть Workers & Pages → D1 SQL Database → Create database. Название, например, tvoya-istoriya-reviews. Оставить бесплатный тариф; не подключать платный план.
-2. Открыть созданную базу → Console и выполнить SQL из concepts/tvoya-istoriya/migrations/0001_reviews.sql. Это создаст таблицу отзывов и индекс.
+2. Открыть созданную базу → Console и выполнить SQL из migrations/0001_reviews.sql. Это создаст таблицу отзывов и индекс.
 3. Открыть Workers & Pages → проект tvoya-istoriya → Settings → Bindings → Add → D1 database binding.
 4. В поле Variable name указать строго REVIEWS_DB, выбрать созданную базу и сохранить.
 5. В Settings → Variables and Secrets добавить secret с именем REVIEWS_ADMIN_TOKEN. Значением установить длинный случайный ключ из менеджера паролей. Не добавлять ключ в GitHub, HTML или сообщения.
