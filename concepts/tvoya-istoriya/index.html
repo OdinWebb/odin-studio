@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f1eb">
+<meta name="description" content="Демонстрационная концепция сайта студии красоты «Твоя история» в Иркутске.">
+<title>Твоя история — студия красоты | Концепция ODIN STUDIO</title>
+<style>
+:root{--paper:#f4f1eb;--ink:#252522;--muted:#77756f;--line:#d8d2c8;--accent:#a18a70;--white:#fffdfa;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1180px,calc(100% - 64px));margin:auto}.demo{padding:9px 16px;text-align:center;background:#282824;color:#eee9df;font:10px/1.4 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}.header{position:sticky;top:0;z-index:10;background:rgba(244,241,235,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:24px var(--serif);letter-spacing:.02em}.brand small{display:block;margin-top:3px;font:9px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}.links{display:flex;gap:30px;font-size:12px;color:#55534d}.links a:hover{color:var(--accent)}.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:14px 20px;border:1px solid var(--ink);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:.25s}.nav-cta:hover,.btn:hover{background:var(--ink);color:var(--white)}.hero{min-height:690px;display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:6%;padding:82px 0 90px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font:clamp(54px,7vw,94px)/.98 var(--serif);font-weight:400;letter-spacing:-.045em;margin:22px 0 26px;max-width:620px}h1 em{color:var(--accent);font-weight:400}.lead{max-width:430px;color:#66635d;font:16px/1.75 var(--serif)}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}.btn.fill{background:var(--ink);color:var(--white)}.btn.fill:hover{background:var(--accent);border-color:var(--accent)}.visual{position:relative;min-height:510px;background:#d9d2c7;overflow:hidden}.visual:before{content:"";position:absolute;inset:8% 12%;border:1px solid rgba(255,255,255,.55)}.visual:after{content:"";position:absolute;width:68%;height:90%;right:4%;top:6%;background:linear-gradient(145deg,#b7aa98,#e9e1d5 42%,#8c8173 43%,#c9bdae 68%,#70675e);clip-path:polygon(48% 0,100% 20%,82% 100%,0 82%,12% 18%);opacity:.82}.visual-label{position:absolute;z-index:2;left:8%;bottom:9%;font:italic 24px var(--serif);color:#fffaf2;text-shadow:0 2px 18px #61594f}.visual-index{position:absolute;z-index:2;right:9%;top:10%;font:10px Arial,sans-serif;letter-spacing:.2em;color:#655e55}.intro-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;color:#77736b;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}.section{padding:112px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2{font:clamp(38px,5vw,62px)/1.04 var(--serif);font-weight:400;letter-spacing:-.035em;margin:12px 0 0}.section-note{max-width:280px;color:var(--muted);font:14px/1.7 var(--serif)}.services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.service{min-height:230px;padding:28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s}.service:hover{background:var(--white)}.service-num{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--accent)}.service h3{font:27px var(--serif);font-weight:400;margin:35px 0 10px}.service p{color:var(--muted);font:13px/1.65 var(--sans);margin:0}.about{background:#e8e2d8}.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:10%;align-items:center}.about-art{min-height:420px;position:relative;background:linear-gradient(135deg,#b6a897,#e8e0d4 45%,#8d8174);overflow:hidden}.about-art:before,.about-art:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.7);border-radius:50%;width:65%;height:65%;left:17%;top:17%}.about-art:after{width:42%;height:42%;left:29%;top:29%;background:rgba(244,241,235,.18)}.about-copy h2{font:clamp(42px,5vw,66px)/1.02 var(--serif);font-weight:400;margin:18px 0 24px}.about-copy p{color:#69655e;font:16px/1.8 var(--serif);max-width:520px}.about-copy .btn{margin-top:14px}.booking{background:#292925;color:#f5f0e8;padding:100px 0}.booking-grid{display:flex;justify-content:space-between;align-items:center;gap:40px}.booking h2{font:clamp(42px,5vw,66px)/1.04 var(--serif);font-weight:400;margin:14px 0}.booking p{max-width:400px;color:#c0b9ae;font:15px/1.7 var(--serif)}.booking .btn{border-color:#e6dfd3;color:#f5f0e8}.booking .btn:hover{background:#f5f0e8;color:#292925}.contacts{display:grid;grid-template-columns:1fr 1fr;gap:60px}.contact-list{display:grid;gap:22px}.contact-item{border-bottom:1px solid var(--line);padding-bottom:18px}.contact-item span{display:block;color:var(--accent);font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}.contact-item strong,.contact-item a{font:20px var(--serif);font-weight:400}.contact-note{background:#e8e2d8;padding:35px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}.contact-note h3{font:34px var(--serif);font-weight:400}.contact-note p{color:var(--muted);font:14px/1.7 var(--serif)}.footer{padding:30px 0;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:10px}.footer-brand{font:20px var(--serif);color:var(--ink)}.footer small{display:block;margin-top:8px;color:#8a857c;font-size:9px;letter-spacing:.08em}
+@media(max-width:800px){.wrap{width:min(100% - 36px,600px)}.links{display:none}.nav{height:66px}.nav-cta{padding:11px 13px;font-size:9px}.hero{grid-template-columns:1fr;padding:64px 0 52px;gap:40px;min-height:0}.visual{min-height:360px}.intro-strip{justify-content:flex-start;gap:15px 25px}.section{padding:78px 0}.section-head{display:block}.section-note{margin-top:20px}.services{grid-template-columns:1fr 1fr}.service{min-height:200px;padding:20px}.service h3{font-size:23px;margin-top:28px}.about-grid,.contacts{grid-template-columns:1fr;gap:35px}.about-art{min-height:310px}.booking{padding:76px 0}.booking-grid{display:block}.booking .btn{margin-top:15px}.contact-note{min-height:240px}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){h1{font-size:54px}.services{grid-template-columns:1fr}.service{min-height:165px}.service h3{margin:22px 0 8px}.visual{min-height:300px}.footer-inner{gap:12px}}
+</style>
+</head>
+<body>
+<div class="demo">Демонстрационная концепция ODIN STUDIO · не официальный сайт салона</div>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="#top">Твоя история<small>студия красоты · Иркутск</small></a>
+<nav class="links" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#contacts">Контакты</a></nav>
+<a class="nav-cta" href="tel:+79247071047">Записаться <span>↗</span></a>
+</div></header>
+<main id="top">
+<section class="wrap hero">
+<div><div class="eyebrow">Пространство красоты и заботы</div>
+<h1>Время для<br><em>себя.</em></h1>
+<p class="lead">Место, где можно замедлиться, уделить внимание себе и доверить заботу о красоте профессионалам.</p>
+<div class="hero-actions"><a class="btn fill" href="tel:+79247071047">Записаться на визит ↗</a><a class="btn" href="#services">Наши услуги</a></div>
+</div>
+<div class="visual" role="img" aria-label="Абстрактная декоративная композиция в тёплых нейтральных оттенках"><span class="visual-index">ИРКУТСК · 01</span><span class="visual-label">Твоя история начинается здесь</span></div>
+</section>
+<div class="wrap intro-strip"><span>Внимание к деталям</span><span>Забота о каждом госте</span><span>Красота в твоём ритме</span></div>
+<section class="wrap section" id="services">
+<div class="section-head"><div><div class="eyebrow">Что мы делаем</div><h2>Услуги студии</h2></div><p class="section-note">Основные направления студии. Подробный перечень и актуальную стоимость можно уточнить при записи.</p></div>
+<div class="services">
+<article class="service"><span class="service-num">01 / NAILS</span><h3>Маникюр</h3><p>Уход за ногтями, покрытие и дизайн.</p></article>
+<article class="service"><span class="service-num">02 / PEDICURE</span><h3>Педикюр</h3><p>Уход и эстетика — с вниманием к деталям.</p></article>
+<article class="service"><span class="service-num">03 / BROWS</span><h3>Брови</h3><p>Оформление и окрашивание бровей.</p></article>
+<article class="service"><span class="service-num">04 / LASHES</span><h3>Ресницы</h3><p>Услуги для выразительного взгляда.</p></article>
+<article class="service"><span class="service-num">05 / NAIL ART</span><h3>Дизайн ногтей</h3><p>Аккуратные детали и индивидуальные решения.</p></article>
+<article class="service"><span class="service-num">06 / CARE</span><h3>Уход</h3><p>Дополнительные процедуры по запросу.</p></article>
+</div>
+</section>
+<section class="about" id="about"><div class="wrap section about-grid">
+<div class="about-art" role="img" aria-label="Декоративная композиция в оттенках камня и песка"></div>
+<div class="about-copy"><div class="eyebrow">О студии</div><h2>Красота —<br>это твоё время.</h2><p>«Твоя история» — студия красоты в Иркутске. Здесь можно выбрать подходящую процедуру, задать вопросы специалистам и запланировать время для себя.</p><p>Мы предлагаем спокойную, понятную навигацию по услугам и удобный способ связаться со студией.</p><a class="btn" href="https://vk.com/krasota_irkutsk38" target="_blank" rel="noopener">Мы ВКонтакте ↗</a></div>
+</div></section>
+<section class="booking"><div class="wrap booking-grid"><div><div class="eyebrow">Твой следующий шаг</div><h2>Запланируй время<br>для себя.</h2><p>Позвони в студию, чтобы уточнить свободное время, стоимость и детали выбранной процедуры.</p></div><a class="btn" href="tel:+79247071047">+7 (924) 707-10-47 ↗</a></div></section>
+<section class="wrap section" id="contacts">
+<div class="section-head"><div><div class="eyebrow">Будем рады видеть</div><h2>Контакты</h2></div></div>
+<div class="contacts"><div class="contact-list">
+<div class="contact-item"><span>Адрес</span><strong>Иркутск, ул. Лермонтова, 343/3, офис 3</strong></div>
+<div class="contact-item"><span>Телефон</span><a href="tel:+79247071047">+7 (924) 707-10-47</a></div>
+<div class="contact-item"><span>Режим работы</span><strong>Ежедневно · 10:00–20:00</strong></div>
+</div><div class="contact-note"><div><h3>Остались вопросы?</h3><p>Свяжитесь со студией удобным способом — администратор поможет сориентироваться по услугам и записи.</p></div><a class="btn" href="https://твоя-история.рф/" target="_blank" rel="noopener">Текущий сайт студии ↗</a></div></div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand">Твоя история<small>Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Макет для обсуждения. Информация требует подтверждения владельцем.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">ODIN STUDIO ↗</a></div></footer>
+</body></html>
