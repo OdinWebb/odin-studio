@@ -189,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <footer class="footer"><div class="wrap footer-inner"><div class="footer-brand">Твоя История<small>Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Информация собрана из открытых материалов студии и справочников; актуальность прайса и расписания уточняй перед визитом.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">Создание сайта · ODIN STUDIO ↗</a></div></footer>
 <script>
 (function(){
-  var nodes=document.querySelectorAll('.section,.service,.about-art,.booking-grid,.contact-item,.contact-note,.gallery-card,.branch-card,.price-group');
+  var nodes=document.querySelectorAll('.section,.service,.about-art,.booking-grid,.contact-item,.contact-note,.gallery-card,.branch-card,.price-group,.map-wrap');
   nodes.forEach(function(node){node.classList.add('reveal')});
   if(!('IntersectionObserver' in window)){nodes.forEach(function(node){node.classList.add('is-visible')});return}
   var observer=new IntersectionObserver(function(entries){
@@ -452,6 +452,25 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
  .service:hover,.branch-card:hover,.price-group:hover,.gallery-card:hover,.map-wrap:hover{transform:none;box-shadow:initial}
  .service:hover:after{right:100%}
 }
+
+
+@keyframes heading-rule{from{width:0}to{width:min(100%,104px)}}
+.section-head h2{position:relative;display:table;padding-bottom:13px}
+.section-head h2:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:#a18a70}
+.section.reveal.is-visible .section-head h2:after{animation:heading-rule .85s .2s cubic-bezier(.2,.7,.2,1) forwards}
+.booking .section-head h2:after{animation:heading-rule .85s .25s cubic-bezier(.2,.7,.2,1) forwards}
+.price-group.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease}
+.price-group.reveal:nth-child(2){transition-delay:.12s,.12s,0s}
+.price-group.reveal:nth-child(3){transition-delay:.24s,.24s,0s}
+.map-wrap.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .4s ease}
+.map-wrap.reveal:nth-child(2){transition-delay:.16s,.16s,0s}
+.contact-item.reveal{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.contact-item.reveal:nth-child(2){transition-delay:.08s,.08s}
+.contact-item.reveal:nth-child(3){transition-delay:.16s,.16s}
+.contact-item.reveal:nth-child(4){transition-delay:.24s,.24s}
+.about-copy .eyebrow{display:inline-block;position:relative}
+.about-copy .eyebrow:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:1px;background:#a18a70;transform:scaleX(0);transform-origin:left;transition:transform .7s .2s ease}
+.about-grid.is-visible .about-copy .eyebrow:after{transform:scaleX(1)}
 
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
