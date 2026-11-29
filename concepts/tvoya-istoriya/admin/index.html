@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<title>Модерация отзывов · Твоя История</title>
+<style>
+:root{--paper:#f8f5ef;--ink:#292a25;--muted:#57584f;--line:#d5cbbd;--accent:#705c43;--white:#fffdfa;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+main{width:min(920px,calc(100% - 36px));margin:0 auto;padding:54px 0 90px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.brand{font:24px var(--serif);color:var(--ink)}
+.eyebrow{margin-top:42px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+h1{margin:12px 0 8px;font:clamp(34px,6vw,52px)/1.08 var(--serif);font-weight:400}
+.intro{max-width:680px;color:#4b4c45}
+.panel{margin-top:28px;padding:26px;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 34px rgba(45,39,30,.05)}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}
+input{width:100%;padding:13px 14px;border:1px solid #a9a092;background:#fff;color:var(--ink);font:15px var(--sans)}
+button{border:1px solid var(--ink);padding:11px 16px;background:var(--ink);color:#fffdfa;font:700 13px var(--sans);cursor:pointer}
+button:hover{background:var(--accent);border-color:var(--accent)}
+button.secondary{background:transparent;color:var(--ink)}
+button.secondary:hover{background:#eee7dc}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.status{min-height:24px;margin:12px 0 0;color:#4e4f47;font-size:13px}
+.review-list{display:grid;gap:14px;margin-top:24px}
+.review{padding:22px;border:1px solid var(--line);background:#fffdfa}
+.review-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.review-name{font:22px var(--serif)}
+.stars{color:#8b6d3f;letter-spacing:.12em}
+.meta{color:var(--muted);font-size:12px;margin:7px 0 13px}
+.review-text{white-space:pre-wrap;overflow-wrap:anywhere;color:#34352f}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions .reject{background:transparent;color:#4f4033;border-color:#857565}
+.actions .reject:hover{background:#eee7dc}
+.empty{padding:34px;text-align:center;border:1px dashed #b6ac9f;color:var(--muted)}
+.hidden{display:none!important}
+small{font-size:12px;color:var(--muted)}
+@media(max-width:560px){main{padding-top:28px}.panel{padding:18px}.review-head{display:block}.toolbar button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="topline"><span class="brand">Твоя История</span><span>Закрытая модерация отзывов</span></div>
+  <div class="eyebrow">Панель администратора</div>
+  <h1>Отзывы клиентов</h1>
+  <p class="intro">Здесь появляются новые отзывы, отправленные через сайт. Они не видны посетителям, пока администратор не одобрит публикацию.</p>
+
+  <section class="panel" id="loginPanel">
+    <label for="adminToken">Ключ доступа администратора</label>
+    <input id="adminToken" type="password" autocomplete="current-password" placeholder="Вставь секретный ключ">
+    <div class="toolbar"><button id="loadReviews" type="button">Открыть очередь отзывов</button></div>
+    <p class="status" id="loginStatus" role="status" aria-live="polite">Ключ хранится только в памяти этой вкладки и не записывается в браузер.</p>
+  </section>
+
+  <section id="queuePanel" class="hidden">
+    <div class="toolbar">
+      <button id="refreshReviews" type="button">Обновить список</button>
+      <button id="lockPanel" type="button" class="secondary">Завершить работу</button>
+    </div>
+    <p class="status" id="queueStatus" role="status" aria-live="polite"></p>
+    <div class="review-list" id="reviewList"></div>
+  </section>
+</main>
+<script>
+(function(){
+  var token='';
+  var loginPanel=document.getElementById('loginPanel');
+  var queuePanel=document.getElementById('queuePanel');
+  var input=document.getElementById('adminToken');
+  var loginStatus=document.getElementById('loginStatus');
+  var queueStatus=document.getElementById('queueStatus');
+  var list=document.getElementById('reviewList');
+  function node(tag,className,text){
+    var n=document.createElement(tag);
+    if(className)n.className=className;
+    if(text!==undefined)n.textContent=String(text);
+    return n;
+  }
+  function authHeaders(){return {'Authorization':'Bearer '+token,'Content-Type':'application/json'};}
+  function showLogin(message){
+    token='';input.value='';loginPanel.classList.remove('hidden');queuePanel.classList.add('hidden');
+    if(message)loginStatus.textContent=message;
+  }
+  async function loadQueue(){
+    queueStatus.textContent='Загружаем отзывы…';
+    list.replaceChildren();
+    try{
+      var response=await fetch('/api/reviews/admin',{headers:authHeaders(),cache:'no-store'});
+      var payload=await response.json();
+      if(response.status===401){showLogin('Ключ не подошёл. Проверь его и попробуй снова.');return;}
+      if(!response.ok)throw new Error(payload.error||'Не удалось загрузить очередь.');
+      queuePanel.classList.remove('hidden');loginPanel.classList.add('hidden');
+      var items=payload.items||[];
+      queueStatus.textContent='Ожидают проверки: '+items.length;
+      if(!items.length){list.append(node('div','empty','Новых отзывов пока нет.'));return;}
+      items.forEach(function(item){list.append(renderItem(item));});
+    }catch(error){queueStatus.textContent=error.message||'Ошибка соединения.';}
+  }
+  function renderItem(item){
+    var card=node('article','review');
+    var head=node('div','review-head');
+    head.append(node('strong','review-name',item.name||'Гость'));
+    head.append(node('span','stars','★'.repeat(Math.max(0,Math.min(5,Number(item.rating)||0)))));
+    card.append(head);
+    var date='';
+    if(item.created_at){var parsed=new Date(item.created_at.replace(' ','T')+'Z');if(!isNaN(parsed.getTime()))date=parsed.toLocaleString('ru-RU');}
+    card.append(node('div','meta',(item.service||'Услуга не указана')+(date?' · '+date:'')));
+    card.append(node('p','review-text',item.message||''));
+    var actions=node('div','actions');
+    var approve=node('button','', 'Одобрить и опубликовать');
+    approve.type='button';approve.addEventListener('click',function(){moderate(item.id,'approve',card)});
+    var reject=node('button','reject','Отклонить');
+    reject.type='button';reject.addEventListener('click',function(){moderate(item.id,'reject',card)});
+    actions.append(approve,reject);card.append(actions);
+    return card;
+  }
+  async function moderate(id,action,card){
+    card.style.opacity='.55';
+    try{
+      var response=await fetch('/api/reviews/admin',{method:'POST',headers:authHeaders(),body:JSON.stringify({id:id,action:action})});
+      var payload=await response.json();
+      if(!response.ok)throw new Error(payload.error||'Не удалось обработать отзыв.');
+      card.remove();
+      queueStatus.textContent=action==='approve'?'Отзыв опубликован.':'Отзыв отклонён.';
+      if(!list.children.length)list.append(node('div','empty','Очередь пуста.'));
+    }catch(error){
+      card.style.opacity='1';queueStatus.textContent=error.message||'Ошибка соединения.';
+    }
+  }
+  document.getElementById('loadReviews').addEventListener('click',function(){
+    token=input.value.trim();
+    if(!token){loginStatus.textContent='Введи ключ администратора.';return;}
+    loadQueue();
+  });
+  document.getElementById('refreshReviews').addEventListener('click',loadQueue);
+  document.getElementById('lockPanel').addEventListener('click',function(){showLogin('Сеанс завершён. Ключ удалён из памяти вкладки.')});
+})();
+</script>
+</body>
+</html>
