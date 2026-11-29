@@ -50,6 +50,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: true }, 202);
   }
 
+  if (payload.consent !== true) {
+    return json({ error: "Подтвердите согласие на отправку отзыва." }, 400);
+  }
+
   const name = typeof payload.name === "string" ? payload.name.trim().slice(0, 60) : "";
   const service = typeof payload.service === "string" ? payload.service.trim() : "";
   const message = typeof payload.review === "string" ? payload.review.trim() : "";
