@@ -570,6 +570,36 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
  .intro-caption{animation:gooCaptionReveal .4s 4.8s ease forwards!important}
 }
 
+
+/* Final symbiote intro pass: a low, glossy black pool with slow organic tendrils. */
+.symbiote-form{width:min(94vw,1160px)!important;max-height:88vh!important;top:3vh!important;animation:gooArrival 1.05s .12s cubic-bezier(.16,.76,.18,1) forwards!important}
+.goo-mass{transform:none!important;transform-origin:600px 380px!important;animation:poolGlisten 4.8s 1.1s ease-in-out infinite alternate!important}
+.goo-shadow{transform:none!important;transform-origin:600px 380px!important;animation:none!important;opacity:.24!important}
+.goo-tendrils{transform:none!important;animation:none!important}
+.tendril{stroke-dasharray:620!important;stroke-dashoffset:620!important;filter:drop-shadow(0 0 8px rgba(205,215,220,.2))!important;animation:gooDraw 2.45s cubic-bezier(.35,.05,.18,1) forwards!important}
+.tendril-one{animation-delay:.72s!important}.tendril-two{animation-delay:.94s!important}.tendril-three{animation-delay:1.08s!important}.tendril-four{animation-delay:.82s!important}.tendril-five{animation-delay:1.18s!important}.tendril-six{animation-delay:1.28s!important}.tendril-seven{animation-delay:1.02s!important}.tendril-eight{animation-delay:1.12s!important}
+.goo-highlight{stroke-dasharray:520!important;stroke-dashoffset:520!important;animation:gooShine 1.6s 1.55s ease forwards!important}
+.goo-floor{top:76%!important;width:min(78vw,850px)!important;height:110px!important;opacity:.5!important;filter:blur(20px)!important}
+.intro-logo{transform:translateY(-5vh)!important}
+.intro-logo-main{visibility:hidden!important;opacity:0!important;filter:drop-shadow(0 8px 34px rgba(255,255,255,.18))!important;animation:gooWordmark .5s 3.78s cubic-bezier(.16,.76,.18,1) both!important}
+.intro-logo-main .char{visibility:visible!important;opacity:0!important;transform:translateY(38px) scale(.72,.94)!important;filter:blur(12px)!important;animation:gooLetter .82s calc(3.82s + var(--i)*.19s) cubic-bezier(.16,.76,.18,1) forwards!important}
+.intro-logo-sub{visibility:hidden!important;opacity:0!important;animation:gooSubReveal .7s 4.78s ease forwards!important}
+.intro-caption{visibility:hidden!important;opacity:0!important;animation:gooCaptionReveal .6s 5.12s ease forwards!important}
+.intro-progress{animation:loadLine 7.2s linear forwards!important}
+@keyframes poolGlisten{0%{filter:url(#gooWarp) brightness(.88)}100%{filter:url(#gooWarp) brightness(1.06)}}
+@keyframes gooArrival{0%{opacity:0;transform:translateY(38px) scale(.82);filter:blur(18px)}70%{opacity:1;transform:translateY(0) scale(1.025);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes gooDraw{0%{stroke-dashoffset:620;opacity:.3}12%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes gooLetter{0%{opacity:0;transform:translateY(38px) scale(.72,.94);filter:blur(12px)}48%{opacity:1;filter:blur(2px)}72%{transform:translateY(-3px) scale(1.035,1.02)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@media(max-width:700px){.symbiote-form{width:128vw!important;top:13vh!important}.intro-logo{transform:translateY(-2vh)!important}.intro-logo-main{font-size:clamp(64px,18vw,112px)!important}.goo-floor{top:77%!important}}
+@media(prefers-reduced-motion:reduce){
+ .symbiote-form{animation:gooArrival 1s ease forwards!important}
+ .tendril{animation:gooDraw 2.45s ease forwards!important}
+ .intro-logo-main{visibility:hidden!important;opacity:0!important;animation:gooWordmark .45s 3.78s ease both!important}
+ .intro-logo-main .char{animation:gooLetter .5s calc(3.82s + var(--i)*.19s) ease forwards!important;opacity:0!important}
+ .intro-logo-sub{animation:gooSubReveal .45s 4.78s ease forwards!important}
+ .intro-caption{animation:gooCaptionReveal .4s 5.12s ease forwards!important}
+}
+
 </style>
 </head>
 <body class="intro-active">
@@ -592,10 +622,15 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
         <path class="tendril tendril-two" d="M535 390 C520 345 535 305 520 265 C510 225 535 190 555 145" stroke-width="22"/>
         <path class="tendril tendril-three" d="M665 390 C680 345 665 305 680 265 C690 225 665 190 645 145" stroke-width="22"/>
         <path class="tendril tendril-four" d="M730 395 C755 350 750 310 780 265 C805 225 790 190 770 150" stroke-width="24"/>
+        <path class="tendril tendril-five" d="M430 405 C375 365 365 325 345 292 C326 260 332 230 350 210" stroke-width="15"/>
+        <path class="tendril tendril-six" d="M770 405 C825 370 842 330 860 292 C878 258 872 230 850 210" stroke-width="15"/>
+        <path class="tendril tendril-seven" d="M565 405 C548 365 555 335 548 310 C542 286 550 270 566 250" stroke-width="11"/>
+        <path class="tendril tendril-eight" d="M635 405 C652 365 645 335 652 310 C658 286 650 270 634 250" stroke-width="11"/>
       </g>
-      <path class="goo-shadow" d="M600 110 C730 75 845 155 850 260 C900 360 790 445 660 440 C540 490 400 410 390 305 C345 205 470 110 600 110Z" fill="#dbe1e4" opacity=".22" filter="url(#gooGlow)"/>
-      <path class="goo-mass" d="M600 110 C730 75 845 155 850 260 C900 360 790 445 660 440 C540 490 400 410 390 305 C345 205 470 110 600 110Z" fill="url(#gooBody)" stroke="url(#gooEdge)" stroke-width="8" filter="url(#gooWarp)"/>
-      <path class="goo-highlight" d="M460 205 C510 130 625 110 715 145" fill="none" stroke="#f4f7f8" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+      <path class="goo-shadow" d="M600 300 C710 275 785 300 825 335 C865 365 825 405 755 411 C690 430 650 416 600 425 C535 438 470 420 415 405 C345 386 350 350 405 325 C455 300 520 315 600 300Z" fill="#dbe1e4" opacity=".22" filter="url(#gooGlow)"/>
+      <path class="goo-mass" d="M600 292 C680 278 730 294 785 321 C835 344 858 368 825 391 C790 414 745 405 700 415 C650 430 625 414 580 422 C520 432 485 415 430 414 C365 411 330 384 360 355 C390 326 450 319 495 309 C535 300 560 302 600 292Z" fill="url(#gooBody)" stroke="url(#gooEdge)" stroke-width="8" filter="url(#gooWarp)"/>
+      <path class="goo-highlight" d="M390 356 C450 317 510 316 565 320 C625 322 672 305 720 326" fill="none" stroke="#f4f7f8" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+      <path d="M420 385 C480 402 520 390 560 397 C620 409 665 385 710 390" fill="none" stroke="#9ba5ab" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
       <g class="goo-drops" fill="url(#gooEdge)"><ellipse cx="320" cy="170" rx="13" ry="25"/><ellipse cx="850" cy="175" rx="11" ry="22"/><ellipse cx="410" cy="420" rx="10" ry="19"/><ellipse cx="790" cy="405" rx="14" ry="24"/></g>
     </svg>
     <div class="goo-floor"></div>
