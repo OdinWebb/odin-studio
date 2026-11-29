@@ -19,6 +19,7 @@ h1{margin:12px 0 8px;font:clamp(34px,6vw,52px)/1.08 var(--serif);font-weight:400
 .panel{margin-top:28px;padding:26px;background:var(--white);border:1px solid var(--line);box-shadow:0 12px 34px rgba(45,39,30,.05)}
 label{display:block;font-weight:700;font-size:13px;margin-bottom:8px}
 input{width:100%;padding:13px 14px;border:1px solid #a9a092;background:#fff;color:var(--ink);font:15px var(--sans)}
+select{padding:11px 12px;border:1px solid #a9a092;background:#fff;color:var(--ink);font:14px var(--sans)}
 button{border:1px solid var(--ink);padding:11px 16px;background:var(--ink);color:#fffdfa;font:700 13px var(--sans);cursor:pointer}
 button:hover{background:var(--accent);border-color:var(--accent)}
 button.secondary{background:transparent;color:var(--ink)}
@@ -57,6 +58,8 @@ small{font-size:12px;color:var(--muted)}
 
   <section id="queuePanel" class="hidden">
     <div class="toolbar">
+      <label for="reviewStatus">Показывать</label>
+      <select id="reviewStatus"><option value="pending">Ожидают проверки</option><option value="approved">Опубликованные</option><option value="rejected">Отклонённые</option></select>
       <button id="refreshReviews" type="button">Обновить список</button>
       <button id="lockPanel" type="button" class="secondary">Завершить работу</button>
     </div>
@@ -88,13 +91,15 @@ small{font-size:12px;color:var(--muted)}
     queueStatus.textContent='Загружаем отзывы…';
     list.replaceChildren();
     try{
-      var response=await fetch('/api/reviews/admin',{headers:authHeaders(),cache:'no-store'});
+      var selected=document.getElementById('reviewStatus').value;
+      var response=await fetch('/api/reviews/admin?status='+encodeURIComponent(selected),{headers:authHeaders(),cache:'no-store'});
       var payload=await response.json();
       if(response.status===401){showLogin('Ключ не подошёл. Проверь его и попробуй снова.');return;}
       if(!response.ok)throw new Error(payload.error||'Не удалось загрузить очередь.');
       queuePanel.classList.remove('hidden');loginPanel.classList.add('hidden');
       var items=payload.items||[];
-      queueStatus.textContent='Ожидают проверки: '+items.length;
+      var label={pending:'Ожидают проверки',approved:'Опубликовано',rejected:'Отклонено'}[selected]||'Отзывы';
+      queueStatus.textContent=label+': '+items.length;
       if(!items.length){list.append(node('div','empty','Новых отзывов пока нет.'));return;}
       items.forEach(function(item){list.append(renderItem(item));});
     }catch(error){queueStatus.textContent=error.message||'Ошибка соединения.';}
@@ -110,11 +115,19 @@ small{font-size:12px;color:var(--muted)}
     card.append(node('div','meta',(item.service||'Услуга не указана')+(date?' · '+date:'')));
     card.append(node('p','review-text',item.message||''));
     var actions=node('div','actions');
-    var approve=node('button','', 'Одобрить и опубликовать');
-    approve.type='button';approve.addEventListener('click',function(){moderate(item.id,'approve',card)});
-    var reject=node('button','reject','Отклонить');
-    reject.type='button';reject.addEventListener('click',function(){moderate(item.id,'reject',card)});
-    actions.append(approve,reject);card.append(actions);
+    var currentStatus=document.getElementById('reviewStatus').value;
+    if(currentStatus==='pending'){
+      var approve=node('button','', 'Одобрить и опубликовать');
+      approve.type='button';approve.addEventListener('click',function(){moderate(item.id,'approve',card)});
+      var reject=node('button','reject','Отклонить');
+      reject.type='button';reject.addEventListener('click',function(){moderate(item.id,'reject',card)});
+      actions.append(approve,reject);
+    }
+    var remove=node('button','reject','Удалить навсегда');
+    remove.type='button';remove.addEventListener('click',function(){
+      if(window.confirm('Удалить отзыв из базы навсегда?'))moderate(item.id,'delete',card);
+    });
+    actions.append(remove);card.append(actions);
     return card;
   }
   async function moderate(id,action,card){
@@ -124,7 +137,7 @@ small{font-size:12px;color:var(--muted)}
       var payload=await response.json();
       if(!response.ok)throw new Error(payload.error||'Не удалось обработать отзыв.');
       card.remove();
-      queueStatus.textContent=action==='approve'?'Отзыв опубликован.':'Отзыв отклонён.';
+      queueStatus.textContent=action==='approve'?'Отзыв опубликован.':(action==='reject'?'Отзыв отклонён.':'Отзыв удалён.');
       if(!list.children.length)list.append(node('div','empty','Очередь пуста.'));
     }catch(error){
       card.style.opacity='1';queueStatus.textContent=error.message||'Ошибка соединения.';
