@@ -1,0 +1,347 @@
+media:
+  - name: salon_images
+    label: Фотографии салона
+    input: concepts/tvoya-istoriya/media
+    output: /media
+    categories: [image]
+
+content:
+  - name: salon_content
+    label: Содержимое сайта
+    type: file
+    path: concepts/tvoya-istoriya/data/site.json
+    operations: false
+    fields:
+      - name: brand
+        label: Название и подпись
+        type: object
+        fields:
+          - name: name
+            label: Название студии
+            type: string
+            required: true
+          - name: tagline
+            label: Подпись под названием
+            type: string
+          - name: demo
+            label: Верхняя плашка сайта
+            type: string
+      - name: hero
+        label: Главный экран
+        type: object
+        fields:
+          - name: eyebrow
+            label: Маленький заголовок
+            type: string
+          - name: title
+            label: Основной заголовок
+            type: string
+          - name: accent
+            label: Выделенное слово
+            type: string
+          - name: text
+            label: Текст на главном экране
+            type: text
+          - name: image
+            label: Главная фотография
+            type: image
+            options:
+              media: salon_images
+              extensions: [jpg, jpeg, png, webp]
+          - name: imageAlt
+            label: Описание фотографии
+            type: string
+          - name: label
+            label: Подпись на фотографии
+            type: string
+          - name: primaryLabel
+            label: Главная кнопка
+            type: string
+          - name: secondaryLabel
+            label: Вторая кнопка
+            type: string
+      - name: intro
+        label: Короткие преимущества под первым экраном
+        type: string
+        list:
+          max: 6
+      - name: services
+        label: Услуги
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок раздела
+            type: string
+          - name: description
+            label: Описание раздела
+            type: text
+          - name: items
+            label: Карточки услуг
+            type: object
+            list:
+              max: 20
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: code
+                label: Короткий код
+                type: string
+              - name: title
+                label: Название услуги
+                type: string
+                required: true
+              - name: description
+                label: Описание услуги
+                type: text
+      - name: prices
+        label: Цены и прайс
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок раздела
+            type: string
+          - name: description
+            label: Пояснение к прайсу
+            type: text
+          - name: note
+            label: Примечание под прайсом
+            type: text
+          - name: categories
+            label: Категории прайса
+            type: object
+            list:
+              max: 12
+              collapsible:
+                collapsed: true
+                summary: "{fields.title}"
+            fields:
+              - name: title
+                label: Название категории
+                type: string
+                required: true
+              - name: from
+                label: Цена «от»
+                type: string
+              - name: items
+                label: Позиции и стоимость
+                type: object
+                list:
+                  max: 80
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.name}"
+                fields:
+                  - name: name
+                    label: Название процедуры
+                    type: string
+                    required: true
+                  - name: price
+                    label: Стоимость
+                    type: string
+                    required: true
+              - name: footnote
+                label: Примечание к категории
+                type: text
+      - name: gallery
+        label: Фотогалерея
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок раздела
+            type: string
+          - name: description
+            label: Описание галереи
+            type: text
+          - name: note
+            label: Подпись под галереей
+            type: text
+          - name: items
+            label: Фотографии
+            type: object
+            list:
+              min: 1
+              max: 30
+              collapsible:
+                collapsed: true
+                summary: "{fields.caption}"
+            fields:
+              - name: src
+                label: Фотография
+                type: image
+                options:
+                  media: salon_images
+                  extensions: [jpg, jpeg, png, webp]
+              - name: alt
+                label: Описание фотографии
+                type: string
+              - name: caption
+                label: Подпись
+                type: string
+              - name: number
+                label: Номер в галерее
+                type: string
+      - name: reviews
+        label: Отзывы
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок раздела
+            type: string
+          - name: description
+            label: Пояснение
+            type: text
+          - name: sourceUrl
+            label: Ссылка на источник отзывов
+            type: string
+          - name: items
+            label: Карточки отзывов
+            type: object
+            list:
+              max: 50
+              collapsible:
+                collapsed: true
+                summary: "{fields.name} — {fields.category}"
+            fields:
+              - name: name
+                label: Имя автора
+                type: string
+                required: true
+              - name: initials
+                label: Буквы для значка
+                type: string
+              - name: category
+                label: Тема отзыва
+                type: string
+              - name: text
+                label: Текст отзыва / краткий пересказ
+                type: text
+                required: true
+              - name: rating
+                label: Оценка
+                type: number
+              - name: source
+                label: Источник
+                type: string
+      - name: about
+        label: О студии
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок
+            type: string
+          - name: paragraphs
+            label: Описание студии
+            type: text
+            list:
+              max: 10
+          - name: links
+            label: Ссылки
+            type: object
+            list:
+              max: 10
+              collapsible:
+                collapsed: true
+                summary: "{fields.label}"
+            fields:
+              - name: label
+                label: Название ссылки
+                type: string
+              - name: url
+                label: Адрес ссылки
+                type: string
+      - name: branches
+        label: Филиалы и запись
+        type: object
+        fields:
+          - name: eyebrow
+            label: Надпись над заголовком
+            type: string
+          - name: title
+            label: Заголовок
+            type: string
+          - name: description
+            label: Пояснение
+            type: text
+          - name: hours
+            label: График работы
+            type: text
+          - name: items
+            label: Филиалы
+            type: object
+            list:
+              min: 1
+              max: 10
+              collapsible:
+                collapsed: true
+                summary: "{fields.name}"
+            fields:
+              - name: label
+                label: Короткое название
+                type: string
+              - name: name
+                label: Название филиала
+                type: string
+                required: true
+              - name: address
+                label: Адрес
+                type: string
+                required: true
+              - name: phone
+                label: Телефон
+                type: string
+              - name: booking
+                label: Ссылка на онлайн-запись
+                type: string
+              - name: telegram
+                label: Telegram
+                type: string
+              - name: social
+                label: Другие ссылки
+                type: object
+                list:
+                  max: 10
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.label}"
+                fields:
+                  - name: label
+                    label: Название ссылки
+                    type: string
+                  - name: url
+                    label: Ссылка
+                    type: string
+      - name: contacts
+        label: Контакты и бонусы
+        type: object
+        fields:
+          - name: email
+            label: Электронная почта
+            type: string
+          - name: hours
+            label: График в контактах
+            type: string
+          - name: loyaltyTitle
+            label: Заголовок бонусной программы
+            type: string
+          - name: loyaltyText
+            label: Описание бонусной программы
+            type: text
+          - name: website
+            label: Официальный сайт
+            type: string
