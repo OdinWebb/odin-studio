@@ -265,7 +265,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
     return a;
   }
-  function setSectionHead(eyebrowId,titleId,descriptionId,data){
+  function setSectionHead(sectionId,eyebrowId,titleId,descriptionId,data){
     setText(eyebrowId,data.eyebrow);
     setText(titleId,data.title);
     setText(descriptionId,data.description);
@@ -489,7 +489,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       if(loyaltyLink&&data.contacts.website)loyaltyLink.href=safeUrl(data.contacts.website,false)||'#';
       setText('cmsContactEmail',data.contacts.email);
       var email=document.getElementById('cmsContactEmail');if(email)email.href='mailto:'+String(data.contacts.email||'');
-      setText('cmsContactWebsite',data.contacts.website);
+      setText('cmsContactWebsite','твоя-история.рф ↗');
       var website=document.getElementById('cmsContactWebsite');if(website)website.href=safeUrl(data.contacts.website,false)||'#';
       setText('cmsContactHours',data.contacts.hours);
     }
@@ -781,7 +781,7 @@ a:focus-visible,summary:focus-visible{outline:3px solid #705c43;outline-offset:4
 .price-group summary:after{transition:transform .35s cubic-bezier(.2,.7,.2,1),color .25s}
 .price-group[open] summary:after{transform:rotate(180deg);color:#a18a70}
 .price-content{max-height:0;overflow:hidden;opacity:0;padding-top:0;padding-bottom:0;transition:max-height .75s cubic-bezier(.2,.7,.2,1),opacity .35s ease,padding .45s ease}
-.price-group[open] .price-content{max-height:2400px;opacity:1;padding-top:0;padding-bottom:22px}
+.price-group[open] .price-content{max-height:8000px;opacity:1;padding-top:0;padding-bottom:22px}
 .nav .links a{position:relative;padding:8px 0}
 .nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1px;background:#705c43;transition:right .3s ease}
 .nav .links a:hover:after,.nav .links a:focus-visible:after{right:0}
