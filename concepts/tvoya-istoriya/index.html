@@ -210,8 +210,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
         <button type="button" class="rating-star is-selected" data-rating="5" aria-label="5 звёзд" aria-pressed="true">★</button>
       </div></fieldset>
       <label class="form-field"><span>Твой отзыв</span><textarea name="review" rows="4" minlength="10" maxlength="1200" placeholder="Что понравилось? Что запомнилось?" required></textarea></label>
-      <label class="review-consent"><input type="checkbox" name="sendConsent" required><span>Я согласен(на) отправить этот текст в студию для рассмотрения. Публикация возможна только после проверки.</span></label>
-      <button class="btn fill review-submit" type="submit">Подготовить отзыв к отправке ↗</button>
+      <label class="review-consent"><input type="checkbox" name="sendConsent" required><span>Я согласен(на) передать имя или псевдоним, услугу, оценку и текст отзыва студии для рассмотрения. Публикация возможна только после одобрения. <a href="/privacy.html" target="_blank" rel="noopener">Как обрабатываются данные</a>.</span></label>
+      <button class="btn fill review-submit" type="submit">Отправить отзыв ↗</button>
       <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Отзыв отправится на проверку. После одобрения он появится в этом разделе. Если онлайн-отправка временно недоступна, можно отправить отзыв письмом.</p><p class="form-fallback">Не открылось почтовое приложение? Напиши на <a href="mailto:tvoyaistoriya38@gmail.com" id="reviewFallbackEmail">tvoyaistoriya38@gmail.com</a>.</p>
     </form>
   </div>
@@ -268,7 +268,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 </main>
 <button class="to-top" id="toTop" type="button" aria-label="Вернуться наверх">↑</button>
 <a class="mobile-booking-bar" href="#branches"><span>Выбрать филиал</span><strong>Записаться ↗</strong></a>
-<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><span id="cmsFooterBrand">Твоя История</span><small id="cmsFooterDemo">Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Информация собрана из открытых материалов студии и справочников; актуальность прайса и расписания уточняй перед визитом.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">Создание сайта · ODIN STUDIO ↗</a></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><span id="cmsFooterBrand">Твоя История</span><small id="cmsFooterDemo">Демонстрационная концепция ODIN STUDIO · 2026</small></div><span>Информация собрана из открытых материалов студии и справочников; актуальность прайса и расписания уточняй перед визитом. <a href="/privacy.html">Данные и отзывы</a>.</span><a href="https://t.me/Odinwebb" target="_blank" rel="noopener">Создание сайта · ODIN STUDIO ↗</a></div></footer>
 <script>
 (function(){
   'use strict';
@@ -523,6 +523,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
     if(data.reviews){
       setSectionHead('reviews','cmsReviewsEyebrow','cmsReviewsTitle','cmsReviewsDescription',data.reviews);
       renderReviews(data.reviews);
+      loadApprovedReviews();
     }
     if(data.faq){
       setSectionHead('cmsFaqEyebrow','cmsFaqTitle','cmsFaqDescription',data.faq);
@@ -661,13 +662,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   }
   initReviewForm();
   initPriceControls();
-  loadApprovedReviews();
   observeReveals(document);
   initScrollUi();
   fetch('./data/site.json',{cache:'no-store'})
     .then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json()})
     .then(renderContent)
-    .catch(function(error){console.warn('Редакторский контент пока не загружен; используется резервная разметка.',error)});
+    .catch(function(error){console.warn('Редакторский контент пока не загружен; используется резервная разметка.',error);loadApprovedReviews();});
 })();
 </script>
 <style>
