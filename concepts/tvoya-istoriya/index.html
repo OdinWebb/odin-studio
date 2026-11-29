@@ -557,6 +557,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
       grid.append(details);
     });
   }
+  function initSectionNavigation(){
+    var links=Array.prototype.slice.call(document.querySelectorAll('.links a[href^="#"],.mobile-nav a[href^="#"]'));
+    var sections=links.map(function(link){
+      var id=link.getAttribute('href').slice(1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+    if(!('IntersectionObserver' in window)||!sections.length)return;
+    var activeId='';
+    var observer=new IntersectionObserver(function(entries){
+      var visible=entries.filter(function(entry){return entry.isIntersecting});
+      if(!visible.length)return;
+      visible.sort(function(a,b){
+        return b.intersectionRatio-a.intersectionRatio;
+      });
+      var nextId=visible[0].target.id;
+      if(!nextId||nextId===activeId)return;
+      activeId=nextId;
+      links.forEach(function(link){
+        var active=link.getAttribute('href')==='#'+activeId;
+        link.classList.toggle('is-current',active);
+        if(active)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    },{rootMargin:'-18% 0px -68% 0px',threshold:[0,.12,.25,.5]});
+    sections.forEach(function(section){observer.observe(section)});
+  }
   function initScrollUi(){
     var bar=document.getElementById('scrollProgressBar'),topButton=document.getElementById('toTop');
     if(!bar||!topButton)return;
@@ -663,6 +689,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   }
   initReviewForm();
   initPriceControls();
+  initSectionNavigation();
   observeReveals(document);
   initScrollUi();
   fetch('./data/site.json',{cache:'no-store'})
@@ -1384,6 +1411,22 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  .visual img,.about-art>img,.service,.branch-card,.review-card,.gallery-slide img{animation:none!important;transition:none!important}
  .visual img,.about-art>img{transform:none!important}
+}
+
+
+.links a.is-current{color:#80664d}
+.links a.is-current:after{right:0}
+.mobile-nav a.is-current{background:#292925;border-color:#292925;color:#fffdfa}
+.mobile-nav a.is-current:after{content:"";display:inline-block;width:5px;height:5px;margin-left:7px;border-radius:50%;background:#dfc8a9;vertical-align:middle}
+@media(max-width:800px){
+ .mobile-booking-bar{bottom:max(8px,env(safe-area-inset-bottom))}
+ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+@media(max-width:460px){
+ .wrap{width:calc(100% - 30px)}
+ .mobile-nav{gap:7px;padding-left:15px;padding-right:15px}
+ .mobile-nav a{padding:8px 11px;font-size:12px}
+ .gallery-thumbs{gap:7px}
 }
 
 </style>
