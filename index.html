@@ -8,9 +8,6 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="description" content="ODIN STUDIO — создаём выразительные сайты для бизнеса: дизайн, разработка, интерактив и анимация.">
 <meta property="og:title" content="ODIN STUDIO — сайты с характером">
 <meta property="og:description" content="Дизайн и разработка сайтов для бизнеса. Портфолио, услуги и связь с ODIN STUDIO.">
@@ -874,6 +871,44 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
 ="skip-link" href="#home">Перейти к содержимому</a>
 <div class="noise" aria-hidden="true"></div>
 <div class="progress-line" aria-hidden="true"><span id="pageProgress"></span></div>
+
+/* ODIN STUDIO — readability, keyboard access and privacy-first defaults */
+:root{--muted:#b0b0b0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.mono,.eyebrow,.meta,.section-label,.project-index,.preview-label,.step-num,.brand small{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.eyebrow,.section-label,.hero-kicker,.hero-index,.scroll-note,.work-topline,.project-index,.project-meta p,.project-outcome,.project-capabilities,.service-num,.step-num,.step p,.section-note,.form-hint,.about-aside,.assistant-foot{color:#b7b7b7}
+.project-meta p,.project-outcome,.project-capabilities span,.service-row p,.step p,.section-note,.faq-list details p,.about-aside,.hero-copy,.contact-text{font-size:clamp(12px,1vw,14px);line-height:1.75}
+.project-outcome{display:block;color:#d0d0d0;font-size:10px;line-height:1.6}
+.project-capabilities span{color:#dedede;border-color:rgba(255,255,255,.28)}
+.service-row p,.step p,.about-aside,.section-note{color:#b8b8b8}
+.step-num,.service-num,.project-index,.work-topline,.hero-index{color:#c0c0c0}
+.hero-copy{color:#e0e0e0;max-width:660px}
+.hero-kicker,.section-label{color:#d0d0d0}
+.faq-list details p{color:#c2c2c2}
+.contact .field label{color:#454545;font-size:10px}
+.contact-text{color:#454545}
+.form-hint{color:#505050;font-size:11px}
+.form-status{color:#202020}
+.field input::placeholder,.field textarea::placeholder{color:#666;opacity:1}
+.field select{color:#222}
+.field select option{color:#111;background:#fff}
+:where(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid #f4f4f1;outline-offset:4px}
+.contact :where(a,button,input,textarea,select):focus-visible{outline-color:#111}
+.consent-field{margin-top:2px}
+.consent-label{display:flex!important;align-items:flex-start;gap:10px;font:12px/1.6 Inter,system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#333!important}
+.consent-label input{width:17px;height:17px;flex:0 0 17px;margin:2px 0 0;accent-color:#111}
+.consent-label a{color:#111;text-decoration:underline;text-underline-offset:3px}
+.cookie-notice{position:fixed;z-index:200;left:24px;right:24px;bottom:22px;max-width:760px;margin:auto;padding:18px 20px;display:flex;align-items:center;gap:24px;background:#f0f0ed;color:#111;border:1px solid #aaa;box-shadow:0 16px 50px rgba(0,0,0,.4)}
+.cookie-notice[hidden]{display:none}
+.cookie-copy{flex:1}.cookie-copy strong{font-size:13px}.cookie-copy p{margin:6px 0 0;font-size:11px;line-height:1.6;color:#444}.cookie-copy a{color:#111;text-decoration:underline;text-underline-offset:3px}
+.cookie-dismiss{flex:0 0 auto;border:1px solid #111;background:#111;color:#fff;padding:11px 17px;cursor:pointer;font-size:11px}
+.cookie-dismiss:hover{background:#333}
+.footer-nav{flex-wrap:wrap;row-gap:12px}
+@media(max-width:700px){.cookie-notice{left:12px;right:12px;bottom:12px;padding:15px;align-items:flex-start;gap:12px}.cookie-dismiss{padding:10px 12px}.contact-grid{gap:40px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body class="intro-active">
 <!-- Кинематографичная заставка: чёрная жидкая масса, щупальца и последовательное появление ODIN STUDIO -->
 <div class="intro" id="intro" role="dialog" aria-label="Заставка ODIN STUDIO">
   <div class="intro-grid"></div><div class="intro-halo"></div>
@@ -983,13 +1018,16 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
     <div class="field"><label for="leadContact">Контакт для связи</label><input id="leadContact" name="contact" placeholder="Telegram или телефон" required></div>
     <div class="field full"><label for="leadType">Какой сайт нужен</label><select id="leadType" name="type" required><option value="" disabled selected>Выберите направление</option><option>Сайт для бизнеса</option><option>Посадочная страница</option><option>Интернет-магазин</option><option>Редизайн существующего сайта</option><option>Пока хочу обсудить идею</option></select></div>
     <div class="field full"><label for="leadBrief">Коротко о задаче</label><textarea id="leadBrief" name="brief" placeholder="Что вы хотите создать?" rows="3"></textarea></div>
+    <div class="field full consent-field"><label class="consent-label"><input type="checkbox" name="privacyConsent" value="yes" required><span>Я согласен на обработку указанных данных для ответа на обращение и ознакомился с <a href="privacy.html" target="_blank" rel="noopener">Политикой защиты данных</a>.</span></label></div>
     <button class="contact-submit" type="submit"><span>Подготовить сообщение для Telegram</span><b>↗</b></button>
     <div class="form-status" id="formStatus" aria-live="polite"></div>
     <div class="form-hint">Форма не отправляет данные автоматически: она подготовит черновик сообщения в Telegram. Проверьте его и нажмите «Отправить». Данные не сохраняются на этом сайте.</div>
   </form>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">ODIN<small>STUDIO</small></div><nav class="footer-nav"><a href="#home">Главная</a><a href="#work">Работы</a><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav><a href="https://t.me/Odinwebb" target="_blank" rel="noopener" class="hero-link">Telegram · @Odinwebb ↗</a></div><div class="footer-bottom"><span>© ODIN STUDIO · 2026</span><span>СОЗДАНО С ВНИМАНИЕМ К ДЕТАЛЯМ</span></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">ODIN<small>STUDIO</small></div><nav class="footer-nav"><a href="#home">Главная</a><a href="#work">Работы</a><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><a href="privacy.html">Защита данных</a><a href="offer.html">Условия услуг</a><a href="refunds.html">Отказ и возврат</a><a href="cookies.html">Cookie</a></nav><a href="https://t.me/Odinwebb" target="_blank" rel="noopener" class="hero-link">Telegram · @Odinwebb ↗</a></div><div class="footer-bottom"><span>© ODIN STUDIO · 2026</span><span>СОЗДАНО С ВНИМАНИЕМ К ДЕТАЛЯМ</span></div></div></footer>
+
+<div class="cookie-notice" id="cookieNotice" role="region" aria-label="Информация о Cookie" hidden><div class="cookie-copy"><strong>Конфиденциальность</strong><p>Сайт не использует рекламные или аналитические Cookie. Для запоминания закрытия этого уведомления сохраняется только техническая отметка в браузере. <a href="cookies.html">Подробнее о Cookie</a>.</p></div><button type="button" class="cookie-dismiss" id="cookieDismiss">Понятно</button></div>
 <!-- Плавающий помощник: сценарные ответы без имитации подключённого ИИ -->
 <button class="assistant-launch" id="assistantLaunch" type="button" aria-label="Открыть помощника ODIN"><svg viewBox="0 0 24 24"><path d="M5 8.5h14v9H5zM9 5.5v3M15 5.5v3M8 12.5h.01M12 12.5h.01M16 12.5h.01M9 17.5v2M15 17.5v2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div class="assistant-panel" id="assistantPanel" aria-hidden="true"><div class="assistant-head"><div><strong>ПОМОЩНИК ODIN</strong><small>ПОДСКАЖУ, С ЧЕГО НАЧАТЬ</small></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Закрыть помощника">×</button></div><div class="assistant-messages" id="assistantMessages"><div class="message">Здравствуйте! Помогу разобраться в услугах, посмотреть концепции и подготовить обращение в студию. Что вас интересует?</div></div><div class="assistant-options" id="assistantOptions"><button type="button" data-answer="services">Услуги</button><button type="button" data-answer="portfolio">Примеры работ</button><button type="button" data-answer="process">Этапы работы</button><button type="button" data-answer="contact">Обсудить проект</button></div><div class="assistant-foot">Демонстрационный помощник · быстрые ответы по студии</div></div>
@@ -1069,6 +1107,11 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
   modal?.addEventListener('click',e=>{if(e.target===modal)closeProject()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal?.classList.contains('open'))closeProject()});
   demo?.addEventListener('click',e=>{const button=e.target.closest('[data-device]');if(!button)return;$$('[data-device]',demo).forEach(b=>b.classList.toggle('active',b===button));const frame=$('#demoDevice',demo);if(frame){frame.classList.toggle('mobile',button.dataset.device==='mobile');frame.classList.toggle('desktop',button.dataset.device==='desktop');frame.scrollTop=0;}});
+
+  // Privacy notice: no analytics/marketing trackers are loaded. Only remember that this notice was dismissed.
+  const cookieNotice=$('#cookieNotice');
+  try { if(cookieNotice && localStorage.getItem('odin-cookie-notice-v1')!=='dismissed') cookieNotice.hidden=false; } catch (_) { if(cookieNotice) cookieNotice.hidden=false; }
+  $('#cookieDismiss')?.addEventListener('click',()=>{ if(cookieNotice) cookieNotice.hidden=true; try{localStorage.setItem('odin-cookie-notice-v1','dismissed');}catch(_){} });
 
   // Contact form prepares a Telegram message; no server-side storage is claimed.
   $('#leadForm')?.addEventListener('submit',e=>{
