@@ -1012,7 +1012,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     <details><summary>Как передаются готовый сайт и доступы?</summary><p>Порядок передачи, размещение сайта, домен и необходимые доступы согласуются до запуска. Домен и хостинг оформляются на владельца проекта.</p></details>
   </div>
 </div></section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div class="reveal"><div class="eyebrow">06 / Начнём проект</div><h2 class="contact-title">Есть идея?<span>Создадим.</span></h2><p class="contact-text">Расскажите немного о проекте. Подготовим следующий шаг и обсудим, какой сайт подойдёт вашей задаче.</p><a class="contact-link" href="https://t.me/Odinwebb" target="_blank" rel="noopener">Написать напрямую в Telegram · @Odinwebb ↗</a></div>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div class="reveal"><div class="eyebrow">06 / Начнём проект</div><h2 class="contact-title">Есть идея?<span>Создадим.</span></h2><p class="contact-text">Расскажите немного о проекте. Подготовим следующий шаг и обсудим, какой сайт подойдёт вашей задаче.</p><a class="contact-link" href="https://t.me/Odinnstudio" target="_blank" rel="noopener">Написать напрямую в Telegram · @Odinnstudio ↗</a></div>
   <form class="contact-form reveal" id="leadForm">
     <div class="field"><label for="leadName">Как к вам обращаться</label><input id="leadName" name="name" placeholder="Ваше имя" required minlength="2"></div>
     <div class="field"><label for="leadContact">Контакт для связи</label><input id="leadContact" name="contact" placeholder="Telegram или телефон" required></div>
@@ -1025,7 +1025,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
   </form>
 </div></section>
 </main>
-<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">ODIN<small>STUDIO</small></div><nav class="footer-nav"><a href="#home">Главная</a><a href="#work">Работы</a><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><a href="privacy.html">Защита данных</a><a href="offer.html">Условия услуг</a><a href="refunds.html">Отказ и возврат</a><a href="cookies.html">Cookie</a></nav><a href="https://t.me/Odinwebb" target="_blank" rel="noopener" class="hero-link">Telegram · @Odinwebb ↗</a></div><div class="footer-bottom"><span>© ODIN STUDIO · 2026</span><span>СОЗДАНО С ВНИМАНИЕМ К ДЕТАЛЯМ</span></div></div></footer>
+<footer class="footer"><div class="wrap"><div class="footer-top"><div class="footer-brand">ODIN<small>STUDIO</small></div><nav class="footer-nav"><a href="#home">Главная</a><a href="#work">Работы</a><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a><a href="privacy.html">Защита данных</a><a href="offer.html">Условия услуг</a><a href="refunds.html">Отказ и возврат</a><a href="cookies.html">Cookie</a></nav><a href="https://t.me/Odinnstudio" target="_blank" rel="noopener" class="hero-link">Telegram · @Odinnstudio ↗</a></div><div class="footer-bottom"><span>© ODIN STUDIO · 2026</span><span>СОЗДАНО С ВНИМАНИЕМ К ДЕТАЛЯМ</span></div></div></footer>
 
 <div class="cookie-notice" id="cookieNotice" role="region" aria-label="Информация о Cookie" hidden><div class="cookie-copy"><strong>Конфиденциальность</strong><p>Сайт не использует рекламные или аналитические Cookie. Для запоминания закрытия этого уведомления сохраняется только техническая отметка в браузере. <a href="cookies.html">Подробнее о Cookie</a>.</p></div><button type="button" class="cookie-dismiss" id="cookieDismiss">Понятно</button></div>
 <!-- Плавающий помощник: сценарные ответы без имитации подключённого ИИ -->
@@ -1129,7 +1129,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     e.preventDefault();const form=e.currentTarget;const d=new FormData(form);
     const msg=['Здравствуйте! Хочу обсудить проект с ODIN STUDIO.','Имя: '+(d.get('name')||''),'Контакт: '+(d.get('contact')||''),'Тип сайта: '+(d.get('type')||''),'Задача: '+(d.get('brief')||'не указана')].join('\n');
     const status=$('#formStatus');
-    const telegramUrl='https://t.me/Odinwebb?text='+encodeURIComponent(msg);
+    const telegramUrl='https://t.me/Odinnstudio?text='+encodeURIComponent(msg);
     const opened=window.open(telegramUrl,'_blank','noopener,noreferrer');
     if(status)status.textContent=opened?'Telegram открыт в новой вкладке. Проверьте черновик и отправьте сообщение. Если вкладка не появилась, воспользуйтесь прямой ссылкой ниже.':'Браузер заблокировал новую вкладку. Откройте Telegram по ссылке ниже и отправьте сообщение вручную.';
     if(!opened&&status){const link=document.createElement('a');link.href=telegramUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть подготовленное сообщение в Telegram ↗';link.className='form-fallback-link';status.append(' ',link);}
@@ -1138,8 +1138,8 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
   const panel=$('#assistantPanel'),launch=$('#assistantLaunch');
   launch?.addEventListener('click',()=>{panel?.classList.toggle('open');panel?.setAttribute('aria-hidden',panel?.classList.contains('open')?'false':'true');});
   $('#assistantClose')?.addEventListener('click',()=>{panel?.classList.remove('open');panel?.setAttribute('aria-hidden','true');});
-  const answers={services:'Мы разрабатываем сайты для бизнеса, посадочные страницы, интернет-магазины и корпоративные сайты.',portfolio:'В портфолио представлены четыре концепции: ресторан NOIR, компания FORMA, магазин ATELIER 09 и IT-компания NEXUS.',process:'Работа проходит по этапам: погружение, концепция, разработка, проверка и запуск.',contact:'Опишите задачу в форме на сайте или напишите напрямую в Telegram: @Odinwebb.'};
-  $('#assistantOptions')?.addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const messages=$('#assistantMessages');if(messages){const m=document.createElement('div');m.className='message';m.textContent=answers[b.dataset.answer]||'Напишите нам в Telegram: @Odinwebb';messages.append(m);messages.scrollTop=messages.scrollHeight;}});
+  const answers={services:'Мы разрабатываем сайты для бизнеса, посадочные страницы, интернет-магазины и корпоративные сайты.',portfolio:'В портфолио представлены четыре концепции: ресторан NOIR, компания FORMA, магазин ATELIER 09 и IT-компания NEXUS.',process:'Работа проходит по этапам: погружение, концепция, разработка, проверка и запуск.',contact:'Опишите задачу в форме на сайте или напишите напрямую в Telegram: @Odinnstudio.'};
+  $('#assistantOptions')?.addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const messages=$('#assistantMessages');if(messages){const m=document.createElement('div');m.className='message';m.textContent=answers[b.dataset.answer]||'Напишите нам в Telegram: @Odinnstudio';messages.append(m);messages.scrollTop=messages.scrollHeight;}});
 })();
 </script>
 </body>
