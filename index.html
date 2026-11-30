@@ -1038,7 +1038,16 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
 
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $ = (s, root=document) => [...root.querySelectorAll(s)];
+
+  // Ответы FAQ объявлены до обработчика кликов.
+  const answers={
+    services:'Мы разрабатываем сайты для бизнеса: посадочные страницы, сайты компаний, интернет-магазины и корпоративные сайты.',
+    portfolio:'В портфолио представлены четыре демонстрационные концепции: ресторан NOIR, компания FORMA, магазин ATELIER 09 и IT-компания NEXUS.',
+    process:'Работа проходит по этапам: знакомство с задачей, концепция и дизайн, разработка, проверка и запуск.',
+    price:'Стоимость зависит от типа сайта, объёма страниц и нужного функционала. Напишите нам в Telegram — обсудим задачу и подготовим оценку.',
+    contact:'Расскажите о проекте в Telegram: @Odinnstudio. Мы обсудим задачу и дальнейшие шаги: https://t.me/Odinnstudio'
+  };
   // Делегирование событий: кнопка помощника работает независимо от остального кода страницы.
   document.addEventListener('click', event => {
     const launchButton = event.target.closest('#assistantLaunch');
@@ -1159,7 +1168,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
   try { if(cookieNotice && localStorage.getItem('odin-cookie-notice-v1')!=='dismissed') cookieNotice.hidden=false; } catch (_) { if(cookieNotice) cookieNotice.hidden=false; }
   $('#cookieDismiss')?.addEventListener('click',()=>{ if(cookieNotice) cookieNotice.hidden=true; try{localStorage.setItem('odin-cookie-notice-v1','dismissed');}catch(_){} });
 
-  // Telegram: открываем обычный чат студии, а текст копируем для вставки вручную.
+  // Форма готовит заявку, не перенаправляя посетителя со страницы.
   $('#leadForm')?.addEventListener('submit',e=>{
     e.preventDefault();
     const form=e.currentTarget;
@@ -1167,43 +1176,38 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     const d=new FormData(form);
     const msg=['Здравствуйте! Хочу обсудить проект с ODIN STUDIO.','Имя: '+(d.get('name')||''),'Контакт: '+(d.get('contact')||''),'Тип сайта: '+(d.get('type')||''),'Задача: '+(d.get('brief')||'не указана')].join('\n');
     const status=$('#formStatus');
-    const telegramUrl='https://t.me/Odinnstudio';
-    // Открываем вкладку синхронно внутри действия пользователя, чтобы не сработал блокировщик окон.
-    const telegramWindow=window.open(telegramUrl,'_blank');
-    if(telegramWindow)telegramWindow.opener=null;
-    const showFallback=()=>{
-      if(!status)return;
-      status.textContent='Чат ODIN STUDIO открыт. Скопируйте подготовленный текст и вставьте его в Telegram: ';
-      const copyButton=document.createElement('button');
-      copyButton.type='button';
-      copyButton.className='form-fallback-link';
-      copyButton.textContent='Скопировать сообщение';
-      copyButton.addEventListener('click',async()=>{
-        try{await navigator.clipboard.writeText(msg);copyButton.textContent='Текст скопирован';}
-        catch(_){copyButton.textContent='Не удалось скопировать — выделите текст ниже';}
-      });
-      status.append(copyButton);
-      const preview=document.createElement('pre');
-      preview.className='form-message-preview';
-      preview.textContent=msg;
-      status.append(preview);
-    };
+    if(!status)return;
+    status.replaceChildren();
+    const heading=document.createElement('p');
+    heading.textContent='Заявка подготовлена. Скопируйте текст и откройте чат ODIN STUDIO:';
+    status.append(heading);
+    const copyButton=document.createElement('button');
+    copyButton.type='button';
+    copyButton.className='form-fallback-link';
+    copyButton.textContent='Скопировать сообщение';
+    const preview=document.createElement('pre');
+    preview.className='form-message-preview';
+    preview.textContent=msg;
+    preview.hidden=true;
+    copyButton.addEventListener('click',async()=>{
+      try{await navigator.clipboard.writeText(msg);copyButton.textContent='Текст скопирован — вставьте его в Telegram';}
+      catch(_){preview.hidden=false;copyButton.textContent='Выделите и скопируйте текст ниже';}
+    });
+    status.append(copyButton);
+    const link=document.createElement('a');
+    link.href='https://t.me/Odinnstudio';
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.className='form-fallback-link';
+    link.textContent='Открыть чат @Odinnstudio ↗';
+    status.append(link,preview);
     if(navigator.clipboard?.writeText){
-      navigator.clipboard.writeText(msg).then(()=>{
-        if(status)status.textContent=telegramWindow?'Текст сообщения скопирован. Вставьте его в открытый чат ODIN STUDIO и отправьте.':'Текст скопирован. Откройте Telegram по ссылке ниже и вставьте сообщение.';
-        if(!telegramWindow&&status){const link=document.createElement('a');link.href=telegramUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть Telegram · @Odinnstudio';link.className='form-fallback-link';status.append(' ',link);}
-      }).catch(showFallback);
-    }else showFallback();
+      navigator.clipboard.writeText(msg).then(()=>{copyButton.textContent='Текст скопирован — вставьте его в Telegram';}).catch(()=>{preview.hidden=false;});
+    }else preview.hidden=false;
   });
   // Простые сценарные ответы помощника — без API и внешнего ИИ.
 
-  const answers={
-    services:'Мы разрабатываем сайты для бизнеса: посадочные страницы, сайты компаний, интернет-магазины и корпоративные сайты.',
-    portfolio:'В портфолио представлены четыре демонстрационные концепции: ресторан NOIR, компания FORMA, магазин ATELIER 09 и IT-компания NEXUS.',
-    process:'Работа проходит по этапам: знакомство с задачей, концепция и дизайн, разработка, проверка и запуск.',
-    price:'Стоимость зависит от типа сайта, объёма страниц и нужного функционала. Напишите нам в Telegram — обсудим задачу и подготовим оценку.',
-    contact:'Расскажите о проекте в Telegram: @Odinnstudio. Мы обсудим задачу и дальнейшие шаги: https://t.me/Odinnstudio'
-  };
+
 
 })();
 </script>
