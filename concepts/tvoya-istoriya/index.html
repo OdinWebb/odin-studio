@@ -798,12 +798,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 }
 
 
-/* Clean hero image: keep the salon photo itself free of decorative overlays */
+/* Sculpted editorial hero photograph — no overlays on the image */
+.hero-visual-wrap{
+  position:relative;
+  width:min(100%,540px);
+  justify-self:end;
+  padding:0 13px 22px 0;
+  animation:hero-photo-arrive .95s .14s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes hero-photo-arrive{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
 .visual{
-  border-radius:4px!important;
-  background:#e9e1d6;
-  box-shadow:0 20px 48px rgba(54,44,31,.10);
+  position:relative;
+  width:100%;
+  aspect-ratio:4/5;
+  min-height:0;
+  overflow:hidden;
   isolation:isolate;
+  border-radius:38% 7px 17% 7px / 20% 7px 11% 7px;
+  background:#e9e1d6;
+  box-shadow:
+    14px 17px 0 -7px #ded3c4,
+    0 28px 58px rgba(54,44,31,.12);
 }
 .visual:before,
 .visual:after{
@@ -812,17 +830,57 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   animation:none!important;
 }
 .visual img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
   object-fit:cover;
   object-position:50% 48%;
-  filter:none;
-  transform:none;
+  border-radius:inherit;
+  filter:saturate(.94) contrast(1.015);
+  transform:scale(1.015);
   animation:none!important;
 }
-.visual-index,
-.visual-label{
-  display:none!important;
+.hero-photo-note{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  margin-top:19px;
+  padding:0 5px 0 2px;
+  color:#756b5e;
+  font:700 10px/1.5 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
 }
-
+.hero-photo-note span:last-child{
+  color:#55534b;
+  font-weight:500;
+  letter-spacing:.035em;
+  text-transform:none;
+  text-align:right;
+}
+@media(max-width:1000px){
+  .hero-visual-wrap{width:min(100%,500px)}
+}
+@media(max-width:800px){
+  .hero-visual-wrap{
+    width:min(100%,500px);
+    justify-self:center;
+    padding-right:11px;
+    padding-bottom:19px;
+  }
+  .visual{aspect-ratio:4/5}
+}
+@media(max-width:540px){
+  .hero-visual-wrap{width:min(100%,430px);padding-right:9px;padding-bottom:16px}
+  .visual{aspect-ratio:4/5;border-radius:34% 6px 15% 6px / 17% 6px 9% 6px}
+  .hero-photo-note{margin-top:14px;font-size:9px;letter-spacing:.1em}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-visual-wrap{animation:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -842,7 +900,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <h1 id="cmsHeroTitle">Время для<br><em>себя.</em></h1>
 <p class="lead" id="cmsHeroText">Маникюр и педикюр, оформление бровей и уход за ресницами — выбери то, что хочется именно сейчас. У «Твоей Истории» два филиала в Иркутске, онлайн-запись доступна круглосуточно.</p>
 <div class="hero-actions"><a class="btn fill" id="cmsHeroPrimary" href="#branches">Выбрать филиал и записаться ↗</a><a class="btn" id="cmsHeroSecondary" href="#prices">Посмотреть прайс</a></div></div>
-<div class="visual"><img id="cmsHeroImage" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" fetchpriority="high"><span class="visual-index">ИРКУТСК · 01</span><span class="visual-label" id="cmsHeroImageLabel">Твоя история начинается здесь</span></div>
+<div class="hero-visual-wrap">
+  <div class="visual">
+    <img id="cmsHeroImage" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" fetchpriority="high">
+  </div>
+  <div class="hero-photo-note"><span>Портфолио студии</span><span>Маникюр · Иркутск</span></div>
+</div>
 </section>
 <div class="wrap intro-strip" id="cmsIntroStrip"><span>Приятная атмосфера</span><span>Вежливый персонал</span><span>Внимание к стерильности</span></div>
 <section class="wrap section" id="services">
