@@ -1156,7 +1156,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     $('#modalClose')?.focus();
   }
   function closeProject(){modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');document.body.style.overflow='';lastProjectTrigger?.focus();}
-  $('.project-card:not([data-external])').forEach(card=>{const activate=()=>{lastProjectTrigger=card;openProject(card.dataset.project)};card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}})});
+  Array.from(document.querySelectorAll('.project-card:not([data-external])')).forEach(card=>{const activate=()=>{lastProjectTrigger=card;openProject(card.dataset.project)};card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}})});
   $('#modalClose')?.addEventListener('click',closeProject);
   modal?.addEventListener('click',e=>{if(e.target===modal)closeProject()});
   document.addEventListener('keydown',e=>{
