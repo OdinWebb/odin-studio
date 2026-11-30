@@ -1147,10 +1147,11 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     contact:'Расскажите о проекте в Telegram: @Odinnstudio. Мы обсудим задачу и дальнейшие шаги: https://t.me/Odinnstudio'
   };
   $('#assistantOptions')?.addEventListener('click',e=>{
-    const button=e.target.closest('[data-answer]');if(!button)return;
+    const button=e.target.closest('button[data-answer]');if(!button)return;
     const messages=$('#assistantMessages');if(!messages)return;
-    const item=document.createElement('div');item.className='message';item.textContent=answers[button.dataset.answer]||'Напишите нам в Telegram: @Odinnstudio';
-    messages.append(item);messages.scrollTop=messages.scrollHeight;
+    const question=document.createElement('div');question.className='message user';question.textContent=button.textContent.trim();
+    const answer=document.createElement('div');answer.className='message';answer.textContent=answers[button.dataset.answer]||'Напишите нам в Telegram: @Odinnstudio';
+    messages.append(question,answer);messages.scrollTop=messages.scrollHeight;
   });
 })();
 </script>
