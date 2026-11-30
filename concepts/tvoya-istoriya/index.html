@@ -801,7 +801,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 /* Sculpted editorial hero photograph — no overlays on the image */
 .hero-visual-wrap{
   position:relative;
-  width:min(100%,540px);
+  width:min(100%,580px);
   justify-self:end;
   padding:0 13px 22px 0;
   animation:hero-photo-arrive .95s .14s cubic-bezier(.2,.7,.2,1) both;
@@ -813,7 +813,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .visual{
   position:relative;
   width:100%;
-  aspect-ratio:4/5;
+  aspect-ratio:5/6;
   min-height:0;
   overflow:hidden;
   isolation:isolate;
@@ -849,7 +849,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   .visual img{transition:none!important;transform:scale(1.015)!important}
 }
 @media(max-width:1000px){
-  .hero-visual-wrap{width:min(100%,500px)}
+  .hero-visual-wrap{width:min(100%,540px)}
 }
 @media(max-width:800px){
   .hero-visual-wrap{
@@ -1102,7 +1102,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   'use strict';
   var observer=null;
   function observeReveals(scope){
-    var nodes=scope.querySelectorAll('.section,.service,.about-art,.booking-grid,.contact-item,.contact-note,.gallery-card,.branch-card,.price-group,.map-wrap');
+    var nodes=scope.querySelectorAll('.section,.service,.about-art,.booking-grid,.contact-item,.contact-note,.gallery-card,.branch-card,.price-group,.map-wrap,.review-card');
     nodes.forEach(function(node){node.classList.add('reveal')});
     if(!('IntersectionObserver' in window)){nodes.forEach(function(node){node.classList.add('is-visible')});return}
     if(!observer)observer=new IntersectionObserver(function(entries){
