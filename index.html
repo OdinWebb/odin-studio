@@ -1168,39 +1168,35 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
   try { if(cookieNotice && localStorage.getItem('odin-cookie-notice-v1')!=='dismissed') cookieNotice.hidden=false; } catch (_) { if(cookieNotice) cookieNotice.hidden=false; }
   $('#cookieDismiss')?.addEventListener('click',()=>{ if(cookieNotice) cookieNotice.hidden=true; try{localStorage.setItem('odin-cookie-notice-v1','dismissed');}catch(_){} });
 
-  // Отправка заявки на сервер Cloudflare, который передаёт её в Telegram через бота.
-  $('#leadForm')?.addEventListener('submit',async e=>{
+  // Форма открывает личный Telegram ODIN STUDIO с подготовленным текстом заявки.
+  $('#leadForm')?.addEventListener('submit',e=>{
     e.preventDefault();
     const form=e.currentTarget;
     if(!form.reportValidity())return;
+    const data=new FormData(form);
+    const name=String(data.get('name')||'').trim();
+    const contact=String(data.get('contact')||'').trim();
+    const type=String(data.get('type')||'').trim();
+    const brief=String(data.get('brief')||'').trim();
+    const consent=data.get('privacyConsent')==='yes';
+    if(!name||!contact||!type||!consent)return;
+    const message=[
+      'Новая заявка с сайта ODIN STUDIO',
+      '',
+      'Имя: '+name,
+      'Контакт для связи: '+contact,
+      'Тип сайта: '+type,
+      'Задача: '+(brief||'Не указана')
+    ].join('\\n');
     const status=$('#formStatus');
     const submit=form.querySelector('button[type="submit"]');
-    const data=new FormData(form);
-    const payload={
-      name:String(data.get('name')||'').trim(),
-      contact:String(data.get('contact')||'').trim(),
-      type:String(data.get('type')||'').trim(),
-      brief:String(data.get('brief')||'').trim(),
-      privacyConsent:data.get('privacyConsent')==='yes',
-      website:String(data.get('website')||'')
-    };
-    if(!status)return;
-    status.textContent='Отправляем заявку в ODIN STUDIO…';
+    const telegramUrl='https://t.me/Odinnstudio?text='+encodeURIComponent(message);
+    if(status)status.textContent='Открываем личный Telegram @Odinnstudio. Проверьте текст заявки и нажмите «Отправить» в Telegram.';
     if(submit)submit.disabled=true;
-    try{
-      const response=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
-      const result=await response.json().catch(()=>({}));
-      if(!response.ok||!result.ok){
-        if(result.error==='telegram_not_configured')throw new Error('Telegram ещё не подключён. Нужно добавить настройки бота в Cloudflare.');
-        throw new Error('Не удалось доставить заявку в Telegram. Попробуйте ещё раз или напишите напрямую @Odinnstudio.');
-      }
-      status.textContent='Готово! Ваша заявка автоматически отправлена в Telegram ODIN STUDIO. Спасибо за обращение.';
-      form.reset();
-    }catch(error){
-      status.textContent=error.message||'Ошибка отправки. Напишите напрямую в Telegram: @Odinnstudio.';
-    }finally{
-      if(submit)submit.disabled=false;
-    }
+    const opened=window.open(telegramUrl,'_blank','noopener,noreferrer');
+    if(!opened)window.location.href=telegramUrl;
+    form.reset();
+    if(submit)submit.disabled=false;
   });
   // Простые сценарные ответы помощника — без API и внешнего ИИ.
 
