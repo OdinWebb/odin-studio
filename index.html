@@ -1038,7 +1038,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
 
-  const $ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 
   // Ответы FAQ объявлены до обработчика кликов.
   const answers={
