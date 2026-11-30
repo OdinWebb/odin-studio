@@ -906,6 +906,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 .footer-nav{flex-wrap:wrap;row-gap:12px}
 @media(max-width:700px){.cookie-notice{left:12px;right:12px;bottom:12px;padding:15px;align-items:flex-start;gap:12px}.cookie-dismiss{padding:10px 12px}.contact-grid{gap:40px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* AI assistant composer */
+.assistant-compose{display:flex;gap:8px;padding:0 17px 12px}.assistant-compose input{min-width:0;flex:1;background:#181818;border:1px solid #444;color:#f5f5f2;padding:12px;font-size:12px;outline:none}.assistant-compose input:focus{border-color:#aaa}.assistant-compose button{width:42px;border:1px solid #aaa;background:#eee;color:#111;font-size:20px;cursor:pointer}.assistant-compose button:disabled{opacity:.45;cursor:wait}
 </style>
 </head>
 <body class="intro-active">
@@ -1030,7 +1033,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 <div class="cookie-notice" id="cookieNotice" role="region" aria-label="Информация о Cookie" hidden><div class="cookie-copy"><strong>Конфиденциальность</strong><p>Сайт не использует рекламные или аналитические Cookie. Для запоминания закрытия этого уведомления сохраняется только техническая отметка в браузере. <a href="cookies.html">Подробнее о Cookie</a>.</p></div><button type="button" class="cookie-dismiss" id="cookieDismiss">Понятно</button></div>
 <!-- Плавающий помощник: сценарные ответы без имитации подключённого ИИ -->
 <button class="assistant-launch" id="assistantLaunch" type="button" aria-label="Открыть помощника ODIN"><svg viewBox="0 0 24 24"><path d="M5 8.5h14v9H5zM9 5.5v3M15 5.5v3M8 12.5h.01M12 12.5h.01M16 12.5h.01M9 17.5v2M15 17.5v2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="assistant-panel" id="assistantPanel" aria-hidden="true"><div class="assistant-head"><div><strong>ПОМОЩНИК ODIN</strong><small>ПОДСКАЖУ, С ЧЕГО НАЧАТЬ</small></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Закрыть помощника">×</button></div><div class="assistant-messages" id="assistantMessages"><div class="message">Здравствуйте! Помогу разобраться в услугах, посмотреть концепции и подготовить обращение в студию. Что вас интересует?</div></div><div class="assistant-options" id="assistantOptions"><button type="button" data-answer="services">Услуги</button><button type="button" data-answer="portfolio">Примеры работ</button><button type="button" data-answer="process">Этапы работы</button><button type="button" data-answer="contact">Обсудить проект</button></div><div class="assistant-foot">Демонстрационный помощник · быстрые ответы по студии</div></div>
+<div class="assistant-panel" id="assistantPanel" aria-hidden="true"><div class="assistant-head"><div><strong>ПОМОЩНИК ODIN</strong><small>ПОДСКАЖУ, С ЧЕГО НАЧАТЬ</small></div><button class="assistant-close" id="assistantClose" type="button" aria-label="Закрыть помощника">×</button></div><div class="assistant-messages" id="assistantMessages"><div class="message">Здравствуйте! Помогу разобраться в услугах, посмотреть концепции и подготовить обращение в студию. Что вас интересует?</div></div><div class="assistant-options" id="assistantOptions"><button type="button" data-prompt="Какие услуги предлагает ODIN STUDIO?">Услуги</button><button type="button" data-prompt="Покажи и опиши концепции в портфолио.">Примеры работ</button><button type="button" data-prompt="Как проходит работа над сайтом?">Этапы работы</button><button type="button" data-prompt="Помоги сформулировать задачу для заказа сайта.">Обсудить проект</button></div><form class="assistant-compose" id="assistantForm"><input id="assistantInput" type="text" maxlength="1200" autocomplete="off" placeholder="Напишите свой вопрос…" aria-label="Ваш вопрос" required><button type="submit" id="assistantSend" aria-label="Отправить сообщение">↗</button></form><div class="assistant-foot" id="assistantStatus">ИИ-помощник · ответы на ваши вопросы</div></div>
 <!-- Каждый проект открывается как отдельный мини-сайт, а не как увеличенная картинка -->
 <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="project-window"><div class="modal-top"><b id="modalTitle">ПРОСМОТР КОНЦЕПЦИИ</b><button class="modal-close" id="modalClose" type="button" aria-label="Закрыть проект">×</button></div><div id="demoSite"></div></div>
 <script>
@@ -1134,12 +1137,41 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     if(status)status.textContent=opened?'Telegram открыт в новой вкладке. Проверьте черновик и отправьте сообщение. Если вкладка не появилась, воспользуйтесь прямой ссылкой ниже.':'Браузер заблокировал новую вкладку. Откройте Telegram по ссылке ниже и отправьте сообщение вручную.';
     if(!opened&&status){const link=document.createElement('a');link.href=telegramUrl;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Открыть подготовленное сообщение в Telegram ↗';link.className='form-fallback-link';status.append(' ',link);}
   });
-  // Small scripted studio helper.
-  const panel=$('#assistantPanel'),launch=$('#assistantLaunch');
-  launch?.addEventListener('click',()=>{panel?.classList.toggle('open');panel?.setAttribute('aria-hidden',panel?.classList.contains('open')?'false':'true');});
+  // AI studio assistant powered by a same-origin Cloudflare Pages Function.
+  const panel=$('#assistantPanel'),launch=$('#assistantLaunch'),messages=$('#assistantMessages');
+  const assistantForm=$('#assistantForm'),assistantInput=$('#assistantInput'),assistantSend=$('#assistantSend'),assistantStatus=$('#assistantStatus');
+  const conversation=[];
+  launch?.addEventListener('click',()=>{panel?.classList.toggle('open');panel?.setAttribute('aria-hidden',panel?.classList.contains('open')?'false':'true');if(panel?.classList.contains('open'))assistantInput?.focus();});
   $('#assistantClose')?.addEventListener('click',()=>{panel?.classList.remove('open');panel?.setAttribute('aria-hidden','true');});
-  const answers={services:'Мы разрабатываем сайты для бизнеса, посадочные страницы, интернет-магазины и корпоративные сайты.',portfolio:'В портфолио представлены четыре концепции: ресторан NOIR, компания FORMA, магазин ATELIER 09 и IT-компания NEXUS.',process:'Работа проходит по этапам: погружение, концепция, разработка, проверка и запуск.',contact:'Опишите задачу в форме на сайте или напишите напрямую в Telegram: @Odinnstudio.'};
-  $('#assistantOptions')?.addEventListener('click',e=>{const b=e.target.closest('[data-answer]');if(!b)return;const messages=$('#assistantMessages');if(messages){const m=document.createElement('div');m.className='message';m.textContent=answers[b.dataset.answer]||'Напишите нам в Telegram: @Odinnstudio';messages.append(m);messages.scrollTop=messages.scrollHeight;}});
+  function addAssistantMessage(text,kind=''){const item=document.createElement('div');item.className='message'+(kind?' '+kind:'');item.textContent=text;messages?.append(item);if(messages)messages.scrollTop=messages.scrollHeight;return item;}
+  async function askAssistant(text){
+    const prompt=String(text||'').trim();if(!prompt||assistantSend?.disabled)return;
+    addAssistantMessage(prompt,'user');conversation.push({role:'user',content:prompt});
+    if(assistantInput)assistantInput.value='';
+    if(assistantSend)assistantSend.disabled=true;
+    if(assistantInput)assistantInput.disabled=true;
+    const pending=addAssistantMessage('Думаю…');
+    if(assistantStatus)assistantStatus.textContent='Подготавливаю ответ…';
+    try{
+      const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation.slice(-8)})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||'Не удалось получить ответ.');
+      const answer=String(data.reply||'Не получилось сформировать ответ. Попробуйте ещё раз.').slice(0,5000);
+      pending.textContent=answer;
+      conversation.push({role:'assistant',content:answer});
+      if(conversation.length>10)conversation.splice(0,conversation.length-10);
+      if(assistantStatus)assistantStatus.textContent='ИИ-помощник · готов ответить на следующий вопрос';
+    }catch(error){
+      pending.textContent=error.message==='AI_NOT_CONFIGURED'?'ИИ ещё не подключён в настройках Cloudflare.':'Сейчас не удалось получить ответ. Попробуйте позже или напишите нам в Telegram: @Odinnstudio.';
+      if(assistantStatus)assistantStatus.textContent='Помощник временно недоступен';
+    }finally{
+      if(assistantSend)assistantSend.disabled=false;
+      if(assistantInput){assistantInput.disabled=false;assistantInput.focus();}
+      if(messages)messages.scrollTop=messages.scrollHeight;
+    }
+  }
+  assistantForm?.addEventListener('submit',e=>{e.preventDefault();askAssistant(assistantInput?.value);});
+  $('#assistantOptions')?.addEventListener('click',e=>{const b=e.target.closest('[data-prompt]');if(b)askAssistant(b.dataset.prompt);});
 })();
 </script>
 </body>
