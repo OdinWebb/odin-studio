@@ -840,26 +840,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   border-radius:inherit;
   filter:saturate(.94) contrast(1.015);
   transform:scale(1.015);
+  opacity:0;
+  transition:opacity 1.1s ease,transform 6s ease;
   animation:none!important;
 }
-.hero-photo-note{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:14px;
-  margin-top:19px;
-  padding:0 5px 0 2px;
-  color:#756b5e;
-  font:700 10px/1.5 var(--sans);
-  letter-spacing:.14em;
-  text-transform:uppercase;
-}
-.hero-photo-note span:last-child{
-  color:#55534b;
-  font-weight:500;
-  letter-spacing:.035em;
-  text-transform:none;
-  text-align:right;
+.visual img.is-active{opacity:1;transform:scale(1.065)}
+@media(prefers-reduced-motion:reduce){
+  .visual img{transition:none!important;transform:scale(1.015)!important}
 }
 @media(max-width:1000px){
   .hero-visual-wrap{width:min(100%,500px)}
@@ -901,10 +888,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 <p class="lead" id="cmsHeroText">Маникюр и педикюр, оформление бровей и уход за ресницами — выбери то, что хочется именно сейчас. У «Твоей Истории» два филиала в Иркутске, онлайн-запись доступна круглосуточно.</p>
 <div class="hero-actions"><a class="btn fill" id="cmsHeroPrimary" href="#branches">Выбрать филиал и записаться ↗</a><a class="btn" id="cmsHeroSecondary" href="#prices">Посмотреть прайс</a></div></div>
 <div class="hero-visual-wrap">
-  <div class="visual">
-    <img id="cmsHeroImage" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2dd79ab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" fetchpriority="high">
+  <div class="visual" id="heroSlideshow" aria-label="Фотографии работ студии">
+    <img id="cmsHeroImage" class="is-active" src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2ddab02f/2f720bc3c35d175fe62be1d430948914.jpg" alt="Работа студии: розовое покрытие ногтей" fetchpriority="high">
+    <img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2ddab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg" alt="Работа студии: нежный маникюр с цветочным дизайном" loading="lazy" aria-hidden="true">
+    <img src="https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2ddab02f/d5dc712c24752b2a866928b3e94a5eeb.jpg" alt="Работа студии: маникюр в тёмном оттенке с золотистым акцентом" loading="lazy" aria-hidden="true">
   </div>
-  <div class="hero-photo-note"><span>Портфолио студии</span><span>Маникюр · Иркутск</span></div>
 </div>
 </section>
 <div class="wrap intro-strip" id="cmsIntroStrip"><span>Приятная атмосфера</span><span>Вежливый персонал</span><span>Внимание к стерильности</span></div>
@@ -1536,11 +1524,37 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
   initSectionNavigation();
   observeReveals(document);
   initScrollUi();
+  function initHeroSlideshow(){
+    var root=document.getElementById('heroSlideshow');
+    if(!root)return;
+    var slides=Array.prototype.slice.call(root.querySelectorAll('img'));
+    if(slides.length<2)return;
+    var index=0,timer=null;
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(next){
+      slides[index].classList.remove('is-active');
+      slides[index].setAttribute('aria-hidden','true');
+      index=(next+slides.length)%slides.length;
+      slides[index].classList.add('is-active');
+      slides[index].removeAttribute('aria-hidden');
+    }
+    function stop(){if(timer){window.clearInterval(timer);timer=null;}}
+    function start(){
+      stop();
+      if(!reduced&&!document.hidden)timer=window.setInterval(function(){show(index+1)},5200);
+    }
+    document.addEventListener('visibilitychange',start);
+    root.addEventListener('mouseenter',stop);
+    root.addEventListener('mouseleave',start);
+    root.addEventListener('focusin',stop);
+    root.addEventListener('focusout',start);
+    start();
+  }
   fetch('./data/site.json',{cache:'no-store'})
     .then(function(response){if(!response.ok)throw new Error('HTTP '+response.status);return response.json()})
     .then(renderContent)
-    .catch(function(error){console.warn('Редакторский контент пока не загружен; используется резервная разметка.',error);loadApprovedReviews();});
-})();
+    .catch(function(error){console.warn('Редакторский контент пока не загружен; используется резервная разметка.',error);loadApprovedReviews();})
+    .then(initHeroSlideshow);
 </script>
 
 </body></html>
