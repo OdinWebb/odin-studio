@@ -1038,7 +1038,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
 
-  const $ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   // Делегирование событий: кнопка помощника работает независимо от остального кода страницы.
   document.addEventListener('click', event => {
     const launchButton = event.target.closest('#assistantLaunch');
