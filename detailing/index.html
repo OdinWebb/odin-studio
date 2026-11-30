@@ -27,16 +27,25 @@
     .intro-screen{position:fixed;inset:0;z-index:100;background:#070707;display:grid;place-items:center;overflow:hidden;transition:opacity .55s ease,visibility .55s ease}
     .intro-screen.done{opacity:0;visibility:hidden;pointer-events:none}
     .intro-screen:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,#242424 0,transparent 55%)}
-    .intro-car{position:absolute;width:min(78vw,1050px);max-height:58vh;object-fit:contain;filter:drop-shadow(0 25px 35px #000);transform:translateX(0);opacity:1}
+    .intro-car{position:absolute;width:min(88vw,1280px);max-height:66vh;object-fit:contain;filter:drop-shadow(0 28px 42px #000);transform:translateX(0) scale(1);opacity:1}
+    .intro-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(216,255,62,.13) 50%,transparent 65%);transform:translateX(-120%);opacity:0}
+    .intro-screen.drive:after{opacity:1;animation:light-sweep .7s ease-out forwards}
+    .intro-caption{position:absolute;top:8%;left:0;right:0;text-align:center;color:#8e8e87;font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:0;animation:caption-in .5s .2s forwards}
+    .intro-wordmark{z-index:2}.intro-skip{z-index:3}
+    @keyframes light-sweep{to{transform:translateX(120%);opacity:0}}
+    @keyframes caption-in{to{opacity:1}}
     .intro-screen.drive .intro-car{animation:intro-drive .72s cubic-bezier(.7,0,.95,.45) forwards}
     .intro-wordmark{position:absolute;font-family:Oswald,sans-serif;font-size:clamp(54px,11vw,132px);font-weight:600;letter-spacing:.13em;color:#f4f4f1;opacity:0;transform:scale(.92);text-shadow:0 12px 50px #000}
     .intro-wordmark span{color:var(--accent)}
     .intro-screen.reveal-logo .intro-wordmark{animation:logo-reveal .8s cubic-bezier(.2,.8,.2,1) forwards}
     .intro-skip{position:absolute;right:24px;bottom:22px;border:1px solid #555;background:transparent;color:#aaa;padding:10px 14px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-    @keyframes intro-drive{0%{transform:translateX(0) scale(1);opacity:1}100%{transform:translateX(125vw) scale(.92);opacity:0}}
+    @keyframes intro-drive{0%{transform:translateX(0) scale(1);opacity:1}12%{transform:translateX(-1.5%) scale(1.015)}100%{transform:translateX(125vw) scale(.92);opacity:0}}
     @keyframes logo-reveal{to{opacity:1;transform:scale(1)}}
     .portfolio-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
     .work,.work:first-child{grid-row:auto;min-height:320px}
+    .work:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,rgba(216,255,62,.13),transparent 65%);transform:translateX(-110%);transition:transform .75s;pointer-events:none}.work:hover:after{transform:translateX(110%)}
+    .service:after{content:"";position:absolute;inset:auto -25% -70% auto;width:170px;height:170px;border:1px solid rgba(216,255,62,.14);border-radius:50%;transition:transform .5s}.service:hover:after{transform:scale(1.6)}
+    .feature-image:after{content:"";position:absolute;inset:0;border:1px solid rgba(216,255,62,.25);transform:scale(.94);opacity:0;transition:.5s;pointer-events:none}.feature-image:hover:after{transform:scale(1);opacity:1}
 
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero-car{opacity:1;transform:translate(0,-42%)}}
     @media(max-width:850px){.navlinks{display:none}.menu{display:block}.navright .navphone{display:none}.hero{min-height:720px;height:calc(100svh - 78px);align-items:flex-start}.hero-content{padding-top:92px}.hero-car{width:115vw;right:-28%;top:68%;opacity:.8}.hero:after{background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.83) 48%,rgba(9,9,9,.2)),linear-gradient(0deg,#090909 0%,transparent 55%)}.services{grid-template-columns:repeat(2,1fr)}.feature-grid{gap:35px}.feature-image{min-height:400px}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
@@ -45,7 +54,8 @@
 </head>
 <body>
   <div class="intro-screen" id="introScreen" aria-label="BLACKLINE — заставка">
-    <img class="intro-car" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=88" alt="">
+    <div class="intro-caption">Mercedes-Benz CLS · C257 · 2019</div>
+    <img class="intro-car" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0283.jpg?width=1800" alt="Mercedes-Benz CLS C257 2019">
     <div class="intro-wordmark">BLACK<span>LINE</span></div>
     <button class="intro-skip" type="button" onclick="finishIntro()">Пропустить</button>
   </div>
@@ -61,7 +71,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-grid"></div>
-      <div class="hero-car"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=88" alt="Спортивный автомобиль Porsche в студии"></div>
+      <div class="hero-car"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0285.jpg?width=1600" alt="Mercedes-Benz CLS C257 2019"></div>
       <div class="wrap"><div class="hero-content">
         <div class="hero-kicker">Премиальный детейлинг · Иркутск</div>
         <h1>ИДЕАЛЬНОСТЬ<br>В <em>КАЖДОЙ</em><br>ДЕТАЛИ.</h1>
@@ -92,21 +102,21 @@
       <div class="wrap">
         <div class="section-head reveal"><div><div class="eyebrow">Портфолио</div><h2>РЕЗУЛЬТАТ<br>ГОВОРИТ САМ.</h2></div><p>Несколько кадров из мира аккуратного ухода за автомобилями. Здесь будут реальные проекты студии.</p></div>
         <div class="portfolio-grid">
-          <article class="work reveal"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1300&q=85" alt="Спортивный автомобиль после ухода"><div class="work-label"><small>01 / EXTERIOR</small><h3>Глубина цвета</h3></div></article>
-          <article class="work reveal"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Спортивный автомобиль, вид сбоку"><div class="work-label"><small>02 / SPORTS</small><h3>Силуэт и линии</h3></div></article>
-          <article class="work reveal"><img src="https://images.unsplash.com/photo-1600705722908-bab7c7f5a1d0?auto=format&fit=crop&w=1000&q=85" alt="Детали автомобиля"><div class="work-label"><small>03 / DETAILS</small><h3>Точность в деталях</h3></div></article>
-          <article class="work reveal"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85" alt="Процесс детейлинга автомобиля"><div class="work-label"><small>04 / PROCESS</small><h3>Ручная работа</h3></div></article>
-          <article class="work reveal"><img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль в эффектном ракурсе"><div class="work-label"><small>05 / DESIGN</small><h3>Характер в каждом ракурсе</h3></div></article>
-          <article class="work reveal"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=1000&q=85" alt="Автомобиль в студийном освещении"><div class="work-label"><small>06 / FINISH</small><h3>Финальный блеск</h3></div></article>
-        </div>
+          <article class="work reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0283.jpg?width=1800" alt="Mercedes-Benz CLS C257 2019, передний ракурс" loading="lazy"><div class="work-label"><small>01 / FRONT</small><h3>Передний силуэт CLS</h3></div></article>
+          <article class="work reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0285.jpg?width=1600" alt="Mercedes-Benz CLS C257 2019, вид сбоку" loading="lazy"><div class="work-label"><small>02 / PROFILE</small><h3>Линия кузова</h3></div></article>
+          <article class="work reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_CLS_350_d_4MATIC_Coup%C3%A9_(C257,_2019)_(54721565263).jpg?width=1600" alt="Mercedes-Benz CLS 350 d 4MATIC 2019" loading="lazy"><div class="work-label"><small>03 / CLS 350</small><h3>Элегантность деталей</h3></div></article>
+          <article class="work reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_CLS-Klasse_Coup%C3%A9_(C257)_CLS_53_AMG_4MATIC%2B_(2019)_(53618557307).jpg?width=1600" alt="Mercedes-AMG CLS 53 4MATIC+ 2019" loading="lazy"><div class="work-label"><small>04 / AMG 53</small><h3>Спортивный характер</h3></div></article>
+          <article class="work reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_CLS-Klasse_Coup%C3%A9_(C257)_CLS_53_AMG_4MATIC%2B_(2019)_(53619875145).jpg?width=1600" alt="Mercedes-AMG CLS 53 4MATIC+ 2019, другой ракурс" loading="lazy"><div class="work-label"><small>05 / AMG DETAIL</small><h3>Детали и пропорции</h3></div></article>
+          <article class="work reveal"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0285.jpg?width=1600" alt="Mercedes-Benz CLS C257 2019, профиль кузова" loading="lazy"><div class="work-label"><small>06 / FINISH</small><h3>Чистота линий</h3></div></article>
+        </div>div>
       </div>
     </section>
     <section class="section compare">
       <div class="wrap">
         <div class="section-head reveal"><div><div class="eyebrow">Эффект преображения</div><h2>ДО И ПОСЛЕ.</h2></div><p>Передвиньте разделитель и сравните детали. Интерактивный блок можно наполнить настоящими фотографиями работ.</p></div>
         <div class="compare-frame reveal" id="compare" style="--split:52%">
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=85" alt="Автомобиль — пример результата">
-          <img class="compare-after" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=90" alt="Автомобиль после ухода">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0285.jpg?width=1600" alt="Mercedes-Benz CLS C257 — исходный вид" loading="lazy">
+          <img class="compare-after" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercedes-Benz_C_257_CLS220_IAA_2019_JM_0283.jpg?width=1800" alt="Mercedes-Benz CLS C257 — пример результата" loading="lazy">
           <span class="compare-label before">До</span><span class="compare-label after">После</span><div class="compare-line"></div>
           <input class="compare-range" type="range" min="0" max="100" value="52" aria-label="Сравнить до и после" oninput="document.querySelector('#compare').style.setProperty('--split',this.value+'%')">
         </div>
@@ -148,9 +158,9 @@
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       finishIntro();
     }else{
-      window.setTimeout(()=>intro.classList.add('drive'), 850);
-      window.setTimeout(()=>intro.classList.add('reveal-logo'), 1450);
-      window.setTimeout(finishIntro, 2750);
+      window.setTimeout(()=>intro.classList.add('drive'), 1050);
+      window.setTimeout(()=>intro.classList.add('reveal-logo'), 1750);
+      window.setTimeout(finishIntro, 3400);
     }
 
     const observer = new IntersectionObserver(entries => {
