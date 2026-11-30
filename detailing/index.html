@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="BLACKLINE — демонстрационный сайт премиальной студии детейлинга. Полировка, керамика, защита кузова и уход за автомобилем.">
+  <title>BLACKLINE — Детейлинг нового уровня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#292929;--text:#f4f4f1;--muted:#9a9a96;--accent:#d8ff3e;--max:1180px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}.eyebrow:before{content:"";width:27px;height:1px;background:var(--accent)}.section{padding:110px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}.section-head h2{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-.055em;margin:15px 0 0;max-width:650px}.section-head p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:16px 21px;background:var(--accent);color:#090909;border:1px solid var(--accent);font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;transition:.25s}.btn:hover{background:#efffa7;transform:translateY(-3px)}.btn.dark{background:transparent;color:var(--text);border-color:#555}.btn.dark:hover{border-color:var(--accent);color:var(--accent)}.arrow{font-size:17px}
+    header{height:78px;position:sticky;top:0;z-index:20;background:rgba(9,9,9,.84);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{font-family:Oswald,sans-serif;font-size:25px;letter-spacing:.09em;font-weight:600}.logo span{color:var(--accent)}.navlinks{display:flex;gap:29px;color:#c5c5c0;font-size:11px}.navlinks a:hover{color:var(--accent)}.navright{display:flex;align-items:center;gap:20px}.navphone{font-size:12px;font-weight:700}.menu{display:none;background:none;border:0;color:white;font-size:25px}
+    .hero{min-height:690px;height:min(800px,calc(100svh - 78px));position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 55%,#242424 0,transparent 48%),linear-gradient(110deg,#090909 0%,#101010 55%,#090909 100%)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.9) 28%,rgba(9,9,9,.12) 72%,rgba(9,9,9,.2)),linear-gradient(0deg,#090909 0%,transparent 35%);pointer-events:none}.hero-grid{position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,black,transparent 85%)}.hero-car{position:absolute;width:min(78vw,1050px);right:-5%;top:50%;transform:translate(12%, -42%);opacity:0;filter:drop-shadow(0 35px 35px rgba(0,0,0,.7));animation:car-arrive 1.65s cubic-bezier(.16,.78,.2,1) .25s forwards;z-index:1}.hero-car img{width:100%;display:block;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent 0%,black 22%,black 82%,transparent 100%)}@keyframes car-arrive{0%{transform:translate(12%,-42%) scale(.94);opacity:0}65%{opacity:1}100%{transform:translate(0,-42%) scale(1);opacity:1}}.hero-content{position:relative;z-index:3;padding:60px 0 95px;max-width:620px}.hero-kicker{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:800;text-transform:uppercase;animation:rise .8s both}.hero h1{font-size:clamp(54px,8.5vw,108px);line-height:.91;letter-spacing:-.07em;margin:24px 0 25px;max-width:680px;animation:rise .8s .12s both}.hero h1 em{font-family:Oswald,sans-serif;color:var(--accent);font-style:normal;font-weight:500;letter-spacing:-.02em}.hero-copy{max-width:390px;color:#b1b1ac;font-size:14px;line-height:1.8;animation:rise .8s .24s both}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;animation:rise .8s .36s both}.hero-meta{position:absolute;z-index:4;bottom:29px;left:0;right:0;display:flex;justify-content:space-between;color:#777;font-size:9px;letter-spacing:.15em;text-transform:uppercase}.hero-meta strong{color:#d7d7d2;font-weight:600}@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+    .ticker{overflow:hidden;border-bottom:1px solid var(--line);background:#0e0e0e}.ticker-track{display:flex;width:max-content;animation:marquee 32s linear infinite;padding:18px 0}.ticker span{font-family:Oswald,sans-serif;font-size:16px;letter-spacing:.13em;text-transform:uppercase;color:#bdbdb7;padding:0 27px}.ticker i{color:var(--accent);font-style:normal}@keyframes marquee{to{transform:translateX(-50%)}}
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.service{background:var(--panel);border:1px solid var(--line);padding:26px 23px;min-height:230px;position:relative;overflow:hidden;transition:.35s}.service:hover{border-color:#687a25;transform:translateY(-6px);background:#151713}.service-no{font-family:Oswald,sans-serif;color:var(--accent);font-size:13px}.service h3{font-size:18px;margin:48px 0 12px}.service p{font-size:12px;line-height:1.75;color:var(--muted);margin:0}.service .corner{position:absolute;right:22px;top:22px;color:#60605b;font-size:20px}
+    .feature{background:#0e0e0e}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.feature-image{position:relative;min-height:470px;background:#171717;overflow:hidden}.feature-image img{position:absolute;width:100%;height:100%;object-fit:cover;filter:brightness(.76);transition:transform 1s}.feature-image:hover img{transform:scale(1.05)}.image-tag{position:absolute;left:22px;bottom:22px;background:var(--accent);color:#090909;padding:11px 14px;font-size:10px;font-weight:800;letter-spacing:.1em}.feature-copy h2{font-size:clamp(38px,5vw,62px);letter-spacing:-.06em;line-height:1;margin:17px 0 24px}.feature-copy>p{color:var(--muted);font-size:13px;line-height:1.9;max-width:460px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:32px 0}.check{font-size:12px;color:#ddd}.check:before{content:"↗";color:var(--accent);margin-right:9px}
+    .portfolio-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}.work{position:relative;min-height:280px;overflow:hidden;background:#171717}.work:first-child{grid-row:span 2;min-height:580px}.work img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:brightness(.72);transition:transform .8s,filter .8s}.work:hover img{transform:scale(1.045);filter:brightness(.9)}.work-label{position:absolute;left:25px;bottom:24px}.work-label small{color:var(--accent);font-size:9px;letter-spacing:.17em;text-transform:uppercase}.work-label h3{font-size:22px;margin:7px 0 0}
+    .compare{background:#111}.compare-frame{height:450px;position:relative;overflow:hidden;background:#202020;--split:52%}.compare-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.compare-after{clip-path:inset(0 0 0 var(--split))}.compare-line{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:var(--accent);transform:translateX(-1px);pointer-events:none}.compare-line:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;font-size:19px;font-weight:800}.compare-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}.compare-label{position:absolute;top:20px;padding:9px 12px;background:rgba(0,0,0,.65);font-size:9px;letter-spacing:.15em;text-transform:uppercase}.compare-label.before{left:20px}.compare-label.after{right:20px}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.step{padding:29px 22px 33px;border-right:1px solid var(--line)}.step:last-child{border:0}.step b{font-family:Oswald,sans-serif;color:var(--accent);font-size:13px}.step h3{font-size:16px;margin:33px 0 10px}.step p{color:var(--muted);font-size:11px;line-height:1.8;margin:0}
+    .contact{background:var(--accent);color:#0a0a0a;padding:85px 0}.contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:70px;align-items:center}.contact .eyebrow{color:#242b0b}.contact .eyebrow:before{background:#242b0b}.contact h2{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.065em;margin:18px 0}.contact p{font-size:13px;line-height:1.8;max-width:440px;color:#333b19}.contact-form{display:grid;gap:10px}.contact-form input,.contact-form textarea{width:100%;padding:16px 15px;border:1px solid rgba(0,0,0,.28);background:rgba(255,255,255,.22);color:#111;outline:none;font-size:12px}.contact-form input::placeholder,.contact-form textarea::placeholder{color:#424a25}.contact-form textarea{min-height:90px;resize:vertical}.contact-form button{background:#090909;color:white;border:1px solid #090909;padding:17px;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.demo-note{font-size:10px!important;color:#414a23!important;margin:4px 0 0}
+    footer{padding:29px 0;color:#777;font-size:10px}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font-family:Oswald,sans-serif;color:#eee;font-size:19px;letter-spacing:.1em}.footer-brand span{color:var(--accent)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}.hero-car{opacity:1;transform:translate(0,-42%)}}
+    @media(max-width:850px){.navlinks{display:none}.menu{display:block}.navright .navphone{display:none}.hero{min-height:720px;height:calc(100svh - 78px);align-items:flex-start}.hero-content{padding-top:92px}.hero-car{width:115vw;right:-28%;top:68%;opacity:.8}.hero:after{background:linear-gradient(90deg,#090909 0%,rgba(9,9,9,.83) 48%,rgba(9,9,9,.2)),linear-gradient(0deg,#090909 0%,transparent 55%)}.services{grid-template-columns:repeat(2,1fr)}.feature-grid{gap:35px}.feature-image{min-height:400px}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2){border-right:0}.step:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+    @media(max-width:600px){.wrap{width:min(100% - 34px,var(--max))}.section{padding:76px 0}.section-head{display:block}.section-head p{margin-top:20px}.hero{min-height:700px}.hero-content{padding-top:76px}.hero h1{font-size:clamp(54px,16vw,82px)}.hero-copy{max-width:310px;font-size:12px}.hero-car{width:145vw;right:-52%;top:71%}.hero-meta{font-size:7px}.services{gap:8px}.service{padding:20px 16px;min-height:210px}.service h3{font-size:15px;margin-top:43px}.service p{font-size:10px}.feature-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.feature-image{min-height:330px;order:2}.feature-copy{order:1}.checks{gap:13px}.check{font-size:10px}.portfolio-grid{grid-template-columns:1fr}.work,.work:first-child{grid-row:auto;min-height:300px}.work:first-child{min-height:380px}.compare-frame{height:320px}.steps{grid-template-columns:1fr 1fr}.step{padding:22px 15px}.step h3{font-size:14px;margin-top:24px}.step p{font-size:10px}.contact{padding:70px 0}.footer-row{align-items:flex-start;flex-direction:column}.nav{height:70px}header{height:70px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top">BLACK<span>LINE</span></a>
+      <nav class="navlinks" aria-label="Основная навигация">
+        <a href="#services">Услуги</a><a href="#about">О студии</a><a href="#works">Работы</a><a href="#process">Этапы</a>
+      </nav>
+      <div class="navright"><a class="navphone" href="#contact">ЗАПИСАТЬСЯ <span class="arrow">↗</span></a><button class="menu" aria-label="Открыть контакты" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">☰</button></div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <div class="hero-car"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1800&q=88" alt="Спортивный автомобиль Porsche в студии"></div>
+      <div class="wrap"><div class="hero-content">
+        <div class="hero-kicker">Премиальный детейлинг · Иркутск</div>
+        <h1>ИДЕАЛЬНОСТЬ<br>В <em>КАЖДОЙ</em><br>ДЕТАЛИ.</h1>
+        <p class="hero-copy">Бережный уход, безупречный блеск и защита, которая сохраняет характер вашего автомобиля.</p>
+        <div class="hero-actions"><a class="btn" href="#contact">Записаться в студию <span class="arrow">↗</span></a><a class="btn dark" href="#works">Смотреть работы</a></div>
+      </div></div>
+      <div class="wrap hero-meta"><span><strong>BLACKLINE DETAILING</strong> / EST. 2024</span><span>Точность. Уход. Защита.</span><span>01 — 04</span></div>
+    </section>
+    <div class="ticker"><div class="ticker-track"><span>Детейлинг <i>✳</i></span><span>Керамика <i>✳</i></span><span>Полировка <i>✳</i></span><span>Защита кузова <i>✳</i></span><span>Химчистка <i>✳</i></span><span>Детейлинг <i>✳</i></span><span>Керамика <i>✳</i></span><span>Полировка <i>✳</i></span><span>Защита кузова <i>✳</i></span><span>Химчистка <i>✳</i></span></div></div>
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Наши направления</div><h2>УХОД, КОТОРЫЙ<br>ВИДНО СРАЗУ.</h2></div><p>Комплексные решения для тех, кто ценит состояние автомобиля и внимание к каждой мелочи.</p></div>
+        <div class="services">
+          <article class="service reveal"><span class="service-no">01 / PAINT</span><span class="corner">↗</span><h3>Полировка кузова</h3><p>Восстановление глубины цвета и блеска лакокрасочного покрытия.</p></article>
+          <article class="service reveal"><span class="service-no">02 / CERAMIC</span><span class="corner">↗</span><h3>Керамическое покрытие</h3><p>Защитный слой, гидрофобный эффект и выразительный блеск.</p></article>
+          <article class="service reveal"><span class="service-no">03 / PPF</span><span class="corner">↗</span><h3>Антигравийная плёнка</h3><p>Защита уязвимых элементов кузова от повседневных воздействий.</p></article>
+          <article class="service reveal"><span class="service-no">04 / INTERIOR</span><span class="corner">↗</span><h3>Детейлинг салона</h3><p>Деликатная очистка и уход за материалами интерьера.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section feature" id="about">
+      <div class="wrap feature-grid">
+        <div class="feature-image reveal"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1100&q=85" alt="Детейлер тщательно ухаживает за автомобилем"><span class="image-tag">ВНИМАНИЕ К ДЕТАЛЯМ</span></div>
+        <div class="feature-copy reveal"><div class="eyebrow">Философия BLACKLINE</div><h2>НЕ ПРОСТО<br>ЧИСТО. <span style="color:var(--accent)">СОВЕРШЕННО.</span></h2><p>Каждый автомобиль получает индивидуальный подход. Мы внимательно оцениваем состояние поверхностей, подбираем технологию ухода и контролируем результат на каждом этапе.</p><div class="checks"><div class="check">Деликатные технологии</div><div class="check">Проверенные материалы</div><div class="check">Контроль качества</div><div class="check">Индивидуальный подход</div></div><a class="btn dark" href="#process">Как мы работаем <span class="arrow">↗</span></a></div>
+      </div>
+    </section>
+    <section class="section" id="works">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Портфолио</div><h2>РЕЗУЛЬТАТ<br>ГОВОРИТ САМ.</h2></div><p>Несколько кадров из мира аккуратного ухода за автомобилями. Здесь будут реальные проекты студии.</p></div>
+        <div class="portfolio-grid">
+          <article class="work reveal"><img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1300&q=85" alt="Спортивный автомобиль после ухода"><div class="work-label"><small>01 / EXTERIOR</small><h3>Глубина цвета</h3></div></article>
+          <article class="work reveal"><img src="https://images.unsplash.com/photo-1600705722908-bab7c7f5a1d0?auto=format&fit=crop&w=1000&q=85" alt="Детали автомобиля"><div class="work-label"><small>02 / DETAILS</small><h3>Точность в деталях</h3></div></article>
+          <article class="work reveal"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85" alt="Процесс детейлинга автомобиля"><div class="work-label"><small>03 / PROCESS</small><h3>Ручная работа</h3></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="section compare">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Эффект преображения</div><h2>ДО И ПОСЛЕ.</h2></div><p>Передвиньте разделитель и сравните детали. Интерактивный блок можно наполнить настоящими фотографиями работ.</p></div>
+        <div class="compare-frame reveal" id="compare" style="--split:52%">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=85" alt="Автомобиль — пример результата">
+          <img class="compare-after" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=90" alt="Автомобиль после ухода">
+          <span class="compare-label before">До</span><span class="compare-label after">После</span><div class="compare-line"></div>
+          <input class="compare-range" type="range" min="0" max="100" value="52" aria-label="Сравнить до и после" oninput="document.querySelector('#compare').style.setProperty('--split',this.value+'%')">
+        </div>
+      </div>
+    </section>
+    <section class="section" id="process">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Понятный процесс</div><h2>ОТ ЗНАКОМСТВА<br>ДО РЕЗУЛЬТАТА.</h2></div><p>Прозрачные этапы, аккуратная работа и внимание к вашим пожеланиям.</p></div>
+        <div class="steps">
+          <article class="step reveal"><b>01 / ЗНАКОМСТВО</b><h3>Обсуждаем задачу</h3><p>Уточняем пожелания и подбираем удобное время осмотра.</p></article>
+          <article class="step reveal"><b>02 / ДИАГНОСТИКА</b><h3>Оцениваем состояние</h3><p>Осматриваем автомобиль и согласуем объём работ.</p></article>
+          <article class="step reveal"><b>03 / РАБОТА</b><h3>Выполняем уход</h3><p>Используем подходящие материалы и контролируем каждый этап.</p></article>
+          <article class="step reveal"><b>04 / РЕЗУЛЬТАТ</b><h3>Передаём автомобиль</h3><p>Показываем результат и даём рекомендации по уходу.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div><div class="eyebrow">Время для обновления</div><h2>ВАШ АВТОМОБИЛЬ<br>ЗАСЛУЖИВАЕТ<br>БОЛЬШЕГО.</h2><p>Оставьте заявку — обсудим состояние автомобиля и подберём подходящий уход.</p></div>
+        <form class="contact-form" onsubmit="event.preventDefault();alert('Это демонстрационная форма. Перед запуском сайта подключим контакты и приём заявок реальной студии.');">
+          <input type="text" name="name" placeholder="Ваше имя" required>
+          <input type="tel" name="phone" placeholder="Телефон для связи" required>
+          <textarea name="message" placeholder="Что хотите сделать с автомобилем?"></textarea>
+          <button type="submit">Оставить заявку ↗</button>
+          <p class="demo-note">Демонстрационная версия сайта. Форма пока не отправляет реальные заявки.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><a class="footer-brand" href="#top">BLACK<span>LINE</span></a><span>ПРЕМИАЛЬНЫЙ ДЕТЕЙЛИНГ · ИРКУТСК</span><span>© 2026 BLACKLINE — DEMO CONCEPT</span></div></footer>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
