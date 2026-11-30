@@ -1020,9 +1020,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
     <div class="field full"><label for="leadType">Какой сайт нужен</label><select id="leadType" name="type" required><option value="" disabled selected>Выберите направление</option><option>Сайт для бизнеса</option><option>Посадочная страница</option><option>Интернет-магазин</option><option>Редизайн существующего сайта</option><option>Пока хочу обсудить идею</option></select></div>
     <div class="field full"><label for="leadBrief">Коротко о задаче</label><textarea id="leadBrief" name="brief" placeholder="Что вы хотите создать?" rows="3"></textarea></div>
     <div class="field full consent-field"><label class="consent-label"><input type="checkbox" name="privacyConsent" value="yes" required><span>Я согласен на обработку указанных данных для ответа на обращение и ознакомился с <a href="privacy.html" target="_blank" rel="noopener">Политикой защиты данных</a>.</span></label></div>
-    <button class="contact-submit" type="submit"><span>Подготовить сообщение для Telegram</span><b>↗</b></button>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px"><button class="contact-submit" type="submit"><span>Отправить заявку в Telegram</span><b>↗</b></button>
     <div class="form-status" id="formStatus" aria-live="polite"></div>
-    <div class="form-hint">Форма не отправляет данные автоматически: она подготовит черновик сообщения в Telegram. Проверьте его и нажмите «Отправить». Данные не сохраняются на этом сайте.</div>
+    <div class="form-hint">После отправки заявка передаётся напрямую в Telegram ODIN STUDIO. Для работы формы используется защищённое серверное подключение Telegram.</div>
   </form>
 </div></section>
 </main>
@@ -1168,42 +1168,39 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
   try { if(cookieNotice && localStorage.getItem('odin-cookie-notice-v1')!=='dismissed') cookieNotice.hidden=false; } catch (_) { if(cookieNotice) cookieNotice.hidden=false; }
   $('#cookieDismiss')?.addEventListener('click',()=>{ if(cookieNotice) cookieNotice.hidden=true; try{localStorage.setItem('odin-cookie-notice-v1','dismissed');}catch(_){} });
 
-  // Форма готовит заявку, не перенаправляя посетителя со страницы.
-  $('#leadForm')?.addEventListener('submit',e=>{
+  // Отправка заявки на сервер Cloudflare, который передаёт её в Telegram через бота.
+  $('#leadForm')?.addEventListener('submit',async e=>{
     e.preventDefault();
     const form=e.currentTarget;
     if(!form.reportValidity())return;
-    const d=new FormData(form);
-    const msg=['Здравствуйте! Хочу обсудить проект с ODIN STUDIO.','Имя: '+(d.get('name')||''),'Контакт: '+(d.get('contact')||''),'Тип сайта: '+(d.get('type')||''),'Задача: '+(d.get('brief')||'не указана')].join('\n');
     const status=$('#formStatus');
+    const submit=form.querySelector('button[type="submit"]');
+    const data=new FormData(form);
+    const payload={
+      name:String(data.get('name')||'').trim(),
+      contact:String(data.get('contact')||'').trim(),
+      type:String(data.get('type')||'').trim(),
+      brief:String(data.get('brief')||'').trim(),
+      privacyConsent:data.get('privacyConsent')==='yes',
+      website:String(data.get('website')||'')
+    };
     if(!status)return;
-    status.replaceChildren();
-    const heading=document.createElement('p');
-    heading.textContent='Заявка подготовлена. Скопируйте текст и откройте чат ODIN STUDIO:';
-    status.append(heading);
-    const copyButton=document.createElement('button');
-    copyButton.type='button';
-    copyButton.className='form-fallback-link';
-    copyButton.textContent='Скопировать сообщение';
-    const preview=document.createElement('pre');
-    preview.className='form-message-preview';
-    preview.textContent=msg;
-    preview.hidden=true;
-    copyButton.addEventListener('click',async()=>{
-      try{await navigator.clipboard.writeText(msg);copyButton.textContent='Текст скопирован — вставьте его в Telegram';}
-      catch(_){preview.hidden=false;copyButton.textContent='Выделите и скопируйте текст ниже';}
-    });
-    status.append(copyButton);
-    const link=document.createElement('a');
-    link.href='https://t.me/Odinnstudio';
-    link.target='_blank';
-    link.rel='noopener noreferrer';
-    link.className='form-fallback-link';
-    link.textContent='Открыть чат @Odinnstudio ↗';
-    status.append(link,preview);
-    if(navigator.clipboard?.writeText){
-      navigator.clipboard.writeText(msg).then(()=>{copyButton.textContent='Текст скопирован — вставьте его в Telegram';}).catch(()=>{preview.hidden=false;});
-    }else preview.hidden=false;
+    status.textContent='Отправляем заявку в ODIN STUDIO…';
+    if(submit)submit.disabled=true;
+    try{
+      const response=await fetch('/api/lead',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.ok){
+        if(result.error==='telegram_not_configured')throw new Error('Telegram ещё не подключён. Нужно добавить настройки бота в Cloudflare.');
+        throw new Error('Не удалось доставить заявку в Telegram. Попробуйте ещё раз или напишите напрямую @Odinnstudio.');
+      }
+      status.textContent='Готово! Ваша заявка автоматически отправлена в Telegram ODIN STUDIO. Спасибо за обращение.';
+      form.reset();
+    }catch(error){
+      status.textContent=error.message||'Ошибка отправки. Напишите напрямую в Telegram: @Odinnstudio.';
+    }finally{
+      if(submit)submit.disabled=false;
+    }
   });
   // Простые сценарные ответы помощника — без API и внешнего ИИ.
 
