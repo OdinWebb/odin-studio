@@ -1296,7 +1296,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
 
-  const $ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
 
   // Load project artwork only when a card approaches the viewport.
   const previewSources = {
