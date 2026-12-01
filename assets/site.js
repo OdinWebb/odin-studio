@@ -1,7 +1,8 @@
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
 
-  const $ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+
   const asyncFontSheet = document.getElementById("odinFonts");
   if (asyncFontSheet) asyncFontSheet.media = "all";
 
