@@ -1098,7 +1098,7 @@ body{background-color:#f6f1e9;background-image:radial-gradient(ellipse at 9% 12%
       <label class="form-field"><span>Твой отзыв</span><textarea name="review" rows="4" minlength="10" maxlength="1200" placeholder="Что понравилось? Что запомнилось?" required></textarea></label>
       <label class="review-consent"><input type="checkbox" name="sendConsent" required><span>Я согласен(на) передать имя или псевдоним, услугу, оценку и текст отзыва студии для рассмотрения. Публикация возможна только после одобрения. <a href="/privacy.html" target="_blank" rel="noopener">Как обрабатываются данные</a>.</span></label>
       <button class="btn fill review-submit" type="submit">Отправить отзыв ↗</button>
-      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Отзыв отправится на проверку. После одобрения он появится в этом разделе. Если онлайн-отправка временно недоступна, можно отправить отзыв письмом.</p><p class="form-fallback">Онлайн-отправка отзывов в демонстрационной версии отключена.</p>
+      <p class="form-status" id="reviewFormStatus" role="status" aria-live="polite">Отзыв отправится на проверку. После одобрения он появится в этом разделе. Если онлайн-отправка временно недоступна, можно отправить отзыв письмом.</p><p class="form-fallback">Форма отзывов отключена в демонстрационной версии.</p>
     </form>
   </div>
 
@@ -1365,7 +1365,7 @@ body{background-color:#f6f1e9;background-image:radial-gradient(ellipse at 9% 12%
     if(data.brand){
       setText('cmsBrandName',data.brand.name);setText('cmsBrandTagline',data.brand.tagline);
       setText('cmsDemoBanner',data.brand.demo);setText('cmsFooterBrand',data.brand.name);setText('cmsFooterDemo',data.brand.demo+' · 2026');
-      document.title=(data.brand.name||'Nail studio')+' — nail-студия в демонстрационный проекте';
+      document.title=(data.brand.name||'ODIN NAILS')+' — демонстрационный проект ODIN STUDIO';
     }
     if(data.hero){
       setText('cmsHeroEyebrow',data.hero.eyebrow);
@@ -1412,7 +1412,7 @@ body{background-color:#f6f1e9;background-image:radial-gradient(ellipse at 9% 12%
       var loyaltyLink=document.getElementById('cmsLoyaltyLink');
       if(loyaltyLink&&data.contacts.website)loyaltyLink.href=safeUrl(data.contacts.website,false)||'#';
       setText('cmsContactEmail',data.contacts.email);
-      var email=document.getElementById('cmsContactEmail');if(email)email.href='#      setText('cmsContactWebsite','твоя-история.рф ↗');
+      var email=document.getElementById('cmsContactEmail');if(email)email.href='#      setText('cmsContactWebsite','');
       var website=document.getElementById('cmsContactWebsite');if(website)website.href=safeUrl(data.contacts.website,false)||'#';
       setText('cmsContactHours',data.contacts.hours);
       window.tvoyaIstoriyaContactEmail='';
