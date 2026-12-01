@@ -1306,3 +1306,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .intro-logo-main{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
   .intro.leaving{transition:none!important}
 }
+
+
+/* Final override for the restrained intro wordmark */
+.intro .intro-logo-main{
+  font-size:clamp(76px,10vw,132px)!important;
+  letter-spacing:-.11em!important;
+}
+.intro .intro-logo-main .char{
+  background:linear-gradient(180deg,#f7f9fa 0%,#cbd3d9 22%,#69757e 44%,#f0f3f5 52%,#919da5 74%,#e8ecef 100%)!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+}
+.intro .intro-logo-sub{
+  margin-top:13px!important;
+  padding-left:.72em!important;
+  color:#b5c0c7!important;
+  font-size:10px!important;
+  letter-spacing:.72em!important;
+  opacity:1!important;
+  visibility:visible!important;
+  animation:none!important;
+}
