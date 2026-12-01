@@ -1329,3 +1329,46 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   visibility:visible!important;
   animation:none!important;
 }
+
+
+/* Grid correction: align hero with the same outer margins as the header */
+.hero > .wrap{
+  width:min(calc(100% - 160px),1280px)!important;
+  max-width:1280px!important;
+  margin-inline:auto!important;
+}
+.hero-content{
+  width:min(100%,590px)!important;
+  max-width:590px!important;
+  padding-top:76px!important;
+  padding-bottom:92px!important;
+}
+.hero-title{
+  font-size:clamp(82px,8.5vw,120px)!important;
+  line-height:.84!important;
+  margin-bottom:28px!important;
+}
+.hero-copy{
+  max-width:460px!important;
+  font-size:14px!important;
+  line-height:1.76!important;
+}
+.hero-meta{max-width:460px!important}
+@media(max-width:1040px){
+  .hero-content{max-width:570px!important;width:min(100%,570px)!important}
+  .hero-title{font-size:clamp(78px,9vw,108px)!important}
+}
+@media(max-width:760px){
+  .hero > .wrap{
+    width:min(calc(100% - 40px),var(--max))!important;
+    max-width:var(--max)!important;
+  }
+  .hero-content{
+    width:100%!important;
+    max-width:560px!important;
+    padding-top:14px!important;
+    padding-bottom:72px!important;
+  }
+  .hero-title{font-size:clamp(64px,15vw,96px)!important;margin-bottom:24px!important}
+  .hero-copy{max-width:420px!important;font-size:13px!important}
+}
