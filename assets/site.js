@@ -89,9 +89,9 @@
     document.body.classList.remove('intro-active');
     document.body.classList.add('site-entered');
     document.querySelector('.hero-title')?.classList.add('entered');
-    setTimeout(() => { intro.style.display='none'; }, 620);
+    setTimeout(() => { intro.style.display='none'; }, 220);
   };
-  const introTimer = setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 350 : 2200);
+  const introTimer = setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 780);
   $('#skipIntro')?.addEventListener('click', () => { clearTimeout(introTimer); finishIntro(); });
   // Reveal sections progressively without leaving content hidden if IntersectionObserver is unavailable.
   const revealItems = $$('.reveal');
