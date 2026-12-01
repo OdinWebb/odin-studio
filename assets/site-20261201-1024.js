@@ -135,6 +135,12 @@
   }
   function closeProject(){modal?.classList.remove('open');modal?.setAttribute('aria-hidden','true');document.body.style.overflow='';lastProjectTrigger?.focus();}
   Array.from(document.querySelectorAll('.project-card:not([data-external])')).forEach(card=>{const activate=()=>{lastProjectTrigger=card;openProject(card.dataset.project)};card.addEventListener('click',activate);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate();}})});
+  // External portfolio projects open their real, separately hosted website.
+  Array.from(document.querySelectorAll('.project-card[data-external-url]')).forEach(card=>{
+    const openLiveSite=()=>window.open(card.dataset.externalUrl,'_blank','noopener,noreferrer');
+    card.addEventListener('click',openLiveSite);
+    card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openLiveSite();}});
+  });
   $('#modalClose')?.addEventListener('click',closeProject);
   modal?.addEventListener('click',e=>{if(e.target===modal)closeProject()});
   document.addEventListener('keydown',e=>{
