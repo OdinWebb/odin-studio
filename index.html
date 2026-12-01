@@ -1153,6 +1153,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   }
 }
 @media(max-width:420px){.hero-content{padding-top:14px!important}}
+
+/* Defer portfolio artwork until its card enters the near-viewport area. */
+.projects-grid .browser-content.preview-noir{background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),none!important;background-size:cover!important}
+.projects-grid .browser-content.preview-forma{background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.05)),none!important;background-size:cover!important}
+.projects-grid .browser-content.preview-atelier{background-image:linear-gradient(90deg,rgba(0,0,0,.52),rgba(0,0,0,.03)),none!important;background-size:cover!important}
+.projects-grid .browser-content.preview-nexus{background-image:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.04)),none!important;background-size:cover!important}
+.projects-grid .browser-content.preview-sobr{background-image:linear-gradient(90deg,rgba(5,8,12,.94),rgba(5,8,12,.40)),none!important;background-size:cover!important}
 </style>
 </head>
 <body class="intro-active">
@@ -1289,7 +1296,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 (() => {
   const $ = (s, root=document) => root.querySelector(s);
 
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const $ = (s, root=document) => [...root.querySelectorAll(s)];
+
+  // Load project artwork only when a card approaches the viewport.
+  const previewSources = {
+    "preview-noir": "assets/portfolio-noir.webp",
+    "preview-forma": "assets/portfolio-forma.webp",
+    "preview-atelier": "assets/portfolio-atelier.webp",
+    "preview-nexus": "assets/portfolio-nexus.webp",
+    "preview-sobr": "assets/liquid-chrome.webp"
+  };
+  const previewOverlays = {
+    "preview-noir": "linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.08))",
+    "preview-forma": "linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.05))",
+    "preview-atelier": "linear-gradient(90deg,rgba(0,0,0,.52),rgba(0,0,0,.03))",
+    "preview-nexus": "linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.04))",
+    "preview-sobr": "linear-gradient(90deg,rgba(5,8,12,.94),rgba(5,8,12,.40))"
+  };
+  const loadProjectPreview = element => {
+    const key = Object.keys(previewSources).find(name => element.classList.contains(name));
+    if (!key || element.dataset.previewLoaded === "true") return;
+    element.style.setProperty("background-image", previewOverlays[key] + ', url("' + previewSources[key] + '")', "important");
+    element.dataset.previewLoaded = "true";
+  };
+  const projectPreviewElements = $(".projects-grid .browser-content");
+  if ("IntersectionObserver" in window) {
+    const previewObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        loadProjectPreview(entry.target);
+        previewObserver.unobserve(entry.target);
+      }
+    }), { rootMargin: "280px 0px" });
+    projectPreviewElements.forEach(element => previewObserver.observe(element));
+  } else {
+    projectPreviewElements.forEach(loadProjectPreview);
+  }
+
 
   // Ответы FAQ объявлены до обработчика кликов.
   const answers={
