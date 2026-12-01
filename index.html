@@ -1408,7 +1408,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
       'Контакт для связи: '+contact,
       'Тип сайта: '+type,
       'Задача: '+(brief||'Не указана')
-    ].join('\\n');
+    ].join('\n');
     const status=$('#formStatus');
     const submit=form.querySelector('button[type="submit"]');
     const telegramUrl='https://t.me/Odinnstudio?text='+encodeURIComponent(message);
