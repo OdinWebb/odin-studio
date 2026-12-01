@@ -27,7 +27,7 @@
     element.style.setProperty("background-image", previewOverlays[key] + ', url("' + previewSources[key] + '")', "important");
     element.dataset.previewLoaded = "true";
   };
-  const projectPreviewElements = $(".projects-grid .browser-content");
+  const projectPreviewElements = $$(".projects-grid .browser-content");
   if ("IntersectionObserver" in window) {
     const previewObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) {
