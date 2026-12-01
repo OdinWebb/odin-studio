@@ -1442,3 +1442,8 @@ body.intro-active{overflow:hidden!important}
   }
   #intro.intro{transition:none!important}
 }
+
+/* ODIN STUDIO portfolio demos: distinct visual for the beauty-studio case. */
+.projects-grid .browser-content.preview-beauty{background-image:linear-gradient(90deg,rgba(26,15,22,.88),rgba(26,15,22,.18)),url("https://xn----ctbta1acogef3lh.xn--p1ai/m/45591d4af9cde7dee17eae2ddab02f/03901c271ccb24266eb4d1c61d1d19c4.jpg")!important;background-size:cover!important;background-position:center!important;color:#fff}
+.projects-grid .browser-content.preview-beauty .mini-site-inner{position:relative!important;z-index:2!important;color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.45)!important}
+.projects-grid .browser-content.preview-beauty .mini-kicker{color:#f1cbd8!important}
