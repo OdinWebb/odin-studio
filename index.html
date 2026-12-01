@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <meta name="description" content="ODIN STUDIO — создаём выразительные сайты для бизнеса: дизайн, разработка, интерактив и анимация.">
 <meta property="og:title" content="ODIN STUDIO — сайты с характером">
 <meta property="og:description" content="Дизайн и разработка сайтов для бизнеса. Портфолио, услуги и связь с ODIN STUDIO.">
@@ -134,7 +134,7 @@ section{position:relative}.section{padding:126px 0}.section-head{display:flex;ju
 /* Real visual previews for four capability concepts */
 .projects-grid .browser-content.preview-noir,.projects-grid .browser-content.preview-forma,.projects-grid .browser-content.preview-atelier,.projects-grid .browser-content.preview-nexus{position:relative!important;overflow:hidden!important;isolation:isolate!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 .projects-grid .browser-content.preview-noir{background-image:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.08)),url('assets/portfolio-noir.webp')!important}
-.projects-grid .browser-content.preview-sobr{background-image:linear-gradient(90deg,rgba(5,8,12,.94) 0%,rgba(5,8,12,.66) 52%,rgba(5,8,12,.12) 100%),url('https://sobrdetailing.ru/images/uploads/c08ea89d746b9b463150b05d0eecbe60.JPG')!important;background-position:center!important;background-size:cover!important}
+.projects-grid .browser-content.preview-sobr{background-image:linear-gradient(90deg,rgba(5,8,12,.94) 0%,rgba(5,8,12,.66) 52%,rgba(5,8,12,.35) 100%),url('assets/liquid-chrome.webp')!important;background-position:center 58%!important;background-size:cover!important}
 .projects-grid .browser-content.preview-sobr .mini-site-inner{position:relative!important;z-index:3!important;color:#f5f7fa!important;text-shadow:0 2px 18px rgba(0,0,0,.55)!important}
 .projects-grid .browser-content.preview-sobr .mini-kicker{color:#8eafc9!important}
 .projects-grid .project-card-live .project-meta{min-height:150px}
@@ -1047,7 +1047,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 /* Footer, assistant, live preview */
 .footer{border-top:1px solid var(--line);background:#08090a}.footer-top{padding:52px 0!important}
 .footer-brand{font-size:22px!important;letter-spacing:.14em}.footer-nav{gap:14px 22px!important}
-.footer-nav a{font-size:12px!important;color:#c0c6c8!important}.footer-nav a:hover{color:#fff!important}
+.footer-nav a{font-size:12px!important;color:#c0c6c8!important;min-height:44px;display:inline-flex;align-items:center;padding:8px 0}.footer-nav a:hover{color:#fff!important}
 .footer-bottom{font-size:9px!important;color:#9fa6a9!important;letter-spacing:.1em}
 .assistant-launch{min-width:154px!important;height:48px!important;padding:0 18px!important;background:#e9ecea!important;color:#111617!important;border:1px solid #e9ecea!important;border-radius:999px!important;font:600 11px "DM Mono",monospace!important;letter-spacing:.06em;box-shadow:0 14px 38px rgba(0,0,0,.32);transition:transform .25s,background .25s}
 .assistant-launch:hover{transform:translateY(-3px);background:#fff!important}
@@ -1196,7 +1196,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   <div class="intro-progress"></div>
 </div>
 <header class="header"><div class="wrap header-inner">
-  <a class="brand" href="#home" aria-label="ODIN STUDIO — главная">ODIN<small>STUDIO</small></a>
+  <a class="brand" href="#home" aria-label="ODIN STUDIO">ODIN<small>STUDIO</small></a>
   <nav class="nav" id="nav" aria-label="Основная навигация"><a class="active" href="#work">Работы</a><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#about">О студии</a><a href="#faq">Вопросы</a><a href="#contact">Контакты</a></nav>
   <a class="button header-cta magnetic" href="#contact">Обсудить проект <span class="arrow">↗</span></a>
   <button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-controls="nav" aria-expanded="false">☰</button>
