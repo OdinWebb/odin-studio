@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://odin-studio.pages.dev/sitemap.xml
