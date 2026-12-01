@@ -91,7 +91,7 @@
     document.querySelector('.hero-title')?.classList.add('entered');
     setTimeout(() => { intro.style.display='none'; }, 220);
   };
-  const introTimer = setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 780);
+  const introTimer = setTimeout(finishIntro, window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2000);
   $('#skipIntro')?.addEventListener('click', () => { clearTimeout(introTimer); finishIntro(); });
   // Reveal sections progressively without leaving content hidden if IntersectionObserver is unavailable.
   const revealItems = $$('.reveal');
