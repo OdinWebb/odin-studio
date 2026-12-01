@@ -1123,6 +1123,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .intro .intro-logo-sub,.intro .intro-caption{opacity:1!important;animation:none!important}
   .hero-chrome{animation:none!important}.reveal{opacity:1!important;transform:none!important}
 }
+
+/* Cookie notice mobile spacing: keep the floating helper clear of the consent panel. */
+@media(max-width:760px){
+  .cookie-notice:not([hidden]) ~ .assistant-launch{bottom:174px!important}
+  .cookie-notice:not([hidden]) ~ .assistant-panel{bottom:230px!important}
+}
 </style>
 </head>
 <body class="intro-active">
