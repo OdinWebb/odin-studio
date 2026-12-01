@@ -1129,6 +1129,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
   .cookie-notice:not([hidden]) ~ .assistant-launch{bottom:174px!important}
   .cookie-notice:not([hidden]) ~ .assistant-panel{bottom:230px!important}
 }
+
+/* Mobile first viewport: place the message above the fold, not halfway down it. */
+@media(max-width:760px){
+  .hero{align-items:flex-start!important}
+  .hero .wrap{padding-top:34px}
+  .hero-content{max-width:620px}
+}
+@media(max-width:420px){
+  .hero{min-height:760px;padding-top:104px}
+  .hero .wrap{padding-top:24px}
+}
 </style>
 </head>
 <body class="intro-active">
